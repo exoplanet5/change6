@@ -3,10 +3,8 @@
 A dynamics study of the Chang'e 6 orbiter (2024-083A, NORAD 59627) after its 2025 December 12 lunar
 flyby.
 
-**Page (English / 中文):** <https://exoplanet5.github.io/change6/>. That address opens the short
-version (`page/CE6_dynamics_v2.html`). The full page is
-<https://exoplanet5.github.io/change6/page/CE6_dynamics.html>. Add `?lang=zh` or `?lang=both` to the
-URL to choose the language.
+**Page (English / 中文):** <https://exoplanet5.github.io/change6/> opens
+`page/CE6_dynamics_v2.html`. Add `?lang=zh` or `?lang=both` to the page URL to choose the language.
 
 Since the flyby, the orbiter has flown a figure-eight in the Earth–Moon rotating frame. It swings
 about 310,000 km north and south of the Moon's orbit plane and crosses that plane about 35,000 km
@@ -37,7 +35,7 @@ actually flown. The report lists the caveats.
 
 | path | holds |
 |---|---|
-| `page/` | The two bilingual pages, each one self-contained HTML file. Their templates are in `page/src/`, and `scripts/build_page.py` builds them |
+| `page/` | The bilingual page, one self-contained HTML file. Its template is `page/src/template_v2.html`, and `scripts/build_page.py v2` builds it |
 | `reports/CE6 L2 vertical Lyapunov dynamics.md` | The written report: the literature plus this project's computations |
 | `research_notes/CE6 L2 vertical Lyapunov dynamics/` | The notes behind the report: vertical Lyapunov theory, missions flown and proposed, the CE6 extended mission, station-keeping, and the numerical results of this project |
 | `plots/` | Figures `01`–`14` and the video `CE6_figure8_2026.mp4` (the 2026 orbit in the rotating frame) |
@@ -56,14 +54,14 @@ actually flown. The report lists the caveats.
 | `dyn_insertion.py` | the 2025 December insertion and flyby fit → `plots/data/insertion.*` |
 | `dyn_plots.py`, `evo_plots.py`, `vis_plots.py`, `stats_plots.py` | figures 07–09, 10–13, 01–06 and 14 |
 | `vis_video.py` | the video (needs ffmpeg) |
-| `build_page.py` | `page/CE6_dynamics.html`; with `v2`, `page/CE6_dynamics_v2.html` |
+| `build_page.py v2` | `page/CE6_dynamics_v2.html` |
 
 ```bash
 python scripts/dyn_cr3bp.py
 python scripts/dyn_ce6.py
 python scripts/dyn_plots.py
 python scripts/stats_plots.py
-python scripts/build_page.py && python scripts/build_page.py v2
+python scripts/build_page.py v2
 ```
 
 The astrometry is not in this repository, and neither are the earlier measurement and orbit-fitting

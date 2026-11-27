@@ -4,6 +4,9 @@
 /meas/
 # Local working notes (the repository README is .github/README.md)
 /README.md
+# Full dynamics page, local only (the hosted page is the short version, CE6_dynamics_v2.html)
+/page/CE6_dynamics.html
+/page/src/template.html
 *.fits
 # Local find_orb runtime config used by fo_clean
 orbits/_fo_cfg/
