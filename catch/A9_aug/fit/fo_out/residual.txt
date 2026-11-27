@@ -1,0 +1,12 @@
+Residuals in arcseconds
+260801 T05  .14+  .41+    260801 T05  .46-  .47-    260801 J95  .06-  .09- 
+260801 T05  .17+  .48-    260801 J95  .05-  .30+    260801 J95  .17+  .06- 
+260801 T05  .14+  .48+    260801 J95  .05-  .14-    
+
+Station data:
+(J95) Great Shefford  (N51.474969 W1.447003)  UK/England.  Observer P.
+   Birtwhistle. 0.41-m f/6.3 Schmidt-Cassegrain + CCD.
+(T05) ATLAS-HKO, Haleakala  (N20.707582 W156.257008)  US/Hawaii.  Observers
+   L. Denneau, R. Siverd, J. Tonry, H. Weiland. Measurers L. Denneau, N.
+   Erasmus, A. Fitzsimmons, J. Robinson, R. Siverd, J. Tonry, H. Weiland.
+   0.5-m f/2.0 Schmidt + CCD.

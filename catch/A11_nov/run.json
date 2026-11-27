@@ -1,0 +1,70 @@
+{
+ "name": "CE6_A11_nov",
+ "version": "0.1.0",
+ "window_utc": [
+  "2026-11-02 09:00:07",
+  "2026-12-13 03:15:01"
+ ],
+ "sources": [
+  "atlas_haleakela",
+  "atlas_mauna_loa",
+  "atlas_rio_hurtado",
+  "atlas_sutherland"
+ ],
+ "provider": "find_orb",
+ "obs_files": [
+  "obs/apparition_11.txt"
+ ],
+ "ref_obs_files": [
+  "obs/apparition_11.txt"
+ ],
+ "params": {
+  "step": 5.0,
+  "k_sigma": 4.0,
+  "max_sigma": 100.0,
+  "sun_alt": -8.0,
+  "alt_min": 5.0,
+  "pad_min": 1.0,
+  "margin": 1.0,
+  "max_span": 5.0,
+  "srp": "auto"
+ },
+ "fit": {
+  "n_obs": 29,
+  "n_used": 29,
+  "rms": 0.42,
+  "arc_days": 0.7603400000371039,
+  "srp": false,
+  "cmd": [
+   "/Users/mickey/Desktop/billgray/local/bin/fo",
+   "/Users/mickey/ciscluar/change6/catch/A11_nov/fit/obs_combined.txt",
+   "-c",
+   "CE6_A11_nov",
+   "-O",
+   "/Users/mickey/ciscluar/change6/catch/A11_nov/fit/fo_out",
+   "-D",
+   "/Users/mickey/ciscluar/change6/catch/A11_nov/fit/fo_env.dat",
+   "-e",
+   "/Users/mickey/ciscluar/change6/catch/A11_nov/fit/fo_ephem/eph_%c.txt",
+   "-C",
+   "M22 T05 T08 W68",
+   "-E",
+   "3,5,16,17,25",
+   "-q",
+   "-h",
+   "3",
+   "-x",
+   "/Users/mickey/.cache/catch-atlas/fo_config/"
+  ],
+  "elements": "Orbital elements:  A11KcOp\n   Perigee 2026 Nov 22.22273 +/- 0.00525 TT =  5:20:44 (JD 2461366.72273)\nEpoch 2026 Nov 23.0 TT = JDT 2461367.5                           Find_Orb\nM   8.28026915 +/- 0.059            (J2000 equator)\nn  10.65303873 +/- 0.0113           Peri.   89.25226 +/- 0.07\na441524.189 +/- 311                 Node   284.52235 +/- 0.00057\ne   0.1575224 +/- 0.000475          Incl.   62.34659 +/- 0.00011\nP  33.7925d                H 28.43  G  0.15   U  9.7\nq 371974.206 +/- 53.3    Q 511074.172 +/- 570\nFrom 29 observations 2026 Nov. 22-23 (18.2 hr); mean residual 0\".42\n# 1 00000U          26327.00000000  .00000000  00000-0  00000-0 0    03\n# 2 00000 062.3478 284.8998 1626796 089.5667 007.9592 00.02925148    01\n# State vector (heliocentric equatorial J2000):\n#   +0.489909016270  +0.788031630380  +0.343440440155 AU\n#  -15.427676553711  +8.351290722317  +3.268561899193 mAU/day\n# State vector relative to central body:\n#    0.000983922238   0.000735357135   0.002169727346 AU\n#   -0.204910130157   0.601294651116  -0.090813513275 mAU/day\n# Elements written: 24 Nov 2026  9:55:51 (JD 2461368.913787)\n# Full range of obs: 2026 Nov. 22-23 (18.2 hr) (29 observations)\n# Find_Orb ver: 2026 Oct 21\n# Perturbers: 00000408 (Sun/Earth/Moon);  JPL DE-440\n# Barbee-style encounter velocity: -0.9869 km/s\n# Diameter 8.5 meters (assuming 10% albedo)\n# Score: 0.368460\n#  $Name=A11KcOp  $Ty=2026  $Tm=11  $Td=15.530234  $MA=6.76598\n#  $ecc=0.0652693  $Eqnx=2000.\n#  $a=1.0579217  $Peri=167.05078  $Node=245.54441  $Incl=1.04262\n#  $EpJD=2461367.500  $q=0.988872  $T=2461360.030234  $H=28.4\n# Sigmas avail: 1\n"
+ },
+ "queries": 127,
+ "live": 127,
+ "cached": 0,
+ "failed_segments": [],
+ "frames_returned": 0,
+ "matches": 0,
+ "in_frame": 0,
+ "reported": 0,
+ "elapsed_s": 198.7
+}

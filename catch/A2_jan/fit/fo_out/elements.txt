@@ -1,0 +1,29 @@
+Orbital elements:  8D9R001
+   Perigee 2026 Jan 2.66448 TT = 15:56:51 (JD 2461043.16448)     Find_Orb
+Epoch 2026 Jan  6.0 TT; AMR 0.045074 m^2/kg
+M  33.15978741                      (J2000 equator)
+n   9.94141109     Peri.   94.34124
+a462350.662km      Node   354.37135
+e   0.2305612      Incl.   83.46157
+P  36.2115d        H   29.11    G   0.15   q 355750.492km  Q 568950.832km
+From 33 observations 2025 Dec. 29-2026 Jan. 6; mean residual 0".28
+# 1 00000U          26006.00000000  .00000000  00000-0  00000-0 0    07
+# 2 00000 083.4650 354.7348 2344365 095.2115 032.2734 00.02728886    04
+# State vector (heliocentric equatorial J2000):
+#   -0.261615735831  +0.870583802084  +0.378640568042 AU
+#  -17.305739987142  -4.231360210505  -2.293114983654 mAU/day
+# State vector relative to central body:
+#   -0.002100226364   0.000370310962   0.001418089219 AU
+#   -0.436973850629  -0.010390467480  -0.464153342966 mAU/day
+# Elements written: 24 Nov 2026  9:28:45 (JD 2461368.894968)
+# Full range of obs: 2025 Dec. 29-2026 Jan. 6 (33 observations)
+# Find_Orb ver: 2026 Oct 21
+# Perturbers: 00000408 (Sun/Earth/Moon);  JPL DE-440
+# Barbee-style encounter velocity: -0.9723 km/s
+# Diameter 6.2 meters (assuming 10% albedo)
+# Score: 0.233386
+#  $Name=8D9R001  $Ty=2026  $Tm=01  $Td=07.108643  $MA=359.00319
+#  $ecc=0.0737442  $Eqnx=2000.
+#  $a=1.0631336  $Peri=178.43426  $Node=288.13032  $Incl=1.34365
+#  $EpJD=2461046.500  $q=0.984734  $T=2461047.608644  $H=29.1
+# Sigmas avail: 0

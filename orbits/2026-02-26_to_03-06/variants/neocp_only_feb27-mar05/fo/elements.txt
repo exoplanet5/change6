@@ -1,0 +1,30 @@
+Orbital elements:  A11yM8N
+   Perigee 2026 Mar 8.39364 +/- 0.00179 TT =  9:26:50 (JD 2461107.89364)
+Epoch 2026 Mar  5.0 TT = JDT 2461104.5                           Find_Orb
+M 323.68446303 +/- 0.020            (J2000 equator)
+n  10.70104705 +/- 0.000547         Peri.  236.00314 +/- 0.024
+a440202.654 +/- 15                  Node   341.02395 +/- 0.00018
+e   0.0858920 +/- 1.33e-5           Incl.   84.48868 +/- 0.00049
+P  33.6409d                H 29.35  G  0.15   U  7.7
+q 402392.751 +/- 17.5    Q 478012.557 +/- 14.1
+35 of 36 observations 2026 Feb. 27-Mar. 5; mean residual 0".65
+# 1 00000U          26064.00000000  .00000000  00000-0  00000-0 0    01
+# 2 00000 084.4920 341.3897 0896654 234.0389 325.6545 00.02942861    03
+# State vector (heliocentric equatorial J2000):
+#   -0.956082563030  +0.250784881105  +0.107735676210 AU
+#   -4.866188233341 -15.335927957420  -7.162182865817 mAU/day
+# State vector relative to central body:
+#   -0.002547935891   0.000811837915  -0.000630141345 AU
+#    0.139754459108  -0.105262267961  -0.560662795903 mAU/day
+# Elements written: 24 Nov 2026 12:17:38 (JD 2461369.012248)
+# Full range of obs: 2026 Feb. 27-Mar. 5 (36 observations)
+# Find_Orb ver: 2026 Oct 21
+# Perturbers: 00000408 (Sun/Earth/Moon);  JPL DE-440
+# Barbee-style encounter velocity: -0.9978 km/s
+# Diameter 5.5 meters (assuming 10% albedo)
+# Score: 0.483904
+#  $Name=A11yM8N  $Ty=2026  $Tm=03  $Td=02.226999  $MA=2.58415
+#  $ecc=0.0422254  $Eqnx=2000.
+#  $a=1.0380647  $Peri=179.14822  $Node=342.10491  $Incl=1.53294
+#  $EpJD=2461104.500  $q=0.994232  $T=2461101.726999  $H=29.3
+# Sigmas avail: 1

@@ -1,0 +1,21 @@
+T05 02a61253o0160o 2026-08-01 14:09 snr=  6.7 mag=17.55 off=   +0.3/  -0.2" plate=44/0.17" 
+T05 02a61253o0167o 2026-08-01 14:14 snr=  6.6 mag=17.61 off=   +0.6/  -0.1" plate=42/0.12" 
+T05 02a61253o0182o 2026-08-01 14:24 snr=  4.5 mag=17.69 off=   -0.1/  -0.0" plate=38/0.24" low_snr,blend
+T05 02a61253o0208o 2026-08-01 14:42 snr=  nan mag=  nan off=   +nan/  +nan" plate=30/0.24" no_detection
+T05 02a61254o0462o 2026-08-02 10:53 snr=  8.5 mag=16.48 off=  -32.7/ +17.9" plate=149/0.14" blend,ambiguous
+T05 02a61254o0470o 2026-08-02 10:58 snr=  8.1 mag=16.27 off= +135.5/ -23.1" plate=154/0.14" blend,ambiguous
+T05 02a61254o0481o 2026-08-02 11:05 snr= 10.7 mag=15.00 off=  +40.7/ -24.7" plate=163/0.12" blend
+T05 02a61254o0503o 2026-08-02 11:21 snr=  9.5 mag=16.34 off= +115.8/ +13.4" plate=165/0.12" blend,ambiguous
+T05 02a61255o0568o 2026-08-03 12:09 snr=  7.5 mag=15.20 off= -216.3/ +33.0" plate=3501/0.12" blend,ambiguous
+T05 02a61255o0576o 2026-08-03 12:14 snr=  6.3 mag=15.30 off= -383.1/+107.1" plate=3559/0.13" blend,ambiguous
+T05 02a61255o0632o 2026-08-03 12:55 snr=  8.1 mag=15.46 off= -551.0/ +43.0" plate=3682/0.12" blend
+T05 02a61255o0689o 2026-08-03 13:35 snr= 13.2 mag=10.17 off= +794.5/ -90.4" plate=3517/0.14" ambiguous
+T05 02a61256o0427o 2026-08-04 10:32 snr= 10.4 mag=12.50 off= -428.1/+445.6" plate=2497/0.12" shape
+T05 02a61256o0431o 2026-08-04 10:34 snr=  9.9 mag=12.56 off=-1604.5/+222.4" plate=2553/0.13" ambiguous
+T05 02a61256o0437o 2026-08-04 10:38 snr=  4.4 mag=16.46 off= +577.0/ +71.2" plate=2511/0.12" low_snr
+T05 02a61256o0449o 2026-08-04 10:46 snr=  3.2 mag=16.18 off=+1312.2/-220.2" plate=2523/0.12" low_snr
+T05 02a61256o0703o 2026-08-04 13:41 snr=  9.0 mag=13.75 off= -242.0/-290.4" plate=3265/0.18" blend,ambiguous
+T05 02a61256o0709o 2026-08-04 13:45 snr= 12.8 mag=13.51 off= -297.1/-289.7" plate=3164/0.16" blend,ambiguous
+T05 02a61256o0785o 2026-08-04 14:36 snr= 22.3 mag=12.07 off= +487.4/-354.7" plate=2667/0.16" ambiguous
+T05 02a61256o0832o 2026-08-04 15:08 snr= 17.2 mag=13.91 off=-1304.5/+103.0" plate=2114/0.17" blend,ambiguous
+20 frames measured, 4 pass -> meas/A9_aug_good.obs

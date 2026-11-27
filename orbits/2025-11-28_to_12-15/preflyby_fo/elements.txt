@@ -1,0 +1,30 @@
+Orbital elements:  8D9R001
+   Perigee 2025 Dec 16.51968 +/- 0.00174 TT = 12:28:19 (JD 2461026.01968)
+Epoch 2025 Dec 10.0 TT = JDT 2461019.5                           Find_Orb
+M 332.32136241 +/- 0.022            (J2000 equator)
+n   4.24540132 +/- 0.0045           Peri.  292.40981 +/- 0.023
+a815312.946 +/- 575                 Node   358.92036 +/- 0.00024
+e   0.7939585 +/- 1.14e-5           Incl.   29.68131 +/- 0.00018
+P  84.7960d                H 28.25  G  0.15   U  9.1
+q 167988.263 +/- 115    Q 0.00977712 +/- 6.92e-6
+25 of 36 observations 2025 Nov. 29-Dec. 10; mean residual 0".55
+# 1 00000U          25344.00000000  .00000000  00000-0  00000-0 0    01
+# 2 00000 029.6847 359.2823 7947230 292.1558 332.6698 00.01162929    01
+# State vector (heliocentric equatorial J2000):
+#   +0.204110900908  +0.884302496520  +0.383430366715 AU
+#  -16.799036599931  +2.893387318252  +1.205685622586 mAU/day
+# State vector relative to central body:
+#   -0.003828580118   0.001057421066   0.000561462315 AU
+#    0.292596316168  -0.384450572587  -0.215939413411 mAU/day
+# Elements written: 26 Nov 2026 16:33:30 (JD 2461371.189933)
+# Full range of obs: 2025 Nov. 28-Dec. 10 (36 observations)
+# Find_Orb ver: 2026 Oct 21
+# Perturbers: 000007fe (Merc-Pluto plus Luna);  JPL DE-440
+# Barbee-style encounter velocity: -0.8074 km/s
+# Diameter 9.2 meters (assuming 10% albedo)
+# Score: 0.545420
+#  $Name=8D9R001  $Ty=2026  $Tm=04  $Td=19.890012  $MA=222.56439
+#  $ecc=0.0367874  $Eqnx=2000.
+#  $a=0.9586812  $Peri=319.41149  $Node=258.82435  $Incl=0.14997
+#  $EpJD=2461019.500  $q=0.923414  $T=2461150.390013  $H=28.2
+# Sigmas avail: 1

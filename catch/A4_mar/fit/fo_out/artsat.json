@@ -1,0 +1,31 @@
+{
+  "header": {
+    "name": "J. Doe",
+    "email": "john_doe@example.com",
+    "comment": "Identified as artsat. Default identification comment.  Linkage written 2026 Nov 24  9:39:01 UTC.  Find_Orb version 2026 Oct 21."
+  },
+  "links": {
+    "link_0": {
+      "designations": [
+         "ARTSAT"
+        ],
+      "trksubs": [
+        [
+        "A11yM8N",
+        "2026 02 27.38491",
+        "T08"
+        ],
+        [
+        "A11yMQx",
+        "2026 02 27.44136",
+        "T08"
+        ],
+        [
+        "ZTF10C8",
+        "2026 03 01.21578",
+        "I41"
+        ]
+      ]
+    }
+  }
+}

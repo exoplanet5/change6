@@ -1,0 +1,20 @@
+T08 01a61067o0011o 2026-01-27 05:03 snr= 12.6 mag=15.25 off=  -30.3/ +47.7" plate=52/0.21" blend,ambiguous
+T08 01a61067o0018o 2026-01-27 05:08 snr= 10.0 mag=15.81 off=  +10.7/ +10.4" plate=77/0.12" blend,ambiguous
+T08 01a61067o0030o 2026-01-27 05:16 snr= 14.8 mag=15.71 off=  -26.5/ -60.3" plate=80/0.12" blend,ambiguous
+T08 01a61067o0056o 2026-01-27 05:33 snr= 11.7 mag=16.04 off= +103.8/ -57.0" plate=65/0.14" blend,ambiguous
+W68 04a61079o0432o 2026-02-08 05:21 snr=  3.5 mag=18.04 off=   -6.9/ +31.0" plate=39/0.13" low_snr,blend
+W68 04a61079o0435o 2026-02-08 05:23 snr=  4.0 mag=17.90 off=  +64.2/ +28.5" plate=44/0.14" low_snr,blend
+W68 04a61079o0441o 2026-02-08 05:27 snr=  2.7 mag=18.68 off=  +21.9/ +49.2" plate=37/0.12" low_snr,blend
+W68 04a61079o0611o 2026-02-08 07:23 snr=  6.4 mag=17.56 off= -163.7/ -14.3" plate=51/0.18" ambiguous
+W68 04a61079o0673o 2026-02-08 08:06 snr= 10.4 mag=14.74 off= -161.3/ -15.1" plate=51/0.16" blend,ambiguous
+W68 04a61079o0727o 2026-02-08 08:44 snr=  6.6 mag=12.16 off=  +21.8/ +82.5" plate=43/0.14" blend,ambiguous
+W68 04a61079o0780o 2026-02-08 09:21 snr=  8.2 mag=14.56 off=  -54.3/ -35.1" plate=38/0.13" blend,ambiguous
+W68 04a61081o0516o 2026-02-10 06:13 snr=  6.4 mag=15.23 off=  -44.2/ -17.9" plate=69/0.09" blend,ambiguous
+W68 04a61081o0553o 2026-02-10 06:38 snr=  9.6 mag=14.57 off=   -7.1/  +1.3" plate=70/0.09" blend,ambiguous
+W68 04a61081o0560o 2026-02-10 06:43 snr=  7.3 mag=15.66 off=   -5.7/ +17.1" plate=81/0.09" blend,ambiguous
+W68 04a61081o0571o 2026-02-10 06:50 snr=  9.6 mag=15.20 off=  -81.0/ +16.0" plate=70/0.10" blend,ambiguous
+W68 04a61082o0738o 2026-02-11 08:47 snr= 10.6 mag=14.47 off=  +42.3/ +20.4" plate=44/0.12" blend,ambiguous
+W68 04a61082o0744o 2026-02-11 08:51 snr= 10.9 mag=16.57 off=  +15.4/ -36.2" plate=45/0.21" blend,ambiguous
+W68 04a61082o0781o 2026-02-11 09:16 snr=  9.6 mag=13.91 off=   -8.0/ +18.6" plate=30/0.23" blend,ambiguous
+W68 04a61082o0789o 2026-02-11 09:22 snr=  9.2 mag=16.73 off=  +10.2/ -77.3" plate=20/0.16" ambiguous
+19 frames measured, 0 pass -> meas/explore/feb_wide_good.obs

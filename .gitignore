@@ -1,0 +1,14 @@
+# Raw imaging: ATLAS cutouts and quick-looks (re-download with `catch.py cutouts catch/<run>`)
+*.fits
+catch/**/*.png
+meas/**/*.png
+# Regenerable intermediates: per-site search ephemerides, find_orb's raw JSON dumps
+catch/*/ephem/
+catch/**/fo_out/combined.json
+catch/**/fo_out/total.json
+# Local find_orb runtime config used by fo_clean
+orbits/_fo_cfg/
+# Python and OS
+__pycache__/
+*.pyc
+.DS_Store

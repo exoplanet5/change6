@@ -1,0 +1,2 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/orbits/2025-11-28_to_12-15/obs_preflyby.txt -c CE6 -h 3 -x /Users/mickey/ciscluar/change6/orbits/_fo_cfg/ -O /Users/mickey/ciscluar/change6/orbits/2025-11-28_to_12-15/preflyby_fo
+PERTURBERS=7fe

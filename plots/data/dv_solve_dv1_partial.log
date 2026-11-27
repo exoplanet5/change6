@@ -1,0 +1,36 @@
+190 obs in 9 groups, 53 segments, 52 burn candidates, dv_min 1.0 m/s
+[    2s] start (vis_build)  burns 52  sum|dv|  10.38 m/s  min  0.02  max  1.82  held  0  chi2 136124.9  cost 1604313.1  AMR 0.018  seam 362.767 km  leak 0.0 mm/s  | rms" jan:3.66 feb:0.59 mar:24.38 apr:0.32 may:0.20 jul:1.12 aug:0.42 oct:0.46 nov:0.46
+[   42s] all nodes, L2->L1  burns 52  sum|dv|   5.28 m/s  min  0.01  max  0.54  held  0  chi2   271.5  cost   276.9  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.13 aug:0.43 oct:0.46 nov:0.43
+[   90s] all nodes, L1      burns 52  sum|dv|   4.93 m/s  min  0.00  max  0.54  held  0  chi2   271.9  cost   277.0  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  156s] off 11 (09-29..)   burns 41  sum|dv|   4.71 m/s  min  0.02  max  0.55  held  0  chi2   272.2  cost   277.0  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  208s] off 1 (09-16)      burns 40  sum|dv|   4.66 m/s  min  0.02  max  0.55  held  0  chi2   272.2  cost   277.0  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  264s] off 3 (02-08..)    burns 37  sum|dv|   4.64 m/s  min  0.03  max  0.55  held  0  chi2   272.2  cost   277.0  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  308s] off 3 (04-17..)    burns 34  sum|dv|   4.61 m/s  min  0.03  max  0.57  held  0  chi2   272.2  cost   277.0  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  360s] off 3 (06-28..)    burns 31  sum|dv|   4.58 m/s  min  0.03  max  0.57  held  0  chi2   272.3  cost   277.0  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  414s] off 3 (06-09..)    burns 28  sum|dv|   4.56 m/s  min  0.05  max  0.57  held  0  chi2   272.3  cost   276.9  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  460s] off 3 (01-06..)    burns 25  sum|dv|   4.66 m/s  min  0.07  max  0.57  held  0  chi2   272.3  cost   277.1  AMR 0.016  seam 0.063 km  leak 0.0 mm/s  | rms" jan:0.28 feb:0.59 mar:0.47 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+         needed: 02-26 (0.07 m/s; off costs +65)
+[  612s] hold 02-26 >= 1    burns 25  sum|dv|   5.38 m/s  min  0.08  max  0.72  held  1  chi2   805.1  cost   823.4  AMR 0.017  seam 1.030 km  leak 0.4 mm/s  | rms" jan:0.29 feb:0.61 mar:1.59 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  717s] off 3 (05-26..)    burns 22  sum|dv|   5.36 m/s  min  0.09  max  0.72  held  1  chi2   805.1  cost   823.4  AMR 0.017  seam 1.030 km  leak 0.4 mm/s  | rms" jan:0.29 feb:0.61 mar:1.59 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[  929s] off 1 (07-07)      burns 21  sum|dv|   5.27 m/s  min  0.10  max  0.71  held  1  chi2   805.3  cost   823.5  AMR 0.017  seam 1.030 km  leak 0.4 mm/s  | rms" jan:0.29 feb:0.61 mar:1.59 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[ 1150s] off 1 (11-08)      burns 20  sum|dv|   5.26 m/s  min  0.11  max  0.71  held  1  chi2   805.2  cost   823.4  AMR 0.017  seam 1.030 km  leak 0.4 mm/s  | rms" jan:0.29 feb:0.61 mar:1.59 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[ 1370s] off 1 (10-07)      burns 19  sum|dv|   5.28 m/s  min  0.11  max  0.71  held  1  chi2   805.2  cost   823.4  AMR 0.017  seam 1.030 km  leak 0.4 mm/s  | rms" jan:0.29 feb:0.61 mar:1.59 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+         needed: 02-06 (0.11 m/s; off costs +184)
+[ 1629s] hold 02-06 >= 1    burns 19  sum|dv|   6.17 m/s  min  0.12  max  0.72  held  2  chi2  1375.5  cost  1402.8  AMR 0.016  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.28 feb:2.12 mar:1.60 apr:0.34 may:0.20 jul:1.14 aug:0.42 oct:0.46 nov:0.43
+[ 1737s] off 3 (07-11..)    burns 16  sum|dv|   6.20 m/s  min  0.19  max  0.83  held  2  chi2  1385.8  cost  1413.1  AMR 0.018  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.30 feb:2.12 mar:1.60 apr:0.34 may:0.20 jul:1.20 aug:0.42 oct:0.46 nov:0.43
+[ 1839s] off 1 (08-28)      burns 15  sum|dv|   6.27 m/s  min  0.20  max  0.83  held  2  chi2  1385.8  cost  1413.2  AMR 0.018  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.30 feb:2.12 mar:1.60 apr:0.34 may:0.20 jul:1.20 aug:0.42 oct:0.46 nov:0.43
+[ 1943s] off 1 (11-22)      burns 14  sum|dv|   6.17 m/s  min  0.24  max  0.83  held  2  chi2  1393.5  cost  1420.7  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.31 feb:2.12 mar:1.60 apr:0.34 may:0.20 jul:1.19 aug:0.42 oct:0.46 nov:0.43
+[ 2090s] off 1 (01-26)      burns 13  sum|dv|   6.42 m/s  min  0.27  max  0.83  held  2  chi2  1393.8  cost  1421.3  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.31 feb:2.12 mar:1.60 apr:0.34 may:0.20 jul:1.19 aug:0.42 oct:0.46 nov:0.43
+         needed: 07-25 (0.27 m/s; off costs +79)
+[ 2379s] hold 07-25 >= 1    burns 13  sum|dv|   7.09 m/s  min  0.29  max  1.00  held  3  chi2  1393.6  cost  1421.8  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.31 feb:2.12 mar:1.60 apr:0.34 may:0.20 jul:1.19 aug:0.42 oct:0.46 nov:0.43
+[ 2510s] off 1 (04-22)      burns 12  sum|dv|   6.87 m/s  min  0.27  max  1.00  held  3  chi2  1394.7  cost  1422.7  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.31 feb:2.12 mar:1.60 apr:0.38 may:0.20 jul:1.19 aug:0.42 oct:0.46 nov:0.43
+         needed: 04-30 (0.27 m/s; off costs +20)
+[ 2806s] hold 04-30 >= 1    burns 12  sum|dv|   9.12 m/s  min  0.36  max  1.76  held  4  chi2  1393.9  cost  1424.1  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.31 feb:2.12 mar:1.60 apr:0.37 may:0.20 jul:1.19 aug:0.42 oct:0.46 nov:0.43
+         needed: 07-19 (0.36 m/s; off costs +83)
+[ 3144s] hold 07-19 >= 1    burns 12  sum|dv|   9.75 m/s  min  0.45  max  1.71  held  5  chi2  1393.3  cost  1424.1  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.30 feb:2.12 mar:1.60 apr:0.37 may:0.20 jul:1.19 aug:0.42 oct:0.46 nov:0.43
+         needed: 08-15 (0.45 m/s; off costs +409)
+[ 3471s] hold 08-15 >= 1    burns 12  sum|dv|  10.30 m/s  min  0.47  max  1.69  held  6  chi2  1393.2  cost  1424.6  AMR 0.019  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.30 feb:2.12 mar:1.60 apr:0.37 may:0.20 jul:1.19 aug:0.43 oct:0.46 nov:0.43
+         needed: 10-12 (0.62 m/s; off costs +2029)
+[ 3717s] hold 10-12 >= 1    burns 12  sum|dv|  15.07 m/s  min  0.47  max  4.14  held  7  chi2  1395.0  cost  1431.2  AMR 0.020  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.32 feb:2.12 mar:1.60 apr:0.37 may:0.20 jul:1.17 aug:0.43 oct:0.46 nov:0.44
+         needed: 05-13 (0.54 m/s; off costs +1014)
+[ 4139s] hold 05-13 >= 1    burns 12  sum|dv|  15.46 m/s  min  0.47  max  4.16  held  8  chi2  1394.4  cost  1431.0  AMR 0.020  seam 1.066 km  leak 0.5 mm/s  | rms" jan:0.32 feb:2.12 mar:1.60 apr:0.36 may:0.20 jul:1.17 aug:0.43 oct:0.46 nov:0.44

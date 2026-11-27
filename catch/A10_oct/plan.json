@@ -1,0 +1,77 @@
+{
+ "stats": {
+  "groups": [
+   {
+    "sources": [
+     "atlas_haleakela",
+     "atlas_mauna_loa"
+    ],
+    "visible_samples": 96,
+    "segments": 2
+   },
+   {
+    "sources": [
+     "atlas_rio_hurtado"
+    ],
+    "visible_samples": 11,
+    "segments": 1
+   },
+   {
+    "sources": [
+     "atlas_sutherland"
+    ],
+    "visible_samples": 0,
+    "segments": 0
+   }
+  ],
+  "dropped_sigma": 6866,
+  "visible": 107,
+  "samples": 34578,
+  "skipped_sources": [],
+  "segments": 3,
+  "capped": 1
+ },
+ "segments": [
+  {
+   "sources": [
+    "atlas_haleakela",
+    "atlas_mauna_loa"
+   ],
+   "jd0": 2461314.8265397097,
+   "jd1": 2461315.0848730276,
+   "ra": 85.11575370283505,
+   "dec": 53.32419912476262,
+   "radius": 117.94225007290318,
+   "n": 74,
+   "sigma_max": 776.4225993915409,
+   "capped": false
+  },
+  {
+   "sources": [
+    "atlas_rio_hurtado"
+   ],
+   "jd0": 2461314.871678596,
+   "jd1": 2461314.911261927,
+   "ra": 84.54352595072012,
+   "dec": 53.94571324185708,
+   "radius": 98.49362377884648,
+   "n": 11,
+   "sigma_max": 1372.129039482779,
+   "capped": true
+  },
+  {
+   "sources": [
+    "atlas_haleakela",
+    "atlas_mauna_loa"
+   ],
+   "jd0": 2461315.083484139,
+   "jd1": 2461315.161261912,
+   "ra": 86.19629609280688,
+   "dec": 51.91144170941277,
+   "radius": 37.5569386592006,
+   "n": 22,
+   "sigma_max": 197.65248178417872,
+   "capped": false
+  }
+ ]
+}

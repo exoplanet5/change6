@@ -1,0 +1,10 @@
+M22 03a61107o0445o 2026-03-07 22:40 snr=  8.8 mag=16.25 off=  -78.3/ -47.6" plate=78/0.13" blend,ambiguous
+M22 03a61107o0514o 2026-03-07 23:27 snr=  8.9 mag=17.06 off=  -78.6/ -55.2" plate=72/0.13" blend,ambiguous
+M22 03a61107o0520o 2026-03-07 23:31 snr=  9.7 mag=17.04 off=  +27.5/-114.8" plate=74/0.15" blend,ambiguous
+M22 03a61107o0531o 2026-03-07 23:38 snr= 12.0 mag=16.29 off=  +21.1/-124.6" plate=65/0.15" blend,ambiguous
+W68 04a61108o0066o 2026-03-09 06:15 snr= 11.8 mag=15.55 off=  -54.7/ -23.7" plate=69/0.12" blend,ambiguous
+W68 04a61108o0067o 2026-03-09 06:15 snr=  6.6 mag=16.50 off=  -75.2/ +69.0" plate=36/0.12" blend,ambiguous
+W68 04a61108o0072o 2026-03-09 06:19 snr= 17.5 mag=12.92 off=  +41.2/-101.6" plate=73/0.14" blend,ambiguous
+W68 04a61108o0078o 2026-03-09 06:23 snr=  7.7 mag=14.60 off=  -30.8/-161.3" plate=47/0.13" blend,ambiguous
+W68 04a61108o0128o 2026-03-09 06:57 snr= 11.0 mag=13.94 off=  -32.9/ -94.6" plate=72/0.10" blend
+9 frames measured, 1 pass -> meas/explore/mar_wide_good.obs

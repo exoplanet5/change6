@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CE6_A11_nov · ATLAS frames</title><style>
+:root{--bg:#0b0f14;--card:#121821;--ink:#e6edf3;--mute:#8b9bb0;
+--line:#223041;--acc:#4fc3f7;--sun:#ffd54f;--warn:#ff8a65}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]){
+--bg:#f6f8fa;--card:#fff;--ink:#1f2328;--mute:#59636e;--line:#d0d7de}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:13px/1.45 Menlo,ui-monospace,monospace;padding:16px}
+h1{font-size:18px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.bar label{color:var(--mute)}select,input{background:var(--card);
+color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;
+font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:12px}.card{background:var(--card);border:1px solid var(--line);
+border-radius:8px;overflow:hidden}.card img{width:100%;display:block;
+background:#000}.meta{padding:8px 10px;font-size:11.5px}
+.meta b{color:var(--acc)}.tag{display:inline-block;padding:0 6px;
+border-radius:9px;border:1px solid var(--line);margin-right:4px}
+.in{color:var(--sun)}.out{color:var(--warn)}.rep{color:var(--acc)}
+a{color:var(--acc)}table{border-collapse:collapse;margin:0 0 14px;
+font-size:12px}td,th{border-bottom:1px solid var(--line);padding:2px 8px;
+text-align:right}th{color:var(--mute);font-weight:normal}
+.wrap{overflow-x:auto}
+</style></head><body>
+<h1>CE6_A11_nov · ATLAS frames</h1><p class="sub">2026-11-02 09:00:07 – 2026-12-13 03:15:01 UTC · 0 in frame · 0 reported</p>
+<div class="wrap"><table><tr><th>night</th><th>site</th><th>frames</th><th>in frame</th><th>reported</th><th>pred mag</th><th>lim</th><th>1σ&quot;</th></tr></table></div>
+<div class="bar"><label>site <select id="fs"><option value="">all</option>
+
+</select></label><label><input type="checkbox" id="fi"> in frame only</label>
+<label><input type="checkbox" id="fm"> pred mag &lt; limit</label>
+<label><input type="checkbox" id="fr"> unreported only</label>
+<span id="n" style="color:var(--mute)"></span></div>
+<div class="grid" id="g"></div>
+<script>
+const q=s=>document.querySelector(s);function f(){let n=0;
+document.querySelectorAll('.card').forEach(c=>{const ok=(!q('#fs').value||c.dataset.code==q('#fs').value)
+&&(!q('#fi').checked||c.dataset.in=='1')&&(!q('#fm').checked||+c.dataset.margin>0)
+&&(!q('#fr').checked||c.dataset.rep=='0');c.style.display=ok?'':'none';n+=ok});
+q('#n').textContent=n+' frames'}
+['#fs','#fi','#fm','#fr'].forEach(s=>q(s).addEventListener('input',f));f();
+</script></body></html>

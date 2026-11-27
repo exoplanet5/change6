@@ -1,0 +1,1 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/fits/febmar_atlas/obs.txt -c -O /Users/mickey/ciscluar/change6/fits/febmar_atlas/fo -h 3 -q -g 17 -x /Users/mickey/.cache/catch-atlas/fo_config/

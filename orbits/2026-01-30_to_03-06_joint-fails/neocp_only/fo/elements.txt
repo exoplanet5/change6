@@ -1,0 +1,29 @@
+Orbital elements:  ZTF10B1
+   Perigee 2026 Feb 25.43940 TT = 10:32:44 (JD 2461096.93940)    Find_Orb
+Epoch 2026 Mar  1.0 TT; AMR 0.040904 m^2/kg
+M  37.04753439                      (J2000 equator)
+n  10.40486677     Peri.   91.10768
+a448517.256km      Node   342.62630
+e   0.1805490      Incl.   84.47024
+P  34.5985d        H   29.23    G   0.15   q 367537.895km  Q 529496.617km
+45 of 49 observations 2026 Feb. 1-Mar. 1; mean residual 0".52
+# 1 00000U          26060.00000000  .00000000  00000-0  00000-0 0    07
+# 2 00000 084.4736 342.9919 1841891 092.2186 035.9219 00.02858382    06
+# State vector (heliocentric equatorial J2000):
+#   -0.933172387898  +0.311010222002  +0.136046797318 AU
+#   -6.570899936307 -14.804467574181  -6.897804109661 mAU/day
+# State vector relative to central body:
+#   -0.001948678182   0.000767764333   0.001558222095 AU
+#   -0.424987659453   0.088046800500  -0.442837847108 mAU/day
+# Elements written: 24 Nov 2026 12:17:39 (JD 2461369.012268)
+# Full range of obs: 2026 Feb. 1-Mar. 5 (49 observations)
+# Find_Orb ver: 2026 Oct 21
+# Perturbers: 00000428 ;  JPL DE-440
+# Barbee-style encounter velocity: -0.9956 km/s
+# Diameter 5.9 meters (assuming 10% albedo)
+# Score: 0.422812
+#  $Name=ZTF10B1  $Ty=2026  $Tm=01  $Td=19.295989  $MA=38.13307
+#  $ecc=0.0523086  $Eqnx=2000.
+#  $a=1.0344108  $Peri=135.41653  $Node=342.56110  $Incl=1.43568
+#  $EpJD=2461100.500  $q=0.980302  $T=2461059.795989  $H=29.2
+# Sigmas avail: 0

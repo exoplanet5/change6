@@ -1,0 +1,6 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/nov/obs_all_w.txt -c A11KcOp -h 3 -tE2461368.5 -C 500 -e /Users/mickey/ciscluar/change6/fits/nov_all_w_eph_long/eph_geo_states.txt -x /Users/mickey/ciscluar/change6/fits/fo_cfg/ -O /Users/mickey/ciscluar/change6/fits/nov_all_w_eph_long
+PERTURBERS=7fe
+EPHEM_OPTIONS=0,10
+EPHEM_START=2026-11-13 0:00
+EPHEM_STEPS=193
+EPHEM_STEP_SIZE=6h

@@ -1,0 +1,19 @@
+Computed from 19 SR orbits
+Planet orbiting: 0
+Sigmas:
+sigma_Tp         35.9 days
+sigma_e         0.109 
+sigma_q         0.231 AU (3.46e+7 km)
+sigma_Q         0.372 AU (5.56e+7 km)
+sigma_1/a       0.269 1/AU
+sigma_i            11 deg
+sigma_M            58 deg
+sigma_omega        60 deg
+sigma_Omega        39 deg
+sigma_MOID          0 AU (0 km)
+sigma_H             0 mag
+sigma_n:        0.459
+sigma_a:        0.151 AU (2.25e+7 km)
+sigma_P:         71.4 days
+sigma_Py:      0.195 years
+U=12.2

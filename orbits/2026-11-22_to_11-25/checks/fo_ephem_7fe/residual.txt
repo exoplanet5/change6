@@ -1,0 +1,42 @@
+Residuals in arcseconds
+261122 T05  .40+  .06+    261123 B37  .68+  .46-    261123 P13  .08-  .05- 
+261122 T05  .15+  .22-    261123 X04  .24-  .00     261123 P13  .13-  .09+ 
+261122 T05  .48+  .31-    261123 X04  .28-  .51+    261123 P13  .37-  .28- 
+261122 T05  .25+  .24-    261123 X04  .08-  .45-    261123 P13  .37-  .02- 
+261122 L99  .47+  1.0+    261123 734  .69+  .17+    261124 P13  .63+  .72+ 
+261122 L99  .38-  1.5+    261123 734  .44+  .10+    261124 P13  .38+  .06+ 
+261122 L99  .00   .43+    261123 734  .44+  .45-    261124 P13  .28+  .01+ 
+261122 R63  1.5-  .40-    261123 H21  .01-  .15-    261124 P13  .38+  .11- 
+261122 R63  1.1-  .16+    261123 H21  .16+  .26-    261124 P13  .27+  .31+ 
+261122 Z58  .08+  .02-    261123 H21  .02+  .06-    261124 P13  .08+  .09+ 
+261122 R81  .29-  .14-    261123 H21  .02-  .15-    261124 P13  .44-  .29- 
+261122 R81  1.3-  .24+    261123 H21  .04+  .13-    261124 P13  .15-  .12+ 
+261122 Z58  .06+  .50-    261123 P13  .23+  .24-    261124 P13  .09+  .23+ 
+261122 R81  .45-  .23+    261123 P13  .04+  .34+    261124 P13  .14-  .55- 
+261122 Z58  .31+  .07+    261123 P13  .68+  .22-    261125 P13  .12+  .18+ 
+261123 B37  .43+  .46-    261123 P13  .20+  .14-    261125 P13  .65-  .54- 
+261123 B37  .78+  .48-    261123 P13  .12-  .09+    261125 P13  .16-  .07+ 
+
+Station data:
+(734) Farpoint Observatory, Eskridge  (N38.890239 W96.002420)  US/Kansas.
+   Observer G. Hug. 0.69-m reflector + CCD.
+(B37) Obs. de L' Ametlla del Valles, Barcelona  (N41.651212 E2.259340)  Spain.
+     Observer A. Garrigos. 0.51-m f/4.0 reflector + CCD.
+(H21) Astronomical Research Observatory, Westfield  (N39.483054 W87.968270)
+   US/Illinois.  Observer R. Holmes. Measurers S. Foglia, L. Buzzi, T.
+   Linder, R. Holmes. 0.40-m f/5.32 astrograph + CCD.
+(L99) Novosilky  (N50.607686 E30.602810)  Ukraine.  Observer A. M. Kozhukhov.
+   0.30-m f/1.0 astrograph + CMO.
+(P13) Baihuashan Observatory, Beijing  (N39.837554 E115.573330)  China.
+   Observers Z. Wang, B. Liu. Measurer Z. Wang. 0.28-m f/2.2 reflector + CMO.
+(R63) Observatorio Sureste Estelar, Fuente Alamo  (N37.717184 W1.220110)
+   Spain.
+(R81) Obs Vallespir, Sabadell  (N41.563904 E2.087000)  Spain.
+(T05) ATLAS-HKO, Haleakala  (N20.707582 W156.257008)  US/Hawaii.  Observers
+   L. Denneau, R. Siverd, J. Tonry, H. Weiland. Measurers L. Denneau, N.
+   Erasmus, A. Fitzsimmons, J. Robinson, R. Siverd, J. Tonry, H. Weiland.
+   0.5-m f/2.0 Schmidt + CCD.
+(X04) MCD Observatory, Saint-Anaclet  (N48.469951 W68.432530)  Canada/Quebec.
+(Z58) ESA TBT Cebreros Observatory  (N40.454053 W4.369320)  Spain.  Observer
+   H. ESA Pipeline. Measurers M. Micheli, F. Oca\~na, D. Koschny. 0.56-m
+   f/2.52 astrograph prime-focus corrector + 4K CCD.

@@ -1,0 +1,77 @@
+{
+  "num": 1,
+  "ids":
+  [
+    "CE6"
+  ],
+  "objects":
+  {
+    "CE6":
+    {
+      "object": "CE6",
+      "packed": "CE6",
+      "created": 2461370.08335,
+      "created iso": "2026-11-25T14:00:01Z",
+      "Find_Orb_version": 2461334.50000,
+      "Find_Orb_version_iso": "2026-10-21T00:00:00Z",
+      "elements":
+      {
+        "central body": "Earth",
+        "frame": "J2000 equator",
+        "reference": "Find_Orb",
+        "epoch_iso": "2026-02-06T00:00:00Z",
+        "epoch":  2461077.50000000,
+        "P":  33.5155347194964, "P sigma": 0.000932,
+        "M": 322.9396895430526, "M sigma": 0.011,
+        "n":  10.7412876748937, "n sigma": 0.000299,
+        "a":   0.0029352191268, "a sigma": 5.44e-8,
+        "e":   0.0786043130614, "e sigma": 7.99e-6,
+        "q":   0.0027044982436, "q sigma": 5.9e-8,
+        "Q":   0.0031659400099, "Q sigma": 5.93e-8,
+        "i":  84.8349704428860, "i sigma": 0.00022,
+        "arg_per":  238.1271979347100, "arg_per sigma":  0.013,
+        "asc_node": 346.3109817653760, "asc_node sigma": 0.00008,
+        "Tp": 2461080.95026701, "Tp sigma": 0.00099,
+        "Tp_iso": "2026-02-09T10:48:23.069Z",
+        "AMR": 0.0179606354, "sigma_AMR": 0.00576,
+        "H":  28.94,
+        "G":   0.15,
+        "rms_residual": 0.59243,
+        "weighted_rms_residual": 0.9755,
+        "n_resids": 52,
+        "U": 7.2923,
+        "MOIDs":
+        {
+          "Mercury" : 0.000000,
+          "Venus" : 0.000000,
+          "Earth" : 0.002204,
+          "Mars" : 0.000000,
+          "Jupiter" : 0.000000,
+          "Saturn" : 0.000000,
+          "Uranus" : 0.000000,
+          "Neptune" : 0.000000 
+        }
+      },
+      "observations":
+      {
+        "count": 27,
+        "used": 26,
+        "earliest": 2461070.95654700,
+        "latest": 2461078.01121200,
+        "earliest iso": "2026-01-30T10:57:25.660Z",
+        "latest iso": "2026-02-06T12:16:08.716Z",
+        "earliest_used": 2461070.95654700,
+        "latest_used": 2461078.01121200,
+        "earliest_used iso": "2026-01-30T10:57:25.660Z",
+        "latest_used iso": "2026-02-06T12:16:08.716Z",
+        "earliest_unbanned": 2461070.95654700,
+        "latest_unbanned": 2461078.01121200,
+        "earliest_unbanned iso": "2026-01-30T10:57:25.660Z",
+        "latest_unbanned iso": "2026-02-06T12:16:08.716Z",
+        "residuals":
+        [
+        ]
+      }
+    }
+  }
+}

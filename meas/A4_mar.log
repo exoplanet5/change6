@@ -1,0 +1,66 @@
+W68 04a61079o0433o 2026-02-08 05:21 snr=  1.8 mag=18.77 off= -171.3/+134.6" plate=2192/0.24" low_snr,ambiguous
+W68 04a61079o0439o 2026-02-08 05:25 snr=  8.5 mag=13.69 off= -245.6/-182.1" plate=2378/0.22" blend,ambiguous
+W68 04a61079o0459o 2026-02-08 05:39 snr=  0.3 mag=18.71 off= -942.9/-229.3" plate=2283/0.21" low_snr,shape,blend,ambiguous
+W68 04a61079o0611o 2026-02-08 07:23 snr= 10.2 mag=13.62 off= +458.1/ -66.9" plate=4505/0.16" blend,ambiguous
+W68 04a61079o0673o 2026-02-08 08:06 snr= 11.0 mag=14.56 off= -538.6/+129.9" plate=4997/0.16" blend,ambiguous
+W68 04a61079o0727o 2026-02-08 08:44 snr=  8.9 mag=14.37 off=+1536.5/ +58.9" plate=5232/0.16" blend,ambiguous
+W68 04a61079o0780o 2026-02-08 09:21 snr=  7.9 mag=14.06 off= +184.0/ -47.7" plate=4106/0.17" blend,ambiguous
+W68 04a61081o0516o 2026-02-10 06:13 snr=  3.2 mag=10.12 off= +630.2/+173.4" plate=1391/0.13" low_snr
+W68 04a61081o0553o 2026-02-10 06:38 snr=  7.9 mag=14.18 off= +818.7/ -63.3" plate=1245/0.12" blend,ambiguous
+W68 04a61081o0560o 2026-02-10 06:43 snr=  8.7 mag=14.00 off= +680.8/-131.4" plate=1325/0.13" blend,ambiguous
+W68 04a61081o0571o 2026-02-10 06:50 snr= 11.6 mag=12.49 off=  +10.7/ -71.7" plate=1431/0.13" shape
+W68 04a61082o0728o 2026-02-11 08:40 snr=  7.6 mag=13.00 off=+1155.5/ -30.2" plate=1050/0.19" 
+W68 04a61082o0738o 2026-02-11 08:47 snr= 11.2 mag=14.62 off=  +14.7/+113.2" plate=1850/0.19" blend,ambiguous
+W68 04a61082o0744o 2026-02-11 08:51 snr= 11.3 mag=14.56 off= +221.1/ +84.9" plate=1792/0.17" blend,ambiguous
+W68 04a61082o0750o 2026-02-11 08:55 snr= 10.8 mag=15.93 off= +552.8/ +35.0" plate=1211/0.19" shape,blend
+W68 04a61082o0762o 2026-02-11 09:03 snr= 11.9 mag=15.07 off=  -55.1/ -75.9" plate=1196/0.19" shape,blend
+W68 04a61082o0779o 2026-02-11 09:15 snr=  9.2 mag=10.74 off= +885.5/ +69.9" plate=1219/0.21" 
+W68 04a61082o0781o 2026-02-11 09:16 snr=  8.0 mag=13.72 off= -251.5/ -52.8" plate=1621/0.19" blend,ambiguous
+W68 04a61082o0789o 2026-02-11 09:22 snr= 11.0 mag=15.09 off= +983.1/  +7.3" plate=1344/0.20" blend,ambiguous
+T08 01a61097o0224o 2026-02-26 07:44 snr=  7.5 mag=17.80 off=   -2.1/  +0.5" plate=15/0.35" 
+T08 01a61097o0228o 2026-02-26 07:47 snr=  7.7 mag=17.82 off=   -2.1/  +0.6" plate=16/0.24" 
+T08 01a61097o0234o 2026-02-26 07:51 snr=  3.3 mag=18.57 off=   -1.7/  -1.1" plate=14/0.11" low_snr,blend
+T08 01a61097o0250o 2026-02-26 08:01 snr=  6.9 mag=17.93 off=   -3.0/  +1.1" plate=12/0.33" 
+T08 01a61098o0362o 2026-02-27 09:14 snr=  7.2 mag=17.77 off=   -0.3/  +0.5" plate=5/0.05" 
+T08 01a61098o0366o 2026-02-27 09:16 snr=  9.0 mag=17.86 off=   -0.5/  +0.7" plate=3/0.21" weak_plate
+T08 01a61098o0372o 2026-02-27 09:20 snr=  9.6 mag=17.58 off=   -1.2/  +0.1" plate=9/0.25" 
+T08 01a61098o0384o 2026-02-27 09:28 snr=  3.9 mag=18.18 off=   +0.3/  +0.0" plate=8/0.41" low_snr
+T08 01a61098o0484o 2026-02-27 10:35 snr=  8.3 mag=17.40 off=   +0.2/  +0.1" plate=7/0.36" 
+T08 01a61098o0489o 2026-02-27 10:38 snr=  7.1 mag=17.94 off=   -0.7/  +0.7" plate=11/0.23" 
+T08 01a61098o0494o 2026-02-27 10:42 snr=  9.0 mag=17.57 off=   -1.0/  -0.0" plate=10/0.14" 
+T08 01a61098o0499o 2026-02-27 10:45 snr= 12.2 mag=17.01 off=   +0.1/  +0.7" plate=9/0.26" 
+T08 01a61098o0784o 2026-02-27 13:55 snr=  8.0 mag=17.84 off=   -0.8/  +0.3" plate=8/0.11" 
+T08 01a61105o0514o 2026-03-06 10:43 snr= 10.2 mag=17.32 off=   +2.2/  -0.7" plate=28/0.19" blend
+T08 01a61105o0520o 2026-03-06 10:47 snr=  8.9 mag=17.29 off=   +3.2/  +0.6" plate=23/0.23" 
+T08 01a61105o0536o 2026-03-06 10:58 snr=  8.4 mag=17.37 off=   +3.0/  +0.4" plate=23/0.18" 
+T08 01a61105o0562o 2026-03-06 11:15 snr=  8.0 mag=17.38 off=   +3.1/  +0.4" plate=23/0.25" 
+M22 03a61107o0445o 2026-03-07 22:40 snr=  7.4 mag=17.70 off=   +0.3/  -4.4" plate=75/0.14" blend
+M22 03a61107o0514o 2026-03-07 23:27 snr=  0.3 mag=20.55 off=   -2.8/  +6.5" plate=74/0.14" low_snr,blend
+M22 03a61107o0520o 2026-03-07 23:31 snr=  3.3 mag=18.11 off=   +0.6/  -3.6" plate=71/0.14" low_snr,blend
+M22 03a61107o0531o 2026-03-07 23:38 snr=  2.9 mag=17.95 off=   +0.8/  -3.1" plate=67/0.15" low_snr,blend,ambiguous
+W68 04a61108o0066o 2026-03-09 06:15 snr=  8.8 mag=16.44 off=  -45.4/  -3.3" plate=72/0.13" blend
+W68 04a61108o0067o 2026-03-09 06:15 snr= 10.1 mag=14.47 off=   -6.8/  +4.4" plate=36/0.12" shape,blend
+W68 04a61108o0072o 2026-03-09 06:19 snr=  0.8 mag=18.10 off=  -31.8/  +2.8" plate=71/0.12" low_snr,blend,ambiguous
+W68 04a61108o0078o 2026-03-09 06:23 snr=  3.5 mag=17.03 off=  -15.9/ -12.8" plate=46/0.13" low_snr,blend,ambiguous
+W68 04a61108o0128o 2026-03-09 06:57 snr=  3.7 mag=17.64 off=  -18.2/ -10.0" plate=69/0.10" low_snr,blend
+W68 04a61109o0501o 2026-03-10 05:38 snr=  3.2 mag=18.21 off=   -7.5/  -2.2" plate=57/0.15" low_snr,blend,ambiguous
+W68 04a61109o0507o 2026-03-10 05:42 snr=  3.4 mag=17.46 off=  +18.3/ +10.4" plate=52/0.17" low_snr,blend,ambiguous
+W68 04a61109o0518o 2026-03-10 05:49 snr=  5.1 mag=17.79 off=  -33.9/ +16.4" plate=44/0.14" blend,ambiguous
+W68 04a61109o0566o 2026-03-10 06:23 snr=  nan mag=  nan off=   +nan/  +nan" plate=22/0.16" no_detection
+M22 03a61110o0676o 2026-03-11 01:11 snr=  6.7 mag=17.97 off=  -52.6/ -11.1" plate=37/0.17" blend
+M22 03a61110o0683o 2026-03-11 01:16 snr=  0.9 mag=18.05 off=  +47.2/  -6.5" plate=36/0.19" low_snr,blend,ambiguous
+M22 03a61110o0716o 2026-03-11 01:39 snr=  4.1 mag=18.27 off=  -22.8/  -3.1" plate=45/0.19" low_snr,blend,ambiguous
+M22 03a61110o0727o 2026-03-11 01:46 snr=  4.1 mag=18.68 off=  -61.4/ -17.1" plate=41/0.16" low_snr,blend
+M22 03a61110o0760o 2026-03-11 02:09 snr=  7.4 mag=15.60 off=  +60.7/  -5.2" plate=42/0.13" blend
+M22 03a61110o0765o 2026-03-11 02:13 snr=  3.1 mag=18.45 off=  -45.4/ +11.0" plate=47/0.23" low_snr,blend,ambiguous
+M22 03a61110o0771o 2026-03-11 02:17 snr=  2.7 mag=19.00 off=  -18.4/ -11.6" plate=46/0.18" low_snr,blend,ambiguous
+M22 03a61110o0803o 2026-03-11 02:38 snr=  6.9 mag=15.44 off=  +58.9/ -17.1" plate=46/0.13" blend,ambiguous
+W68 04a61112o0800o 2026-03-13 09:04 snr=  2.3 mag=18.96 off=  -70.7/  +9.2" plate=23/0.29" low_snr,blend,ambiguous
+W68 04a61112o0807o 2026-03-13 09:09 snr=  3.4 mag=18.56 off=  +22.1/ -17.7" plate=22/0.33" low_snr,blend
+W68 04a61112o0818o 2026-03-13 09:16 snr=  2.1 mag=18.92 off=  +77.9/ +16.0" plate=18/0.20" low_snr,blend,ambiguous
+W68 04a61112o0846o 2026-03-13 09:35 snr=  1.8 mag=18.29 off= -110.6/  +2.3" plate=27/0.37" low_snr,blend
+T05 02a61124o0212o 2026-03-25 07:32 snr=  8.9 mag=16.64 off= -440.8/ +14.9" plate=1119/0.17" blend,ambiguous
+T05 02a61124o0219o 2026-03-25 07:37 snr= 10.6 mag=15.43 off= +681.7/ -80.3" plate=1062/0.16" blend,ambiguous
+T05 02a61124o0233o 2026-03-25 07:46 snr=  8.9 mag=16.04 off= +474.0/ +19.8" plate=1093/0.18" blend,ambiguous
+T05 02a61124o0257o 2026-03-25 08:02 snr= 10.1 mag=15.41 off=-1366.1/ -64.2" plate=1129/0.18" blend,ambiguous
+65 frames measured, 21 pass -> meas/A4_mar_good.obs

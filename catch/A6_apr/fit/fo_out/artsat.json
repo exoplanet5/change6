@@ -1,0 +1,22 @@
+{
+  "header": {
+    "name": "J. Doe",
+    "email": "john_doe@example.com",
+    "comment": "Identified as artsat. Default identification comment.  Linkage written 2026 Nov 24  9:45:54 UTC.  Find_Orb version 2026 Oct 21."
+  },
+  "links": {
+    "link_0": {
+      "designations": [
+         "ARTSAT"
+        ],
+      "trksubs": [
+        [
+        "C467XQ1",
+        "2026 04 23.17786",
+        "703"
+        ]
+      ],
+      "identification_type": "neocp"
+    }
+  }
+}

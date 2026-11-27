@@ -1,0 +1,1 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/fits/mar_atlas_grav/obs.txt -c -O /Users/mickey/ciscluar/change6/fits/mar_atlas_grav/fo -h 3 -q -x /Users/mickey/.cache/catch-atlas/fo_config/

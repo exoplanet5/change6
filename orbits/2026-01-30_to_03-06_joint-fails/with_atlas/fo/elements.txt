@@ -1,0 +1,30 @@
+Orbital elements:  CE6ATLS
+   Perigee 2026 Mar 8.98298 +/- 0.00311 TT = 23:35:29 (JD 2461108.48298)
+Epoch 2026 Mar  6.0 TT; AMR 0.12369 +/- 0.0504 m^2/kg            Find_Orb
+M 327.50452696 +/- 0.039            (J2000 equator)
+n  10.89361706 +/- 0.00188          Peri.  243.54772 +/- 0.040
+a434999.512 +/- 50.1                Node   340.83674 +/- 0.00029
+e   0.0801388 +/- 6.3e-5            Incl.   83.93571 +/- 0.00050
+P  33.0463d                H 29.30  G  0.15   U  8.5
+q 400139.153 +/- 18.9    Q 469859.870 +/- 81.5
+42 of 71 observations 2026 Feb. 26-Mar. 6; mean residual 0".46
+# 1 00000U          26065.00000000  .00000000  00000-0  00000-0 0    02
+# 2 00000 083.9390 341.2025 0841252 241.6517 329.4053 00.02995857    00
+# State vector (heliocentric equatorial J2000):
+#   -0.960750599182  +0.235391597751  +0.100577506068 AU
+#   -4.471029484442 -15.448159042374  -7.150324706139 mAU/day
+# State vector relative to central body:
+#   -0.002354102125   0.000686431434  -0.001170622129 AU
+#    0.246544233880  -0.143801146416  -0.516777690635 mAU/day
+# Elements written: 24 Nov 2026 12:17:39 (JD 2461369.012262)
+# Full range of obs: 2026 Jan. 30-Mar. 6 (71 observations)
+# Find_Orb ver: 2026 Oct 21
+# Perturbers: 00000428 ;  JPL DE-440
+# Barbee-style encounter velocity: -0.9998 km/s
+# Diameter 5.7 meters (assuming 10% albedo)
+# Score: 0.352165
+#  $Name=CE6ATLS  $Ty=2026  $Tm=03  $Td=10.927225  $MA=355.39836
+#  $ecc=0.0409487  $Eqnx=2000.
+#  $a=1.0365642  $Peri=188.30333  $Node=341.77699  $Incl=1.35486
+#  $EpJD=2461105.500  $q=0.994118  $T=2461110.427226  $H=29.3
+# Sigmas avail: 1

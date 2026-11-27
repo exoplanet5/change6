@@ -1,0 +1,77 @@
+{
+  "num": 1,
+  "ids":
+  [
+    "ZTF10B1"
+  ],
+  "objects":
+  {
+    "ZTF10B1":
+    {
+      "object": "ZTF10B1",
+      "packed": "ZTF10B1",
+      "created": 2461369.01227,
+      "created iso": "2026-11-24T12:17:39Z",
+      "Find_Orb_version": 2461334.50000,
+      "Find_Orb_version_iso": "2026-10-21T00:00:00Z",
+      "elements":
+      {
+        "central body": "Earth",
+        "frame": "J2000 equator",
+        "reference": "Find_Orb",
+        "epoch_iso": "2026-03-01T00:00:00Z",
+        "epoch":  2461100.50000000,
+        "P":  34.5991936036654,
+        "M":  37.0475343930389,
+        "n":  10.4048667759084,
+        "a":   0.0029981526766,
+        "e":   0.1805490417147,
+        "q":   0.0024568390839,
+        "Q":   0.0035394662692,
+        "i":  84.4702439965375,
+        "arg_per":   91.1076894435833,
+        "asc_node": 342.6263045279831,
+        "Tp": 2461096.93940329,
+        "Tp_iso": "2026-02-25T10:32:44.444Z",
+        "AMR": 0.0409041545,
+        "H":  29.23,
+        "G":   0.15,
+        "rms_residual": 0.52135,
+        "weighted_rms_residual": 0.8456,
+        "n_resids": 90,
+        "U": 7.2257,
+        "MOIDs":
+        {
+          "Mercury" : 0.000000,
+          "Venus" : 0.000000,
+          "Earth" : 0.002495,
+          "Mars" : 0.000000,
+          "Jupiter" : 0.000000,
+          "Saturn" : 0.000000,
+          "Uranus" : 0.000000,
+          "Neptune" : 0.000000 
+        }
+      },
+      "observations":
+      {
+        "count": 49,
+        "used": 45,
+        "earliest": 2461072.80394200,
+        "latest": 2461105.16059600,
+        "earliest iso": "2026-02-01T07:17:40.588Z",
+        "latest iso": "2026-03-05T15:51:15.494Z",
+        "earliest_used": 2461072.80394200,
+        "latest_used": 2461100.79137700,
+        "earliest_used iso": "2026-02-01T07:17:40.588Z",
+        "latest_used iso": "2026-03-01T06:59:34.972Z",
+        "earliest_unbanned": 2461072.80394200,
+        "latest_unbanned": 2461105.16059600,
+        "earliest_unbanned iso": "2026-02-01T07:17:40.588Z",
+        "latest_unbanned iso": "2026-03-05T15:51:15.494Z",
+        "residuals":
+        [
+        ]
+      }
+    }
+  }
+}

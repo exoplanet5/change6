@@ -1,0 +1,326 @@
+######## P2_feb (feb_ext.txt)  2026-11-24T12:18:08
+[track] CE6_P2_feb: 2026-01-15 10:57:25 .. 2026-02-21 12:16:08 UTC, sites M22 T05 T08 W68 -> catch/P2_feb
+[fit] 26/27 obs used, rms 0.59", arc 7.05 d, SRP on
+[plan] 120 /fixed queries (~5.0 min live), 5646/32019 samples observable, 0 dropped by --max-sigma
+       T05+T08    37 segments
+       W68        41 segments
+       M22        42 segments
+[live] /fixed?[["dec","-82.512951d"],["intersection_type","ImageIntersectsArea"],["ra","259.224864d"],["radius",117.696],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-82.515038d"],["intersection_type","ImageIntersectsArea"],["ra","282.973798d"],["radius",82.313],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-81.962473d"],["intersection_type","ImageIntersectsArea"],["ra","283.039084d"],["radius",117.796],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-80.780519d"],["intersection_type","ImageIntersectsArea"],["ra","302.793898d"],["radius",87.166],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-75.240402d"],["intersection_type","ImageIntersectsArea"],["ra","321.720467d"],["radius",117.276],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-72.781832d"],["intersection_type","ImageIntersectsArea"],["ra","328.462363d"],["radius",79.967],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-72.375054d"],["intersection_type","ImageIntersectsArea"],["ra","327.111108d"],["radius",116.881],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-69.730977d"],["intersection_type","ImageIntersectsArea"],["ra","332.326905d"],["radius",83.084],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-63.170379d"],["intersection_type","ImageIntersectsArea"],["ra","336.418580d"],["radius",116.63],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-61.309410d"],["intersection_type","ImageIntersectsArea"],["ra","338.090074d"],["radius",13.794],["sources",["atlas_sutherland"]],["st
+[search] 10/120 segments, 0 unique frames, 19s elapsed, ETA 208s
+[live] /fixed?[["dec","-60.272397d"],["intersection_type","ImageIntersectsArea"],["ra","338.058850d"],["radius",103.474],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-51.150919d"],["intersection_type","ImageIntersectsArea"],["ra","341.831325d"],["radius",80.172],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-48.156640d"],["intersection_type","ImageIntersectsArea"],["ra","342.711300d"],["radius",72.408],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-47.575116d"],["intersection_type","ImageIntersectsArea"],["ra","343.230393d"],["radius",17.784],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-38.942163d"],["intersection_type","ImageIntersectsArea"],["ra","344.900253d"],["radius",57.089],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-35.922424d"],["intersection_type","ImageIntersectsArea"],["ra","345.457540d"],["radius",52.95],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-34.869477d"],["intersection_type","ImageIntersectsArea"],["ra","345.847834d"],["radius",32.097],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-26.773028d"],["intersection_type","ImageIntersectsArea"],["ra","346.901837d"],["radius",42.124],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-23.774187d"],["intersection_type","ImageIntersectsArea"],["ra","347.281592d"],["radius",39.887],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-22.451573d"],["intersection_type","ImageIntersectsArea"],["ra","347.568371d"],["radius",38.557],["sources",["atlas_haleakela","atlas_
+[search] 20/120 segments, 0 unique frames, 37s elapsed, ETA 186s
+[live] /fixed?[["dec","-14.760497d"],["intersection_type","ImageIntersectsArea"],["ra","348.251612d"],["radius",30.565],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-11.790352d"],["intersection_type","ImageIntersectsArea"],["ra","348.476876d"],["radius",28.739],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-10.204523d"],["intersection_type","ImageIntersectsArea"],["ra","348.630849d"],["radius",43.097],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-2.728790d"],["intersection_type","ImageIntersectsArea"],["ra","348.799761d"],["radius",19.993],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","0.342739d"],["intersection_type","ImageIntersectsArea"],["ra","348.823095d"],["radius",19.612],["sources",["atlas_rio_hurtado"]],["sta
+[live] /fixed?[["dec","2.197441d"],["intersection_type","ImageIntersectsArea"],["ra","348.898990d"],["radius",44.783],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","9.543225d"],["intersection_type","ImageIntersectsArea"],["ra","349.333532d"],["radius",12.587],["sources",["atlas_sutherland"]],["star
+[live] /fixed?[["dec","12.705489d"],["intersection_type","ImageIntersectsArea"],["ra","349.576983d"],["radius",11.251],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","14.884257d"],["intersection_type","ImageIntersectsArea"],["ra","349.801373d"],["radius",47.555],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","28.258128d"],["intersection_type","ImageIntersectsArea"],["ra","351.197377d"],["radius",50.847],["sources",["atlas_haleakela","atlas_m
+[search] 30/120 segments, 0 unique frames, 56s elapsed, ETA 168s
+[live] /fixed?[["dec","42.482191d"],["intersection_type","ImageIntersectsArea"],["ra","353.222358d"],["radius",55.83],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","57.468107d"],["intersection_type","ImageIntersectsArea"],["ra","356.762810d"],["radius",68.236],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","73.070298d"],["intersection_type","ImageIntersectsArea"],["ra","6.597290d"],["radius",117.882],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","75.765598d"],["intersection_type","ImageIntersectsArea"],["ra","15.083860d"],["radius",106.905],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","84.605887d"],["intersection_type","ImageIntersectsArea"],["ra","75.675104d"],["radius",117.835],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","82.849698d"],["intersection_type","ImageIntersectsArea"],["ra","104.261570d"],["radius",107.305],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","73.603467d"],["intersection_type","ImageIntersectsArea"],["ra","149.950136d"],["radius",117.718],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","70.109717d"],["intersection_type","ImageIntersectsArea"],["ra","150.257443d"],["radius",104.432],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","58.640335d"],["intersection_type","ImageIntersectsArea"],["ra","159.763323d"],["radius",117.416],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","55.243307d"],["intersection_type","ImageIntersectsArea"],["ra","158.974629d"],["radius",99.004],["sources",["atlas_haleakela","atlas_m
+[search] 40/120 segments, 24 unique frames, 74s elapsed, ETA 149s
+[live] /fixed?[["dec","49.414912d"],["intersection_type","ImageIntersectsArea"],["ra","161.438408d"],["radius",72.703],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","45.794976d"],["intersection_type","ImageIntersectsArea"],["ra","162.278072d"],["radius",107.693],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","43.702022d"],["intersection_type","ImageIntersectsArea"],["ra","163.408456d"],["radius",116.538],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","40.585158d"],["intersection_type","ImageIntersectsArea"],["ra","162.562382d"],["radius",81.781],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","35.600197d"],["intersection_type","ImageIntersectsArea"],["ra","164.157896d"],["radius",114.675],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","32.283442d"],["intersection_type","ImageIntersectsArea"],["ra","164.682025d"],["radius",116.363],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","29.544555d"],["intersection_type","ImageIntersectsArea"],["ra","165.376755d"],["radius",116.813],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","30.341075d"],["intersection_type","ImageIntersectsArea"],["ra","164.168117d"],["radius",6.409],["sources",["atlas_rio_hurtado"]],["sta
+[live] /fixed?[["dec","26.684944d"],["intersection_type","ImageIntersectsArea"],["ra","164.574894d"],["radius",65.124],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","22.544550d"],["intersection_type","ImageIntersectsArea"],["ra","165.824630d"],["radius",117.68],["sources",["atlas_sutherland"]],["sta
+[search] 50/120 segments, 28 unique frames, 93s elapsed, ETA 130s
+[live] /fixed?[["dec","19.360517d"],["intersection_type","ImageIntersectsArea"],["ra","166.151896d"],["radius",117.343],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","20.595957d"],["intersection_type","ImageIntersectsArea"],["ra","165.300738d"],["radius",6.027],["sources",["atlas_sutherland"]],["star
+[live] /fixed?[["dec","16.255504d"],["intersection_type","ImageIntersectsArea"],["ra","166.574926d"],["radius",116.808],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","17.357393d"],["intersection_type","ImageIntersectsArea"],["ra","165.584819d"],["radius",10.283],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","13.616665d"],["intersection_type","ImageIntersectsArea"],["ra","165.767789d"],["radius",52.275],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","10.143050d"],["intersection_type","ImageIntersectsArea"],["ra","166.749373d"],["radius",117.238],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","7.052833d"],["intersection_type","ImageIntersectsArea"],["ra","166.834346d"],["radius",116.752],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","8.105425d"],["intersection_type","ImageIntersectsArea"],["ra","166.094187d"],["radius",14.158],["sources",["atlas_sutherland"]],["star
+[live] /fixed?[["dec","3.615336d"],["intersection_type","ImageIntersectsArea"],["ra","166.943676d"],["radius",117.123],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","4.929187d"],["intersection_type","ImageIntersectsArea"],["ra","166.103490d"],["radius",21.046],["sources",["atlas_rio_hurtado"]],["sta
+[search] 60/120 segments, 28 unique frames, 111s elapsed, ETA 111s
+[live] /fixed?[["dec","1.076540d"],["intersection_type","ImageIntersectsArea"],["ra","166.046987d"],["radius",48.285],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","-2.024940d"],["intersection_type","ImageIntersectsArea"],["ra","167.029016d"],["radius",117.932],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-5.091647d"],["intersection_type","ImageIntersectsArea"],["ra","167.235314d"],["radius",117.947],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-4.182037d"],["intersection_type","ImageIntersectsArea"],["ra","166.416198d"],["radius",19.647],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","-8.798656d"],["intersection_type","ImageIntersectsArea"],["ra","167.462915d"],["radius",116.903],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-7.291210d"],["intersection_type","ImageIntersectsArea"],["ra","166.624392d"],["radius",22.003],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-11.215320d"],["intersection_type","ImageIntersectsArea"],["ra","166.739302d"],["radius",38.071],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-13.858885d"],["intersection_type","ImageIntersectsArea"],["ra","168.040826d"],["radius",116.911],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-16.912163d"],["intersection_type","ImageIntersectsArea"],["ra","168.374203d"],["radius",117.813],["sources",["atlas_rio_hurtado"]],["
+[retry 1] ProxyError: HTTPSConnectionPool(host='catch-api.astro.umd.edu', port=443): Max retries exceeded with url: /fixed?ra=167.466628d&dec=-16.185279d&radius=30.626&start_date=2026-02-06+01%3A38%3A55.549&stop_date=2026-02-06+03%3A35%3A55.549&sources=atlas_sutherland&intersection_type=ImageIntersectsArea (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+[live] /fixed?[["dec","-16.185279d"],["intersection_type","ImageIntersectsArea"],["ra","167.466628d"],["radius",30.626],["sources",["atlas_sutherland"]],["st
+[search] 70/120 segments, 28 unique frames, 137s elapsed, ETA 98s
+[live] /fixed?[["dec","-21.078270d"],["intersection_type","ImageIntersectsArea"],["ra","168.619863d"],["radius",117.863],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-19.303542d"],["intersection_type","ImageIntersectsArea"],["ra","167.780341d"],["radius",34.422],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-23.418436d"],["intersection_type","ImageIntersectsArea"],["ra","167.916369d"],["radius",36.323],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-25.704018d"],["intersection_type","ImageIntersectsArea"],["ra","169.467107d"],["radius",116.991],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-28.836305d"],["intersection_type","ImageIntersectsArea"],["ra","169.898908d"],["radius",117.981],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-28.274298d"],["intersection_type","ImageIntersectsArea"],["ra","168.897847d"],["radius",46.544],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-31.457618d"],["intersection_type","ImageIntersectsArea"],["ra","169.306028d"],["radius",49.236],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-33.585584d"],["intersection_type","ImageIntersectsArea"],["ra","170.160447d"],["radius",117.511],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-35.775073d"],["intersection_type","ImageIntersectsArea"],["ra","169.449724d"],["radius",31.206],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-37.992540d"],["intersection_type","ImageIntersectsArea"],["ra","171.334084d"],["radius",117.48],["sources",["atlas_sutherland"]],["st
+[search] 80/120 segments, 40 unique frames, 155s elapsed, ETA 78s
+[live] /fixed?[["dec","-41.132551d"],["intersection_type","ImageIntersectsArea"],["ra","171.944871d"],["radius",116.699],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-40.672243d"],["intersection_type","ImageIntersectsArea"],["ra","170.764155d"],["radius",53.687],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-43.870372d"],["intersection_type","ImageIntersectsArea"],["ra","171.355944d"],["radius",58.066],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-46.380697d"],["intersection_type","ImageIntersectsArea"],["ra","172.297700d"],["radius",117.923],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-48.336917d"],["intersection_type","ImageIntersectsArea"],["ra","171.580789d"],["radius",20.585],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-50.424552d"],["intersection_type","ImageIntersectsArea"],["ra","174.102249d"],["radius",117.862],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-53.211042d"],["intersection_type","ImageIntersectsArea"],["ra","173.571207d"],["radius",59.902],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-53.521791d"],["intersection_type","ImageIntersectsArea"],["ra","175.084903d"],["radius",116.777],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-56.420554d"],["intersection_type","ImageIntersectsArea"],["ra","174.566764d"],["radius",67.327],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-59.389076d"],["intersection_type","ImageIntersectsArea"],["ra","175.814973d"],["radius",91.843],["sources",["atlas_haleakela","atlas_
+[search] 90/120 segments, 55 unique frames, 172s elapsed, ETA 57s
+[live] /fixed?[["dec","-62.898109d"],["intersection_type","ImageIntersectsArea"],["ra","179.041056d"],["radius",117.999],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-65.795756d"],["intersection_type","ImageIntersectsArea"],["ra","178.813655d"],["radius",66.101],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-65.954583d"],["intersection_type","ImageIntersectsArea"],["ra","181.059094d"],["radius",116.426],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-68.941725d"],["intersection_type","ImageIntersectsArea"],["ra","181.072783d"],["radius",72.589],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-75.045556d"],["intersection_type","ImageIntersectsArea"],["ra","191.561841d"],["radius",117.855],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-77.935733d"],["intersection_type","ImageIntersectsArea"],["ra","194.085986d"],["radius",69.61],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","-77.831287d"],["intersection_type","ImageIntersectsArea"],["ra","198.457296d"],["radius",117.468],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-80.684518d"],["intersection_type","ImageIntersectsArea"],["ra","203.945173d"],["radius",74.495],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-83.373935d"],["intersection_type","ImageIntersectsArea"],["ra","251.220216d"],["radius",117.637],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-83.752450d"],["intersection_type","ImageIntersectsArea"],["ra","278.061472d"],["radius",73.11],["sources",["atlas_sutherland"]],["sta
+[search] 100/120 segments, 79 unique frames, 190s elapsed, ETA 38s
+[live] /fixed?[["dec","-82.835382d"],["intersection_type","ImageIntersectsArea"],["ra","278.374460d"],["radius",116.551],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-81.911714d"],["intersection_type","ImageIntersectsArea"],["ra","300.388594d"],["radius",76.272],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-75.913476d"],["intersection_type","ImageIntersectsArea"],["ra","318.277336d"],["radius",116.952],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-73.629950d"],["intersection_type","ImageIntersectsArea"],["ra","325.668860d"],["radius",73.003],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-72.943627d"],["intersection_type","ImageIntersectsArea"],["ra","323.517501d"],["radius",117.058],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-70.513399d"],["intersection_type","ImageIntersectsArea"],["ra","329.239532d"],["radius",74.366],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-63.951327d"],["intersection_type","ImageIntersectsArea"],["ra","331.860764d"],["radius",104.34],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-61.348969d"],["intersection_type","ImageIntersectsArea"],["ra","333.054596d"],["radius",67.895],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-60.970758d"],["intersection_type","ImageIntersectsArea"],["ra","335.540193d"],["radius",50.125],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-57.410830d"],["intersection_type","ImageIntersectsArea"],["ra","337.216861d"],["radius",22.024],["sources",["atlas_rio_hurtado"]],["s
+[search] 110/120 segments, 79 unique frames, 207s elapsed, ETA 19s
+[live] /fixed?[["dec","-52.293996d"],["intersection_type","ImageIntersectsArea"],["ra","336.607160d"],["radius",46.707],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-49.326701d"],["intersection_type","ImageIntersectsArea"],["ra","337.412208d"],["radius",37.792],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-47.815256d"],["intersection_type","ImageIntersectsArea"],["ra","339.867536d"],["radius",6.879],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","-40.123379d"],["intersection_type","ImageIntersectsArea"],["ra","339.477246d"],["radius",24.581],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-37.101707d"],["intersection_type","ImageIntersectsArea"],["ra","339.989662d"],["radius",21.038],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-27.997830d"],["intersection_type","ImageIntersectsArea"],["ra","341.329499d"],["radius",12.268],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-24.966128d"],["intersection_type","ImageIntersectsArea"],["ra","341.676157d"],["radius",9.08],["sources",["atlas_rio_hurtado"]],["sta
+[live] /fixed?[["dec","1.317012d"],["intersection_type","ImageIntersectsArea"],["ra","343.020622d"],["radius",7.416],["sources",["atlas_haleakela","atlas_mau
+[live] /fixed?[["dec","14.127062d"],["intersection_type","ImageIntersectsArea"],["ra","343.972861d"],["radius",10.881],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","27.652662d"],["intersection_type","ImageIntersectsArea"],["ra","345.345697d"],["radius",16.889],["sources",["atlas_haleakela","atlas_m
+[search] 120/120 segments, 79 unique frames, 224s elapsed, ETA 0s
+[done] 79 frames returned, 37 may hold the target (35 in frame, 14 already reported); 120 live / 0 cached queries -> catch/P2_feb
+[cutouts] 10/35 (10 downloaded)
+[cutouts] 20/35 (20 downloaded)
+[cutouts] 30/35 (30 downloaded)
+[cutouts] 35/35 (35 downloaded)
+[gallery] catch/P2_feb/gallery.html
+night (UTC) site frames   in  rep  sig(")   mag   lim trail(")
+2026-01-27  T08       4    4    0     1.5  19.2  18.7    14.0
+2026-01-30  T05       4    4    3     0.2  17.8  18.5    17.5
+2026-01-31  T08       4    4    3     0.1  17.6  18.5    15.1
+2026-02-01  T08       4    4    4     0.1  17.4  18.3    16.5
+2026-02-06  T05       4    4    4     0.2  17.9  18.7    16.5
+2026-02-08  W68       8    7    0     0.8  18.3  18.8    16.7
+2026-02-10  W68       4    4    0     2.0  19.1  18.8    16.8
+2026-02-11  W68       5    4    0     3.0  19.6  18.6    12.8
+exit 0
+######## P2_mar (mar_ext.txt)  2026-11-24T12:23:00
+[track] CE6_P2_mar: 2026-02-11 07:44:35 .. 2026-03-21 11:15:50 UTC, sites M22 T05 T08 W68 -> catch/P2_mar
+[fit] 42/44 obs used, rms 0.47", arc 8.15 d, SRP on
+[plan] 130 /fixed queries (~5.4 min live), 5885/32964 samples observable, 0 dropped by --max-sigma
+       T05+T08    38 segments
+       W68        45 segments
+       M22        47 segments
+[live] /fixed?[["dec","-80.292138d"],["intersection_type","ImageIntersectsArea"],["ra","200.168220d"],["radius",99.489],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-82.782838d"],["intersection_type","ImageIntersectsArea"],["ra","234.622327d"],["radius",116.847],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-83.509813d"],["intersection_type","ImageIntersectsArea"],["ra","248.956377d"],["radius",116.57],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-84.047045d"],["intersection_type","ImageIntersectsArea"],["ra","265.978141d"],["radius",117.794],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-83.214084d"],["intersection_type","ImageIntersectsArea"],["ra","262.369174d"],["radius",116.431],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-84.158874d"],["intersection_type","ImageIntersectsArea"],["ra","277.304054d"],["radius",70.558],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-83.024505d"],["intersection_type","ImageIntersectsArea"],["ra","279.075606d"],["radius",117.084],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-82.575391d"],["intersection_type","ImageIntersectsArea"],["ra","295.226062d"],["radius",117.773],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-82.187608d"],["intersection_type","ImageIntersectsArea"],["ra","302.666165d"],["radius",56.334],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-77.137705d"],["intersection_type","ImageIntersectsArea"],["ra","314.836988d"],["radius",117.87],["sources",["atlas_sutherland"]],["st
+[search] 10/130 segments, 8 unique frames, 18s elapsed, ETA 220s
+[live] /fixed?[["dec","-75.287317d"],["intersection_type","ImageIntersectsArea"],["ra","321.437696d"],["radius",116.729],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-74.179978d"],["intersection_type","ImageIntersectsArea"],["ra","321.225716d"],["radius",117.807],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-73.959154d"],["intersection_type","ImageIntersectsArea"],["ra","326.064520d"],["radius",79.749],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-72.095652d"],["intersection_type","ImageIntersectsArea"],["ra","326.328535d"],["radius",117.105],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-70.710914d"],["intersection_type","ImageIntersectsArea"],["ra","329.852753d"],["radius",71.265],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-64.693655d"],["intersection_type","ImageIntersectsArea"],["ra","331.377138d"],["radius",117.776],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-62.158662d"],["intersection_type","ImageIntersectsArea"],["ra","334.487572d"],["radius",117.951],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-61.791252d"],["intersection_type","ImageIntersectsArea"],["ra","332.931118d"],["radius",98.63],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-60.957364d"],["intersection_type","ImageIntersectsArea"],["ra","336.070993d"],["radius",38.183],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-57.821352d"],["intersection_type","ImageIntersectsArea"],["ra","337.184068d"],["radius",45.461],["sources",["atlas_rio_hurtado"]],["s
+[search] 20/130 segments, 8 unique frames, 38s elapsed, ETA 207s
+[retry 1] ProxyError: HTTPSConnectionPool(host='catch-api.astro.umd.edu', port=443): Max retries exceeded with url: /fixed?ra=336.576588d&dec=-52.636292d&radius=67.437&start_date=2026-02-14+17%3A56%3A05.733&stop_date=2026-02-14+20%3A13%3A05.732&sources=atlas_sutherland&intersection_type=ImageIntersectsArea (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+[live] /fixed?[["dec","-52.636292d"],["intersection_type","ImageIntersectsArea"],["ra","336.576588d"],["radius",67.437],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-49.604295d"],["intersection_type","ImageIntersectsArea"],["ra","337.408838d"],["radius",54.423],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-48.118637d"],["intersection_type","ImageIntersectsArea"],["ra","339.877759d"],["radius",21.911],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-40.335844d"],["intersection_type","ImageIntersectsArea"],["ra","339.494469d"],["radius",37.4],["sources",["atlas_sutherland"]],["star
+[live] /fixed?[["dec","-37.289413d"],["intersection_type","ImageIntersectsArea"],["ra","340.010440d"],["radius",29.148],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-28.104177d"],["intersection_type","ImageIntersectsArea"],["ra","341.361142d"],["radius",18.895],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-25.059818d"],["intersection_type","ImageIntersectsArea"],["ra","341.707416d"],["radius",14.999],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","1.227930d"],["intersection_type","ImageIntersectsArea"],["ra","343.016067d"],["radius",10.233],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","14.100832d"],["intersection_type","ImageIntersectsArea"],["ra","343.966169d"],["radius",12.277],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","27.644240d"],["intersection_type","ImageIntersectsArea"],["ra","345.337735d"],["radius",16.616],["sources",["atlas_haleakela","atlas_m
+[search] 30/130 segments, 8 unique frames, 61s elapsed, ETA 204s
+[live] /fixed?[["dec","41.896467d"],["intersection_type","ImageIntersectsArea"],["ra","347.285687d"],["radius",22.026],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","56.814240d"],["intersection_type","ImageIntersectsArea"],["ra","350.624165d"],["radius",35.556],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","62.705241d"],["intersection_type","ImageIntersectsArea"],["ra","356.753247d"],["radius",17.362],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","72.581793d"],["intersection_type","ImageIntersectsArea"],["ra","0.407062d"],["radius",116.108],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","75.384652d"],["intersection_type","ImageIntersectsArea"],["ra","9.030251d"],["radius",115.899],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","77.030861d"],["intersection_type","ImageIntersectsArea"],["ra","14.599594d"],["radius",15.596],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","84.515232d"],["intersection_type","ImageIntersectsArea"],["ra","61.500551d"],["radius",117.727],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","83.046351d"],["intersection_type","ImageIntersectsArea"],["ra","93.552159d"],["radius",116.24],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","81.816331d"],["intersection_type","ImageIntersectsArea"],["ra","106.399861d"],["radius",13.224],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","74.734771d"],["intersection_type","ImageIntersectsArea"],["ra","142.905686d"],["radius",116.499],["sources",["atlas_haleakela","atlas_
+[search] 40/130 segments, 16 unique frames, 78s elapsed, ETA 176s
+[live] /fixed?[["dec","71.030669d"],["intersection_type","ImageIntersectsArea"],["ra","143.486097d"],["radius",116.998],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","69.044424d"],["intersection_type","ImageIntersectsArea"],["ra","144.617392d"],["radius",8.362],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","60.164390d"],["intersection_type","ImageIntersectsArea"],["ra","153.636508d"],["radius",116.432],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","56.503869d"],["intersection_type","ImageIntersectsArea"],["ra","152.814271d"],["radius",114.349],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","52.034757d"],["intersection_type","ImageIntersectsArea"],["ra","155.547105d"],["radius",32.824],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","48.432890d"],["intersection_type","ImageIntersectsArea"],["ra","156.428826d"],["radius",93.487],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","45.809617d"],["intersection_type","ImageIntersectsArea"],["ra","157.501785d"],["radius",117.315],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","42.343573d"],["intersection_type","ImageIntersectsArea"],["ra","156.623335d"],["radius",101.559],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","38.288457d"],["intersection_type","ImageIntersectsArea"],["ra","158.382677d"],["radius",116.352],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","35.068778d"],["intersection_type","ImageIntersectsArea"],["ra","158.943402d"],["radius",117.674],["sources",["atlas_rio_hurtado"]],["s
+[search] 50/130 segments, 34 unique frames, 95s elapsed, ETA 153s
+[live] /fixed?[["dec","36.222522d"],["intersection_type","ImageIntersectsArea"],["ra","157.897787d"],["radius",13.149],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","32.081580d"],["intersection_type","ImageIntersectsArea"],["ra","159.600262d"],["radius",117.306],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","32.782582d"],["intersection_type","ImageIntersectsArea"],["ra","158.384721d"],["radius",25.826],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","28.851466d"],["intersection_type","ImageIntersectsArea"],["ra","158.760586d"],["radius",86.775],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","25.456999d"],["intersection_type","ImageIntersectsArea"],["ra","160.149055d"],["radius",117.531],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","22.296605d"],["intersection_type","ImageIntersectsArea"],["ra","160.492283d"],["radius",117.229],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","23.015034d"],["intersection_type","ImageIntersectsArea"],["ra","159.555353d"],["radius",35.989],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","19.054398d"],["intersection_type","ImageIntersectsArea"],["ra","160.889618d"],["radius",117.768],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","19.737235d"],["intersection_type","ImageIntersectsArea"],["ra","159.841179d"],["radius",43.989],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","16.008723d"],["intersection_type","ImageIntersectsArea"],["ra","160.030445d"],["radius",75.668],["sources",["atlas_haleakela","atlas_m
+[search] 60/130 segments, 34 unique frames, 113s elapsed, ETA 132s
+[live] /fixed?[["dec","13.112200d"],["intersection_type","ImageIntersectsArea"],["ra","161.136814d"],["radius",117.129],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","9.983373d"],["intersection_type","ImageIntersectsArea"],["ra","161.225528d"],["radius",116.741],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","10.432752d"],["intersection_type","ImageIntersectsArea"],["ra","160.353695d"],["radius",53.355],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","6.549533d"],["intersection_type","ImageIntersectsArea"],["ra","161.348749d"],["radius",117.05],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","7.249263d"],["intersection_type","ImageIntersectsArea"],["ra","160.370885d"],["radius",58.254],["sources",["atlas_rio_hurtado"]],["sta
+[live] /fixed?[["dec","3.632189d"],["intersection_type","ImageIntersectsArea"],["ra","160.392093d"],["radius",71.166],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","0.680825d"],["intersection_type","ImageIntersectsArea"],["ra","161.411056d"],["radius",117.963],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","-2.440677d"],["intersection_type","ImageIntersectsArea"],["ra","161.620173d"],["radius",117.742],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-1.938101d"],["intersection_type","ImageIntersectsArea"],["ra","160.743507d"],["radius",47.435],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","-5.781014d"],["intersection_type","ImageIntersectsArea"],["ra","161.944471d"],["radius",117.045],["sources",["atlas_haleakela","atlas_
+[search] 70/130 segments, 34 unique frames, 130s elapsed, ETA 112s
+[live] /fixed?[["dec","-5.067433d"],["intersection_type","ImageIntersectsArea"],["ra","160.962811d"],["radius",47.925],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-8.553841d"],["intersection_type","ImageIntersectsArea"],["ra","161.180728d"],["radius",59.367],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","-11.509941d"],["intersection_type","ImageIntersectsArea"],["ra","162.418061d"],["radius",117.561],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-14.616873d"],["intersection_type","ImageIntersectsArea"],["ra","162.757748d"],["radius",116.808],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-14.107229d"],["intersection_type","ImageIntersectsArea"],["ra","161.811704d"],["radius",47.435],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-18.101850d"],["intersection_type","ImageIntersectsArea"],["ra","163.147235d"],["radius",117.382],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-17.237495d"],["intersection_type","ImageIntersectsArea"],["ra","162.129123d"],["radius",50.609],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-20.715936d"],["intersection_type","ImageIntersectsArea"],["ra","162.421579d"],["radius",52.075],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-23.791973d"],["intersection_type","ImageIntersectsArea"],["ra","163.845218d"],["radius",117.474],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-26.946365d"],["intersection_type","ImageIntersectsArea"],["ra","164.287314d"],["radius",116.73],["sources",["atlas_rio_hurtado"]],["s
+[search] 80/130 segments, 34 unique frames, 148s elapsed, ETA 92s
+[live] /fixed?[["dec","-26.424748d"],["intersection_type","ImageIntersectsArea"],["ra","163.225507d"],["radius",52.854],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-30.674451d"],["intersection_type","ImageIntersectsArea"],["ra","164.728556d"],["radius",117.856],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-29.588906d"],["intersection_type","ImageIntersectsArea"],["ra","163.637729d"],["radius",54.914],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-33.104452d"],["intersection_type","ImageIntersectsArea"],["ra","164.006870d"],["radius",44.129],["sources",["atlas_haleakela","atlas_
+[live] /fixed?[["dec","-36.250156d"],["intersection_type","ImageIntersectsArea"],["ra","165.742903d"],["radius",116.743],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-39.413436d"],["intersection_type","ImageIntersectsArea"],["ra","166.357055d"],["radius",117.43],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-38.913995d"],["intersection_type","ImageIntersectsArea"],["ra","165.091727d"],["radius",57.4],["sources",["atlas_sutherland"]],["star
+[live] /fixed?[["dec","-42.117616d"],["intersection_type","ImageIntersectsArea"],["ra","165.669054d"],["radius",59.59],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-43.567422d"],["intersection_type","ImageIntersectsArea"],["ra","166.876346d"],["radius",117.627],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-45.659234d"],["intersection_type","ImageIntersectsArea"],["ra","166.175938d"],["radius",27.601],["sources",["atlas_haleakela","atlas_
+[search] 90/130 segments, 47 unique frames, 165s elapsed, ETA 73s
+[live] /fixed?[["dec","-48.817940d"],["intersection_type","ImageIntersectsArea"],["ra","168.505523d"],["radius",117.91],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-52.014710d"],["intersection_type","ImageIntersectsArea"],["ra","169.470915d"],["radius",116.615],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-51.546309d"],["intersection_type","ImageIntersectsArea"],["ra","167.836774d"],["radius",61.033],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-54.779629d"],["intersection_type","ImageIntersectsArea"],["ra","168.779182d"],["radius",64.387],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-56.776580d"],["intersection_type","ImageIntersectsArea"],["ra","170.231946d"],["radius",107.447],["sources",["atlas_haleakela","atlas
+[live] /fixed?[["dec","-61.422764d"],["intersection_type","ImageIntersectsArea"],["ra","173.283182d"],["radius",117.375],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-64.193341d"],["intersection_type","ImageIntersectsArea"],["ra","172.777662d"],["radius",63.79],["sources",["atlas_sutherland"]],["sta
+[live] /fixed?[["dec","-64.599254d"],["intersection_type","ImageIntersectsArea"],["ra","175.202800d"],["radius",117.18],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-67.402463d"],["intersection_type","ImageIntersectsArea"],["ra","174.805420d"],["radius",65.816],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-73.691210d"],["intersection_type","ImageIntersectsArea"],["ra","184.697012d"],["radius",116.731],["sources",["atlas_sutherland"]],["s
+[search] 100/130 segments, 67 unique frames, 184s elapsed, ETA 55s
+[live] /fixed?[["dec","-76.461958d"],["intersection_type","ImageIntersectsArea"],["ra","185.995965d"],["radius",65.663],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-76.622573d"],["intersection_type","ImageIntersectsArea"],["ra","190.782073d"],["radius",117.668],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-79.358209d"],["intersection_type","ImageIntersectsArea"],["ra","193.907183d"],["radius",66.314],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-82.939394d"],["intersection_type","ImageIntersectsArea"],["ra","235.412638d"],["radius",117.542],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-84.016445d"],["intersection_type","ImageIntersectsArea"],["ra","258.249208d"],["radius",65.118],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-83.013316d"],["intersection_type","ImageIntersectsArea"],["ra","262.003834d"],["radius",117.004],["sources",["atlas_rio_hurtado"]],["
+[live] /fixed?[["dec","-82.806400d"],["intersection_type","ImageIntersectsArea"],["ra","285.169240d"],["radius",68.975],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-77.016521d"],["intersection_type","ImageIntersectsArea"],["ra","309.152070d"],["radius",117.274],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-75.054289d"],["intersection_type","ImageIntersectsArea"],["ra","317.619337d"],["radius",67.623],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-74.144506d"],["intersection_type","ImageIntersectsArea"],["ra","315.467495d"],["radius",117.453],["sources",["atlas_rio_hurtado"]],["
+[search] 110/130 segments, 86 unique frames, 203s elapsed, ETA 37s
+[live] /fixed?[["dec","-72.017461d"],["intersection_type","ImageIntersectsArea"],["ra","321.908696d"],["radius",67.668],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-65.165670d"],["intersection_type","ImageIntersectsArea"],["ra","325.416208d"],["radius",116.661],["sources",["atlas_sutherland"]],["s
+[live] /fixed?[["dec","-62.804926d"],["intersection_type","ImageIntersectsArea"],["ra","328.908414d"],["radius",66.818],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-63.096937d"],["intersection_type","ImageIntersectsArea"],["ra","326.000087d"],["radius",43.82],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-59.607865d"],["intersection_type","ImageIntersectsArea"],["ra","330.437368d"],["radius",62.626],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-54.246997d"],["intersection_type","ImageIntersectsArea"],["ra","330.094239d"],["radius",18.828],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-51.309982d"],["intersection_type","ImageIntersectsArea"],["ra","331.025626d"],["radius",6.808],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-50.032669d"],["intersection_type","ImageIntersectsArea"],["ra","333.624903d"],["radius",41.396],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-46.782063d"],["intersection_type","ImageIntersectsArea"],["ra","334.447695d"],["radius",33.48],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-37.412561d"],["intersection_type","ImageIntersectsArea"],["ra","336.192002d"],["radius",27.633],["sources",["atlas_sutherland"]],["st
+[search] 120/130 segments, 102 unique frames, 221s elapsed, ETA 18s
+[live] /fixed?[["dec","-34.225649d"],["intersection_type","ImageIntersectsArea"],["ra","336.705301d"],["radius",24.839],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-24.994066d"],["intersection_type","ImageIntersectsArea"],["ra","337.855038d"],["radius",20.405],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-21.851977d"],["intersection_type","ImageIntersectsArea"],["ra","338.198002d"],["radius",18.846],["sources",["atlas_rio_hurtado"]],["s
+[live] /fixed?[["dec","-12.632756d"],["intersection_type","ImageIntersectsArea"],["ra","338.822034d"],["radius",15.535],["sources",["atlas_sutherland"]],["st
+[live] /fixed?[["dec","-9.437373d"],["intersection_type","ImageIntersectsArea"],["ra","338.899078d"],["radius",15.274],["sources",["atlas_rio_hurtado"]],["st
+[live] /fixed?[["dec","-7.053845d"],["intersection_type","ImageIntersectsArea"],["ra","338.997613d"],["radius",11.25],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","0.014883d"],["intersection_type","ImageIntersectsArea"],["ra","339.238090d"],["radius",10.473],["sources",["atlas_sutherland"]],["star
+[live] /fixed?[["dec","5.475138d"],["intersection_type","ImageIntersectsArea"],["ra","339.869651d"],["radius",19.077],["sources",["atlas_haleakela","atlas_ma
+[live] /fixed?[["dec","18.668773d"],["intersection_type","ImageIntersectsArea"],["ra","341.410955d"],["radius",28.289],["sources",["atlas_haleakela","atlas_m
+[live] /fixed?[["dec","32.699929d"],["intersection_type","ImageIntersectsArea"],["ra","343.600929d"],["radius",46.299],["sources",["atlas_haleakela","atlas_m
+[search] 130/130 segments, 102 unique frames, 240s elapsed, ETA 0s
+[done] 102 frames returned, 49 may hold the target (46 in frame, 16 already reported); 130 live / 0 cached queries -> catch/P2_mar
+[cutouts] 10/46 (10 downloaded)
+[sbn retry 1] ProxyError: HTTPSConnectionPool(host='sbnsurveys.astro.umd.edu', port=443): Max retries exceeded with url: /api/images/urn:nasa:pds:gbo.ast.atlas.survey.322:61098:01a61098o0494o.fits?ra=153.163464&dec=58.838861&size=6.00arcmin&format=fits (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+[cutouts] 20/46 (20 downloaded)
+[cutouts] 30/46 (30 downloaded)
+[cutouts] 40/46 (40 downloaded)
+[cutouts] 46/46 (46 downloaded)
+[gallery] catch/P2_mar/gallery.html
+night (UTC) site frames   in  rep  sig(")   mag   lim trail(")
+2026-02-11  W68       7    4    0  1017.6  19.9  18.9    13.4
+2026-02-26  T08       4    4    3     0.1  18.6  18.9    14.8
+2026-02-27  T08       9    9    9     0.1  18.1  19.0    19.2
+2026-03-06  T08       4    4    4     0.1  17.9  18.6    16.0
+2026-03-07  M22       4    4    0     1.2  18.4  19.0    15.4
+2026-03-09  W68       5    5    0     2.6  18.9  18.5    14.2
+2026-03-10  W68       4    4    0     3.5  19.3  18.6    14.9
+2026-03-11  M22       8    8    0     3.9  19.7  19.0    11.5
+2026-03-13  W68       4    4    0     7.4  21.3  18.4    10.9
+exit 0

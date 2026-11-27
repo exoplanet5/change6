@@ -1,0 +1,2 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/orbits/2026-11-22_to_11-25/obs/obs_p13_w.psv -c A11KcOp -h 3 -tE2461368.5 -x /Users/mickey/ciscluar/change6/orbits/_fo_cfg/ -O /Users/mickey/ciscluar/change6/orbits/2026-11-22_to_11-25/variants/p13
+PERTURBERS=7fe

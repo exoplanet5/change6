@@ -1,0 +1,16 @@
+Residuals in arcseconds
+260705 T08  .46-  .01-    260705 T08  .23-  .06+    260706 I52  .03+  .04+ 
+260705 T08  .01-  .98+    260706 I52  .07+  .01-    260706 I52  .08+  .13+ 
+260705 T08  .67+  .82-    260706 I52  .28-  .34-    
+260705 T08  .03+  .20-    260706 I52  .10+  .17+    
+
+Station data:
+(I52) Steward Observatory, Mt. Lemmon Station  (N32.442570 W110.788920)
+   US/Arizona. Measurers T. Beuden, V. F. Carvajal, D. Fay, J. B. Fazekas, D.
+   C. Fuls, A. R. Gibbs, A. D. Grauer, H. Groeller, J. K. Hogan, R. A.
+   Kowalski, S. M. Larson, G. J. Leonard, D. Rankin, R. L. Seaman, F. C.
+   Shelly, K. W. Wierzchos. 1.0-m prime focus + CCD.
+(T08) ATLAS-MLO, Mauna Loa  (N19.536150 W155.576050)  US/Hawaii.  Observers
+   L. Denneau, R. Siverd, J. Tonry, H. Weiland. Measurers L. Denneau, N.
+   Erasmus, A. Fitzsimmons, J. Robinson, R. Siverd, J. Tonry, H. Weiland.
+   0.5-m f/2.0 Schmidt + CCD.

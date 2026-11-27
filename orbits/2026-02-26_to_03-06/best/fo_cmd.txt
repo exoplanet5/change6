@@ -1,0 +1,2 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/fits/mar_atlas/obs.txt -c CE6 -h 3 -g 17 -x /Users/mickey/ciscluar/change6/fits/fo_cfg/ -O /Users/mickey/ciscluar/change6/fits/recheck_mar_srp_p7fe
+PERTURBERS=7fe
