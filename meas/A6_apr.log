@@ -1,9 +1,0 @@
-T05 02a61153o0071o 2026-04-23 06:09 snr=  8.1 mag=15.83 off= -143.1/ -68.4" plate=266/0.36" shape,blend
-T05 02a61153o0093o 2026-04-23 06:23 snr=  4.7 mag=16.26 off=  +74.5/  +2.6" plate=263/0.27" low_snr,shape
-T05 02a61153o0100o 2026-04-23 06:28 snr= 25.7 mag=13.58 off= -985.2/ +43.7" plate=318/0.28" blend
-T05 02a61153o0102o 2026-04-23 06:29 snr= 27.8 mag=13.71 off= -913.7/  -3.9" plate=474/0.25" blend
-T05 02a61153o0109o 2026-04-23 06:34 snr= 27.1 mag=13.68 off= -778.6/-125.9" plate=481/0.24" blend
-T05 02a61153o0114o 2026-04-23 06:37 snr=  7.5 mag=15.54 off= -674.2/ +18.8" plate=332/0.24" blend,ambiguous
-T05 02a61153o0121o 2026-04-23 06:42 snr=  9.6 mag=12.19 off= +378.2/+197.2" plate=498/0.23" ambiguous
-T05 02a61153o0143o 2026-04-23 06:56 snr=  7.1 mag=10.43 off= +185.5/+126.8" plate=516/0.25" ambiguous
-8 frames measured, 3 pass -> meas/A6_apr_good.obs

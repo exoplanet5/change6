@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Build the bilingual (English / 中文) dynamics page: one self-contained HTML file.
 
-    python scripts/build_page.py        # page/src/template.html -> page/CE6_dynamics.html
+    python scripts/build_page.py        # page/src/template.html    -> page/CE6_dynamics.html     (full page)
+    python scripts/build_page.py v2     # page/src/template_v2.html -> page/CE6_dynamics_v2.html  (short version)
 
 What goes in
   - every figure named {{IMG:<png name>}} in the template, re-encoded as WebP (2400 px wide) and
@@ -24,7 +25,9 @@ import vis_common as V  # noqa: E402
 import dyn_cr3bp as C  # noqa: E402
 
 PAGE = V.ROOT / "page"
-SRC, OUT = PAGE / "src" / "template.html", PAGE / "CE6_dynamics.html"
+VARIANT = sys.argv[1] if len(sys.argv) > 1 else ""                      # "" = full page, "v2" = short version
+SFX = f"_{VARIANT}" if VARIANT else ""
+SRC, OUT = PAGE / "src" / f"template{SFX}.html", PAGE / f"CE6_dynamics{SFX}.html"
 J0 = 2461000.5                                   # day offsets in the JSON are from this JD (UTC ~ TT here)
 
 
@@ -111,7 +114,8 @@ def main():
         sizes[n] = size
         print(f"  {n}: {len(uri) / 1e3:.0f} kB", file=sys.stderr)
     html = html.replace("{{VIEWER_DATA}}", json.dumps(viewer_data(), separators=(",", ":")))
-    html = html.replace("{{POSTER}}", poster_uri())
+    if "{{POSTER}}" in html:
+        html = html.replace("{{POSTER}}", poster_uri())
     html = html.replace("{{BUILT}}", date.today().isoformat())
     left = re.findall(r"\{\{[A-Z_]+[^}]*\}\}", html)
     if left:

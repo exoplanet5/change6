@@ -1,2 +1,0 @@
-night (UTC) site frames   in  rep  sig(")   mag   lim trail(")
-2026-04-23  T05       8    8    0   268.7  19.4  19.2    18.4

@@ -1,1 +1,0 @@
-date_mid,code,obsid,filter,exposure,maglimit,pred_mag,mag_margin,obs_mag_near,in_frame,trail_in_frame,edge_dist_arcmin,ra,dec,trail_arcsec,trail_pa,sigma_arcsec,sigma_pa,frame_u,frame_v,delta_km,alt,sun_alt,reported,track,product_id,cutout_size_arcmin,cutout_fits_url,cutout_error,archive_url

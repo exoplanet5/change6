@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chang'e 6 Vertical Orbit · short version · 嫦娥六号垂直轨道（简版）</title>
+<meta name="description" content="Chang'e 6 orbiter in an Earth–Moon L2 vertical Lyapunov orbit: the orbit family, the member flown, and the statistics of its first year. Short version, bilingual English / 中文.">
+<style>
+:root{--bg:#101418;--bg2:#171c22;--bg3:#1e242c;--fg:#e8eaed;--dim:#9aa4ae;--line:#2a323c;--accent:#4fc3f7;--sun:#ffd54f;--warn:#ffb84f;--ok:#7ad97a;--danger:#ff5252;--zh:#d7dee6;
+--mono:Menlo,"SF Mono",Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header.top{position:sticky;top:0;z-index:20;background:rgba(16,20,24,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top .brand{font:600 14px var(--mono);color:#cfd6dd;flex:1;min-width:180px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:transparent;color:var(--dim);border:0;padding:6px 11px;font:13px var(--mono);cursor:pointer}
+.lang button.on{background:var(--bg3);color:var(--accent)}
+.tocbtn{font:13px var(--mono);color:var(--dim)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px}
+.hero .kicker{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.hero h1{font:700 clamp(26px,4.2vw,44px)/1.15 var(--mono);margin:10px 0 6px;color:#f2f4f6}
+.hero h1 .zh{display:block;font:600 clamp(22px,3.4vw,36px)/1.25 var(--sans);color:var(--zh)}
+.hero p.lede{font-size:18px;color:#d0d6dc;max-width:900px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 8px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font:700 22px var(--mono);color:var(--accent)}
+.tile.sun b{color:var(--sun)}.tile.warn b{color:var(--warn)}.tile.ok b{color:var(--ok)}
+.tile span{font-size:13px;color:var(--dim);line-height:1.35;display:block}
+nav.toc{margin:22px 0 10px;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+nav.toc ol{margin:0;padding-left:22px;columns:2 300px;column-gap:28px}
+nav.toc li{margin:2px 0;break-inside:avoid;font-size:15px}
+section{padding-top:30px;border-top:1px solid var(--line);margin-top:34px}
+h2{font:700 24px/1.3 var(--mono);color:#f2f4f6;margin:0 0 14px}
+h2 .num{color:var(--accent);margin-right:10px}
+h3{font:600 18px/1.35 var(--mono);color:#e3e7ea;margin:26px 0 8px}
+p,li{max-width:960px}
+.note{font-size:14px;color:var(--dim)}
+.claim{border-left:3px solid var(--accent);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.claim.warn{border-color:var(--warn)}.claim.sun{border-color:var(--sun)}
+.tag{display:inline-block;font:11px var(--mono);padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--dim);vertical-align:1px}
+.tag.pub{color:var(--ok);border-color:#2f5a36}.tag.tw{color:var(--accent);border-color:#24566b}.tag.inf{color:var(--warn);border-color:#6b5124}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl table{min-width:640px}
+@media (max-width:600px){.tile b{font-size:18px}.hero p.lede{font-size:16px}h2{font-size:21px}}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg2);color:#cfd6dd;font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+tr.hl td{background:rgba(79,195,247,.08)}
+figure.fig{margin:18px 0 22px}
+figure.fig img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#0c0f12}
+figcaption{font-size:14px;color:var(--dim);margin-top:8px;max-width:1000px}
+figcaption a{font-family:var(--mono);font-size:12px}
+.tl{list-style:none;padding:0;margin:14px 0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:4px 0 10px 18px}
+.tl li::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--bg3);border:2px solid var(--dim)}
+.tl li.key::before{border-color:var(--sun);background:var(--sun)}
+.tl li.tw::before{border-color:var(--accent)}
+.tl .d{font:600 13px var(--mono);color:var(--sun);display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+/* language */
+body.l-en .zh{display:none!important}
+body.l-zh .en{display:none!important}
+body.l-both p.zh,body.l-both li.zh,body.l-both div.zh{color:var(--zh)}
+body.l-both p.zh{margin-top:-6px;padding-left:12px;border-left:2px solid #2e3944}
+body.l-both .tl span.zh{display:block;color:var(--zh)}
+body.l-both h2 .zh,body.l-both h3 .zh{display:block;font-family:var(--sans);font-size:.82em;color:var(--zh)}
+body.l-both td span.zh,body.l-both th span.zh,body.l-both figcaption span.zh,body.l-both .tile span.zh,body.l-both nav.toc span.zh{display:block}
+body.l-both figcaption span.zh{margin-top:4px}
+body.l-both .inl span.zh::before{content:" · "}
+/* viewer */
+.viewer{background:#0b0e11;border:1px solid var(--line);border-radius:10px;margin:18px 0;overflow:hidden}
+.vcanvas{position:relative;height:min(68vh,620px);min-height:380px}
+.vcanvas canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.vcanvas .hint{position:absolute;left:12px;top:10px;font:12px var(--mono);color:var(--dim);pointer-events:none}
+.vcanvas .legend{position:absolute;right:12px;top:10px;font:12px var(--mono);color:var(--dim);text-align:right;pointer-events:none;line-height:1.5}
+.vctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font:13px var(--mono);color:var(--dim)}
+.vctl button{background:var(--bg3);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:12px var(--mono);cursor:pointer}
+.vctl button.on{border-color:var(--accent);color:var(--accent)}
+.vctl label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.vctl input[type=range]{flex:1;min-width:180px;accent-color:var(--accent)}
+.vread{font:12.5px var(--mono);color:#cfd6dd;min-width:260px}
+.vread b{color:var(--sun);font-weight:600}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,7,9,.94);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:88vh;border-radius:6px}
+#lb .bar{margin-top:10px;font:13px var(--mono);color:var(--dim)}
+footer{max-width:1180px;margin:0 auto;padding:24px 16px 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+.refs li{font-size:14px;margin:4px 0;max-width:1100px}
+.refs h3{font-size:15px}
+video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
+</style>
+</head>
+<body class="l-en">
+<header class="top"><div class="in">
+  <div class="brand inl"><span class="en">CE6 · Earth–Moon L2 vertical orbit</span><span class="zh">嫦娥六号 · 地月L2垂直轨道</span></div>
+  <a class="tocbtn" href="#toc"><span class="en">Contents</span><span class="zh">目录</span></a>
+  <div class="lang" role="group" aria-label="language">
+    <button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="both">EN+中文</button>
+  </div>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="kicker">2024-083A · NORAD 59627 · <span class="en">dynamics study · short version 2, 2026-11-27</span><span class="zh">动力学研究 · 简版（第2版），2026-11-27</span></div>
+  <h1><span class="en">Chang'e 6 orbiter on an Earth–Moon L2 vertical Lyapunov orbit</span><span class="zh">嫦娥六号轨道器：地月L2垂直李雅普诺夫轨道</span></h1>
+  <p class="lede en">Since a lunar flyby on 2025 December 12 the Chang'e 6 orbiter has flown a figure-eight in the Earth–Moon rotating frame, 310,000 km north and south of the Moon's orbit plane, crossing it about 35,000 km behind the Moon every 13.4 days. This page places the orbit in the L2 vertical Lyapunov family, which no spacecraft is known to have flown before, and gives the statistics of its first year: the observations, the passes behind the Moon, the burns, the instability, and the outcome if control stops.</p>
+  <p class="lede zh">自2025年12月12日月球借力飞行以来，嫦娥六号轨道器在地月旋转坐标系中沿一条"8"字形轨道运行：在月球轨道面南北两侧各摆动约31万公里，每13.4天在月球背后约3.5万公里处穿越一次轨道面。本页说明这条轨道在L2垂直李雅普诺夫轨道族中的位置（此前未见有航天器飞过这一轨道族），并给出它第一年的统计数字：观测数据、过月背、机动、不稳定性，以及失去控制后的结局。</p>
+  <div class="tiles">
+    <div class="tile sun"><b>26.82 d</b><span class="en">period, 0.98 sidereal month</span><span class="zh">周期，0.98个恒星月</span></div>
+    <div class="tile"><b>55.2°</b><span class="en">family member, by inclination to the Moon's orbit plane</span><span class="zh">族成员（以相对月球轨道面的倾角标记）</span></div>
+    <div class="tile"><b>±310,000 km</b><span class="en">out of the Moon's orbit plane</span><span class="zh">偏离月球轨道面的幅度</span></div>
+    <div class="tile"><b>232 · 30</b><span class="en">optical positions and stations, 2025 Nov – 2026 Nov</span><span class="zh">光学位置数与测站数，2025年11月–2026年11月</span></div>
+    <div class="tile warn"><b>×451 · ×19</b><span class="en">error growth per revolution, two unstable modes</span><span class="zh">每圈误差放大倍数，两个不稳定模态</span></div>
+    <div class="tile warn"><b>4.4 d</b><span class="en">e-folding time of the leading mode</span><span class="zh">主模态 e 倍增长时间</span></div>
+    <div class="tile ok"><b>20 · 4.65 m/s</b><span class="en">reconstructed burns in 2026, median 0.19 m/s</span><span class="zh">2026年重建机动次数与总量，中位数0.19 m/s</span></div>
+    <div class="tile warn"><b>34 d</b><span class="en">median life of the orbit with no burns</span><span class="zh">不再机动时轨道维持时间的中位数</span></div>
+  </div>
+  <p class="note en">Labels: <span class="tag pub">published</span> a paper or catalogue; <span class="tag tw">this work</span> computed in this project; <span class="tag inf">inference</span> a conclusion no source states. Nothing official has been published about this orbit; the "vertical Lyapunov" identification is this project's own. This is the short version; the <a href="CE6_dynamics.html">full page</a> has the details.</p>
+  <p class="note zh">标签：<span class="tag pub">已发表</span> 论文或目录；<span class="tag tw">本工作</span> 本项目的计算结果；<span class="tag inf">推断</span> 无来源直接陈述的结论。官方从未公布过这条轨道的信息，"垂直李雅普诺夫轨道"的认定是本项目自己的结论。本页为简版，细节见<a href="CE6_dynamics.html">完整页面</a>。</p>
+</div>
+
+<nav class="toc" id="toc"><ol>
+  <li><a href="#summary"><span class="en">Summary</span><span class="zh">摘要</span></a></li>
+  <li><a href="#precedents"><span class="en">Precedents</span><span class="zh">先例</span></a></li>
+  <li><a href="#journey"><span class="en">How it got there</span><span class="zh">如何到达</span></a></li>
+  <li><a href="#numbers"><span class="en">The year in numbers</span><span class="zh">一年的统计数字</span></a></li>
+  <li><a href="#family"><span class="en">The L2 vertical Lyapunov family</span><span class="zh">L2垂直李雅普诺夫轨道族</span></a></li>
+  <li><a href="#identify"><span class="en">Which member Chang'e 6 flies</span><span class="zh">嫦娥六号位于族中哪一条</span></a></li>
+  <li><a href="#stability"><span class="en">Stability statistics</span><span class="zh">稳定性统计</span></a></li>
+  <li><a href="#sk"><span class="en">Station-keeping</span><span class="zh">轨道维持</span></a></li>
+  <li><a href="#precession"><span class="en">Orbit-plane precession and forecast</span><span class="zh">轨道面进动与预报</span></a></li>
+  <li><a href="#ops"><span class="en">What operating here means</span><span class="zh">在此轨道运行意味着什么</span></a></li>
+  <li><a href="#learned"><span class="en">What 2026 taught; open questions</span><span class="zh">2026年的收获与待解问题</span></a></li>
+  <li><a href="#methods"><span class="en">Methods and caveats</span><span class="zh">方法与局限</span></a></li>
+  <li><a href="#refs"><span class="en">References</span><span class="zh">参考文献</span></a></li>
+</ol></nav>
+
+<!-- ============================================================ 1 summary -->
+<section id="summary">
+<h2><span class="num">1</span><span class="en">Summary</span><span class="zh">摘要</span></h2>
+<ul>
+<li class="en"><b>The orbit.</b> The orbiter flies the member of the Earth–Moon L2 vertical Lyapunov family with a period of 26.82 days. In the circular restricted three-body problem (CR3BP), the member with that period reproduces the track's amplitudes, crossing distance, energy and inclination with no other free parameter. <span class="tag tw">this work</span></li>
+<li class="zh"><b>轨道。</b>轨道器飞行的是地月L2垂直李雅普诺夫轨道族中周期为26.82天的成员。在圆型限制性三体问题（CR3BP）中，周期取此值的成员无需任何其他自由参数，即可复现实际轨迹的振幅、穿越距离、能量和倾角。<span class="tag tw">本工作</span></li>
+<li class="en"><b>A first.</b> The catalogues and literature searched show no earlier spacecraft on any vertical Lyapunov orbit. The family has been in published tables since 2006, and every proposal to use it stayed a study. <span class="tag pub">published</span> <span class="tag inf">inference</span></li>
+<li class="zh"><b>首次。</b>在检索到的目录和文献中，此前没有任何航天器飞行过垂直李雅普诺夫轨道。该轨道族自2006年起就有公开的数值表，但所有应用设想都停留在研究阶段。<span class="tag pub">已发表</span> <span class="tag inf">推断</span></li>
+<li class="en"><b>The family.</b> It runs from L2 (period 15.3 days) to a planar retrograde orbit round the Earth (27.4 days). Between inclinations of 14° and 174° its members have two unstable directions. Chang'e 6 sits at 55.2°, on the broad maximum of instability per revolution. <span class="tag tw">this work</span> <span class="tag pub">published</span></li>
+<li class="zh"><b>轨道族。</b>它从L2（周期15.3天）延伸到一条绕地球的平面逆行轨道（27.4天）。倾角在14°到174°之间的成员都有两个不稳定方向。嫦娥六号位于55.2°，处在"每圈不稳定性"的宽峰上。<span class="tag tw">本工作</span> <span class="tag pub">已发表</span></li>
+<li class="en"><b>The instability.</b> Errors grow ×451 and ×19 per revolution in the CR3BP. Along the real 2026 track the medians of 23 measurements are ×473 and ×19.7. With no burns the orbit keeps its pattern for a median of 34 days, about three passes behind the Moon. <span class="tag tw">this work</span></li>
+<li class="zh"><b>不稳定性。</b>在CR3BP中误差每圈放大451倍和19倍；沿2026年真实轨迹做的23次测量，中位数为473倍和19.7倍。若不再机动，轨道形态维持时间的中位数为34天，约三次过月背。<span class="tag tw">本工作</span></li>
+<li class="en"><b>The cost.</b> One trajectory fits all 190 positions of 2026 with 20 burns of 0.10–0.58 m/s, which is 5.0 m/s per year. A natural orbit with no burns runs within 71 km (median) of that track, so the burns pay for errors, not for the orbit. <span class="tag tw">this work</span></li>
+<li class="zh"><b>代价。</b>用一条轨迹拟合2026年全部190个位置，需要20次0.10–0.58 m/s的机动，合每年5.0 m/s。在这条轨迹旁（距离中位数71公里）存在一条无需机动的自然轨道，所以机动付出的是误差的代价，而不是轨道本身的代价。<span class="tag tw">本工作</span></li>
+<li class="en"><b>The forecast.</b> The orbit plane precesses at a constant 55.6° about the Moon's orbit pole. The equatorial inclination was 84° in February 2026 and 62° in November. If the orbit is held, it should reach a minimum near 29° around the end of 2027. <span class="tag tw">this work</span></li>
+<li class="zh"><b>预报。</b>轨道面以恒定的55.6°绕月球轨道极进动。赤道倾角2026年2月为84°，11月为62°；若轨道继续维持，将在2027年底前后降到约29°的最低点。<span class="tag tw">本工作</span></li>
+</ul>
+<div class="claim sun">
+<p class="en"><b>Why operating here matters.</b> This is the first mission flown on a libration orbit with two unstable directions and no bounded neighbouring orbits to fall back on. Holding it for a year at about 5 m/s shows that such an orbit is limited by navigation, not by propellant: the operators have to know the velocity to a few mm/s and correct about every two weeks, without a break. The flight also turns the large-amplitude end of a twenty-year-old family table into an orbit with flight heritage, and it opens the space far north and south of the Earth–Moon plane, which no planar or halo orbit reaches, to a spacecraft that arrived for 6.4 m/s at the end of another mission. Finally, the orbit magnifies every small force and every burn, so a year of ground astrometry is enough for an outside observer to read its station-keeping. <span class="tag inf">inference</span></p>
+<p class="zh"><b>在此运行的意义。</b>这是第一个在"有两个不稳定方向、且没有有界邻近轨道可供退守"的平动点轨道上运行的任务。以每年约5 m/s把它维持了一年，说明这类轨道的限制在于导航而不在于推进剂：操控方必须把速度掌握到几mm/s的精度，并且大约每两周修正一次，不能间断。这次飞行还把一张二十年前的轨道族数值表中大振幅的一端，变成了有飞行经历的轨道；并且让一颗在另一项任务结束后、仅用6.4 m/s到达的航天器，进入了任何平面轨道和晕轨道都到不了的、远在地月平面南北两侧的空间。最后，这条轨道会放大每一个微小的力和每一次机动，所以外部观测者仅凭一年的地面天体测量，就足以读出它的轨道维持过程。<span class="tag inf">推断</span></p>
+</div>
+</section>
+
+<!-- ============================================================ 2 precedents -->
+<section id="precedents">
+<h2><span class="num">2</span><span class="en">Precedents</span><span class="zh">先例</span></h2>
+<p class="en">Public catalogues and the mission literature show no earlier flight of a vertical Lyapunov orbit, at the Earth–Moon or the Sun–Earth libration points. Every earlier libration-point mission chose a different family: <span class="tag pub">published</span></p>
+<p class="zh">公开目录和任务文献中，无论在地月还是日地平动点，都没有更早的垂直李雅普诺夫轨道飞行记录。以往的平动点任务都选择了别的轨道族：<span class="tag pub">已发表</span></p>
+<div class="tbl"><table>
+<tr><th><span class="en">spacecraft</span><span class="zh">航天器</span></th><th><span class="en">orbit flown</span><span class="zh">飞行轨道</span></th><th class="n"><span class="en">unstable directions</span><span class="zh">不稳定方向数</span></th></tr>
+<tr><td>ARTEMIS P1/P2 (2010–11)</td><td><span class="en">Earth–Moon L2 and L1 Lissajous; out-of-plane amplitude 35,000 km</span><span class="zh">地月L2与L1李萨如轨道；面外振幅3.5万公里</span></td><td class="n">1</td></tr>
+<tr><td><span class="en">Chang'e 5-T1 service module (2014–15)</span><span class="zh">嫦娥五号T1服务舱（2014–15）</span></td><td><span class="en">Earth–Moon L2 Lissajous</span><span class="zh">地月L2李萨如轨道</span></td><td class="n">1</td></tr>
+<tr><td><span class="en">Queqiao (2018–)</span><span class="zh">鹊桥（2018–）</span></td><td><span class="en">Earth–Moon L2 halo</span><span class="zh">地月L2晕轨道</span></td><td class="n">1</td></tr>
+<tr><td>CAPSTONE (2022–)</td><td><span class="en">9:2 near-rectilinear halo orbit</span><span class="zh">9:2近直线晕轨道</span></td><td class="n">1</td></tr>
+<tr class="hl"><td><span class="en">Chang'e 6 orbiter (2025–)</span><span class="zh">嫦娥六号轨道器（2025–）</span></td><td><span class="en">Earth–Moon L2 vertical Lyapunov, 26.82 d, ±310,000 km (identified here)</span><span class="zh">地月L2垂直李雅普诺夫轨道，26.82天，±31万公里（本工作认定）</span></td><td class="n">2</td></tr>
+</table></div>
+<p class="en">Other cislunar spacecraft of 2021–2025 flew distant retrograde or resonant orbits, which are not libration-point families. The nearest flown precedent in out-of-plane size, ARTEMIS P1, reached about one-ninth of Chang'e 6's excursion.</p>
+<p class="zh">2021–2025年间的其他地月空间航天器飞的是远距离逆行轨道或共振轨道，不属于平动点轨道族。面外尺度上最接近的已飞行先例是ARTEMIS P1，约为嫦娥六号的九分之一。</p>
+<p class="en">Vertical orbits have been proposed since 2008 for lunar polar relay, navigation constellations and surveillance. Those proposals used members within about 100,000 km of the Moon, and none was built. A transfer design for an Earth–Moon vertical orbit appeared in a Chinese journal in April 2026, four months after the flyby. Any link between that paper and this spacecraft is circumstantial. <span class="tag inf">inference</span></p>
+<p class="zh">自2008年起，垂直轨道屡被提出用于月球极区中继、导航星座和空间监视。这些方案所用的成员都在距月球约10万公里以内，且无一付诸实施。2026年4月（飞掠四个月后），一份中文期刊发表了地月垂直轨道的转移设计；该论文与这颗航天器的联系只是旁证。<span class="tag inf">推断</span></p>
+</section>
+
+<!-- ============================================================ 3 journey -->
+<section id="journey">
+<h2><span class="num">3</span><span class="en">How it got there</span><span class="zh">如何到达</span></h2>
+<p class="en">After returning the far-side samples in June 2024, the orbiter went to the Sun–Earth L2 region on an extended mission, according to its builders' papers. No official statement about it was found for any later date. The account below rests on public tracking reports by independent observers and on this project's own orbit fits.</p>
+<p class="zh">2024年6月带回月球背面样品后，据研制方论文，轨道器前往日地L2附近执行拓展任务。此后未见任何官方说明；以下叙述依据独立观测者的公开跟踪报告和本项目自己的轨道拟合。</p>
+<ul class="tl">
+<li><span class="d">2024-09</span><span class="en">In a Lissajous orbit at Sun–Earth L2, as the builders' papers state and radio observers confirmed.</span><span class="zh">位于日地L2李萨如轨道（研制方论文所述，并经射电观测者证实）。</span></li>
+<li><span class="d">2025-11</span><span class="en">A maneuver early in the month sends it back toward the Moon, by tracker reports. Asteroid surveys recover it at the end of the month, about a million km out.</span><span class="zh">据跟踪报告，月初的一次机动使其返回月球方向；月底被小行星巡天重新发现，距地约100万公里。</span></li>
+<li class="tw"><span class="d">2025-12-04</span><span class="en">A correction of about 0.9 m/s aims the flyby. <span class="tag tw">this work</span></span><span class="zh">一次约0.9 m/s的修正为飞掠瞄准。<span class="tag tw">本工作</span></span></li>
+<li class="key"><span class="d">2025-12-12 19:27 UTC</span><span class="en">Ballistic lunar flyby 3,178 km from the Moon's centre. Trackers had predicted about 3,000 km. The Moon tilts the orbit from 2° to 56° against its own orbit plane. <span class="tag tw">this work</span></span><span class="zh">弹道式月球飞掠，距月心3,178公里（观测者此前预报约3000公里）。月球把轨道相对月球轨道面的倾角从2°拉到56°。<span class="tag tw">本工作</span></span></li>
+<li class="tw"><span class="d">2025-12-17</span><span class="en">A 5.3 m/s burn sets the vertical orbit; a trim of 0.1–0.3 m/s follows within nine days. <span class="tag tw">this work</span></span><span class="zh">一次5.3 m/s的机动确立垂直轨道；此后九天内还有一次0.1–0.3 m/s的微调。<span class="tag tw">本工作</span></span></li>
+<li><span class="d">2026-01-08</span><span class="en">First pass behind the Moon, 33,100 km from its centre.</span><span class="zh">首次过月背，距月心33,100公里。</span></li>
+<li class="key"><span class="d">2026-01 → 11</span><span class="en">25 passes, one every 13.4 days; the figure-eight is held all year.</span><span class="zh">每13.4天过月背一次，共25次；"8"字形全年保持。</span></li>
+</ul>
+<p class="en">One trajectory fits all 75 positions of 2025 Nov 28 – 2026 Jan 6 at 0.43″ rms and joins the 2026 track. The three burns total about 6.4 m/s; the Moon did the plane change. For comparison, a design study published in 2026 puts an insertion by lunar gravity assist after an Earth launch at about 300 m/s. <span class="tag tw">this work</span> <span class="tag inf">inference</span></p>
+<p class="zh">用一条轨迹拟合2025年11月28日至2026年1月6日的全部75个位置，残差均方根0.43″，并与2026年的轨迹相接。三次机动合计约6.4 m/s，轨道面的改变由月球完成。作为对比，2026年发表的一项设计研究给出：从地面发射、借月球引力入轨约需300 m/s。<span class="tag tw">本工作</span> <span class="tag inf">推断</span></p>
+</section>
+
+<!-- ============================================================ 4 numbers -->
+<section id="numbers">
+<h2><span class="num">4</span><span class="en">The year in numbers</span><span class="zh">一年的统计数字</span></h2>
+<p class="en">Everything rests on optical astrometry in eleven observing windows. No two windows link as one ballistic orbit, because each pass behind the Moon amplifies a velocity error 21-fold. The reconstruction therefore fits a single trajectory to all 190 positions of 2026. Burns are allowed at 52 epochs, and each one is either absent or at least 0.1 m/s. The 20 burns that result are the least the astrometry requires. They are not a measured burn log. <span class="tag tw">this work</span></p>
+<p class="zh">一切都基于11个观测窗口的光学天体测量。任意两个窗口都无法用同一条弹道轨道连接，因为每次过月背都会把速度误差放大21倍。因此重建时用一条轨迹拟合2026年全部190个位置，允许在52个时刻施加机动，每次机动要么不存在、要么不小于0.1 m/s。由此得到的20次机动是天体测量数据"至少需要"的修正，并非实测的机动记录。<span class="tag tw">本工作</span></p>
+<figure class="fig"><a href="../plots/03_year_monthly_figure8.png"><img src="{{IMG:03_year_monthly_figure8}}" alt="The figure-eight month by month"></a>
+<figcaption><span class="en">Figure 1 · The 2026 track in the Earth–Moon rotating frame, seen along the Earth–Moon line, month by month. <a href="../plots/03_year_monthly_figure8.png">full-resolution PNG</a></span><span class="zh">图1 · 地月旋转坐标系中沿地月连线方向看到的2026年轨迹，逐月显示。<a href="../plots/03_year_monthly_figure8.png">全分辨率PNG</a></span></figcaption></figure>
+<div class="tbl"><table>
+<tr><th><span class="en">group</span><span class="zh">类别</span></th><th><span class="en">statistic</span><span class="zh">统计量</span></th><th class="n"><span class="en">value</span><span class="zh">数值</span></th></tr>
+<tr><td rowspan="4"><span class="en">Astrometry</span><span class="zh">天体测量</span></td><td><span class="en">positions · stations · station-nights · windows</span><span class="zh">位置数 · 测站数 · 测站-夜 · 窗口数</span></td><td class="n">232 · 30 · 69 · 11</td></tr>
+<tr><td><span class="en">residual rms per window in 2026</span><span class="zh">2026年各窗口残差均方根</span></td><td class="n">0.20–0.62″ <span class="en">(one at 1.14″)</span><span class="zh">（一个为1.14″）</span></td></tr>
+<tr><td><span class="en">χ² of the year fit · residuals</span><span class="zh">全年拟合χ² · 残差个数</span></td><td class="n">279.5 · 380</td></tr>
+<tr><td><span class="en">longest gap between windows</span><span class="zh">窗口间最长空档</span></td><td class="n">62 d</td></tr>
+<tr><td rowspan="4"><span class="en">Passes behind the Moon</span><span class="zh">过月背</span></td><td><span class="en">number, 2026 Jan 8 – Nov 26</span><span class="zh">次数，2026年1月8日–11月26日</span></td><td class="n">25</td></tr>
+<tr><td><span class="en">interval: mean · range · standard deviation</span><span class="zh">间隔：平均 · 范围 · 标准差</span></td><td class="n">13.41 · 12.33–14.32 · 0.67 d</td></tr>
+<tr><td><span class="en">distance from the Moon's centre: mean · range</span><span class="zh">距月心：平均 · 范围</span></td><td class="n">35,300 · 33,100–37,300 km</td></tr>
+<tr><td><span class="en">the same in instantaneous Earth–Moon distances</span><span class="zh">同上，以瞬时地月距离为单位</span></td><td class="n">0.0920 ± 0.0017</td></tr>
+<tr><td rowspan="5"><span class="en">Reconstructed burns</span><span class="zh">重建机动</span></td><td><span class="en">number · of candidate epochs</span><span class="zh">次数 · 候选时刻数</span></td><td class="n">20 · 52</td></tr>
+<tr><td><span class="en">total · per year</span><span class="zh">总量 · 每年</span></td><td class="n">4.65 m/s · 5.0 m/s</td></tr>
+<tr><td><span class="en">size: median · mean · range · quartiles</span><span class="zh">大小：中位数 · 平均 · 范围 · 四分位</span></td><td class="n">0.19 · 0.23 · 0.10–0.58 · 0.14–0.28 m/s</td></tr>
+<tr><td><span class="en">spacing: median · mean</span><span class="zh">间隔：中位数 · 平均</span></td><td class="n">13.4 d · 16.8 d</td></tr>
+<tr><td><span class="en">north · south of the Moon's orbit plane</span><span class="zh">月球轨道面以北 · 以南</span></td><td class="n">10 · 10</td></tr>
+<tr><td rowspan="2"><span class="en">2025 insertion</span><span class="zh">2025年入轨</span></td><td><span class="en">positions · residual rms</span><span class="zh">位置数 · 残差均方根</span></td><td class="n">75 · 0.43″</td></tr>
+<tr><td><span class="en">three burns · total</span><span class="zh">三次机动 · 合计</span></td><td class="n">0.93 + 5.32 + 0.14 · 6.4 m/s</td></tr>
+</table></div>
+<p class="note en">Three patterns stand out. The median burn spacing equals half a revolution. Eighteen of the 20 burns fall more than half an Earth–Moon distance from the Moon's orbit plane, far from the Moon. And without the first pass, which still belonged to the insertion, the scaled pass distance is 0.0923 ± 0.0010, constant to 1 %.</p>
+<p class="note zh">有三个特点值得注意：机动间隔的中位数恰为半圈；20次机动中有18次发生在距月球轨道面半个地月距离以外、远离月球之处；若不计仍属入轨阶段的第一次过月背，归一化穿越距离为0.0923 ± 0.0010，稳定在1%以内。</p>
+<figure class="fig"><a href="../plots/14_statistics.png"><img src="{{IMG:14_statistics}}" alt="The 2026 orbit in numbers" loading="lazy"></a>
+<figcaption><span class="en">Figure 2 · Top: positions and residuals per window; sizes of the 20 reconstructed burns; growth per revolution measured at 23 apexes, divided by the CR3BP value. Bottom: distance between the burn-free natural orbit and the track; how long the passes continue with no burns; where 400 clones end up after four years. <a href="../plots/14_statistics.png">full-resolution PNG</a></span><span class="zh">图2 · 上：各窗口的位置数与残差；20次重建机动的大小；在23个顶点测得的每圈增长倍数与CR3BP值之比。下：无机动自然轨道与实际轨迹的距离；不再机动时过月背还能持续多久；400个克隆四年后的归宿。<a href="../plots/14_statistics.png">全分辨率PNG</a></span></figcaption></figure>
+</section>
+
+<!-- ============================================================ 5 family -->
+<section id="family">
+<h2><span class="num">5</span><span class="en">The L2 vertical Lyapunov family</span><span class="zh">L2垂直李雅普诺夫轨道族</span></h2>
+<p class="en">Each collinear libration point carries two families of periodic orbits, born from its in-plane and out-of-plane oscillations: the planar and the vertical Lyapunov families <a href="https://doi.org/10.1142/S0218127407018671">[Doedel et al. 2007]</a>. The vertical orbits are figure-eights, symmetric about both the x–z plane and the x-axis. Every member crosses the Moon's orbit plane twice per period at the same point on the Earth–Moon line, once going north and once going south <a href="https://engineering.purdue.edu/people/kathleen.howell.1/Publications/Masters/2006_Grebow.pdf">[Grebow 2006]</a>. <span class="tag pub">published</span></p>
+<p class="zh">每个共线平动点由其平面内与平面外的振荡各生成一族周期轨道，即平面李雅普诺夫族与垂直李雅普诺夫族 <a href="https://doi.org/10.1142/S0218127407018671">[Doedel 等 2007]</a>。垂直轨道呈"8"字形，同时关于x–z平面和x轴对称：每个成员每周期在地月连线上的同一点两次穿越月球轨道面，一次向北、一次向南 <a href="https://engineering.purdue.edu/people/kathleen.howell.1/Publications/Masters/2006_Grebow.pdf">[Grebow 2006]</a>。<span class="tag pub">已发表</span></p>
+<p class="en">The family does not stay near L2. Labelled by geocentric inclination to the Moon's orbit plane, it runs monotonically from 0° at L2 through polar orbits to 180°, a planar retrograde orbit round both Earth and Moon <a href="https://arxiv.org/abs/2602.16354">[Aydin 2026]</a>. This project recomputed it in the CR3BP by numerical continuation (352 members) and checked it against the JPL periodic-orbit catalogue (9,651 members) <a href="https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=vertical&libr=2">[JPL]</a>. Along the family: <span class="tag tw">this work</span></p>
+<p class="zh">该轨道族并不局限于L2附近。若以相对月球轨道面的地心倾角标记各成员，倾角从L2处的0°单调增加，经极轨直至180°，即一条同时环绕地球和月球的平面逆行轨道 <a href="https://arxiv.org/abs/2602.16354">[Aydin 2026]</a>。本项目在CR3BP中用数值延拓重算了整个族（352个成员），并与JPL周期轨道目录（9,651个成员）相互校核 <a href="https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=vertical&libr=2">[JPL]</a>。沿族的变化如下：<span class="tag tw">本工作</span></p>
+<ul>
+<li class="en"><b>Period.</b> 15.30 days at L2, rising quickly and saturating at 27.38 days, just above the sidereal month.</li>
+<li class="zh"><b>周期。</b>L2处为15.30天，随后迅速增大，并在略高于恒星月的27.38天处饱和。</li>
+<li class="en"><b>Crossing point.</b> From L2, 64,500 km behind the Moon, inward to 28,000 km.</li>
+<li class="zh"><b>穿越点。</b>从L2（月球背后64,500公里）向内移到28,000公里。</li>
+<li class="en"><b>Energy.</b> The Jacobi constant falls from 3.172 to −1.127.</li>
+<li class="zh"><b>能量。</b>雅可比常数从3.172降到−1.127。</li>
+<li class="en"><b>Stability index per revolution.</b> 993 at L2, a minimum of 152 at 17°, a maximum of 242 at 43°, then a fall to 1 at the retrograde end.</li>
+<li class="zh"><b>每圈稳定性指数。</b>L2处为993，17°处降到极小值152，43°处达到极大值242，此后一路降到逆行端的1。</li>
+<li class="en"><b>Unstable directions.</b> One from L2 to 14°, two from 14° to 174°, and a nearly stable stretch beyond.</li>
+<li class="zh"><b>不稳定方向。</b>从L2到14°为一个；14°到174°为两个；此后接近稳定。</li>
+</ul>
+<figure class="fig"><a href="../plots/07_vertical_family.png"><img src="{{IMG:07_vertical_family}}" alt="The L2 vertical Lyapunov family" loading="lazy"></a>
+<figcaption><span class="en">Figure 3 · The family in the CR3BP, coloured by inclination to the Moon's orbit plane, with Chang'e 6's member in bold. Right: instability per revolution and per day. <a href="../plots/07_vertical_family.png">full-resolution PNG</a></span><span class="zh">图3 · CR3BP中的轨道族，按相对月球轨道面的倾角着色，粗线为嫦娥六号所在成员。右：每圈与每天的不稳定性。<a href="../plots/07_vertical_family.png">全分辨率PNG</a></span></figcaption></figure>
+<h3><span class="en">Explore the family and the flown track in 3D</span><span class="zh">三维交互：轨道族与实际轨迹</span></h3>
+<p class="note en">Drag to rotate, scroll or use ± to zoom. Rotating frame centred on the Earth, Moon at x = 1. The family slider picks one member and shows its numbers; the time slider moves along the 2025 approach and the 2026 track.</p>
+<p class="note zh">拖动旋转，滚轮或±缩放。地心旋转坐标系，月球位于x = 1。轨道族滑块选择一个成员并显示其参数；时间滑块沿2025年接近段与2026年轨迹移动。</p>
+<div class="viewer" id="viewer">
+  <div class="vcanvas"><canvas id="v3d"></canvas>
+    <div class="hint"><span class="en">drag · zoom</span><span class="zh">拖动 · 缩放</span></div>
+    <div class="legend" id="vleg"></div></div>
+  <div class="vctl">
+    <button data-v="obl" class="on"><span class="en">oblique</span><span class="zh">斜视</span></button>
+    <button data-v="yz"><span class="en">along Earth–Moon line</span><span class="zh">沿地月连线</span></button>
+    <button data-v="xz"><span class="en">side</span><span class="zh">侧视</span></button>
+    <button data-v="xy"><span class="en">top</span><span class="zh">俯视</span></button>
+    <button id="zin">+</button><button id="zout">−</button>
+    <label><input type="checkbox" id="lce6" checked><span class="en">2026 track</span><span class="zh">2026轨迹</span></label>
+    <label><input type="checkbox" id="lins" checked><span class="en">2025 approach</span><span class="zh">2025接近段</span></label>
+    <label><input type="checkbox" id="lfam" checked><span class="en">family</span><span class="zh">轨道族</span></label>
+    <label><input type="checkbox" id="lburn" checked><span class="en">burns</span><span class="zh">机动</span></label>
+  </div>
+  <div class="vctl"><button id="ce6m"><span class="en">CE6 member</span><span class="zh">嫦娥六号成员</span></button><input type="range" id="fsl" min="0" max="10" value="0"><div class="vread" id="fread"></div></div>
+  <div class="vctl"><button id="play">▶</button><input type="range" id="tsl" min="0" max="100" value="100"><div class="vread" id="tread"></div></div>
+</div>
+<div class="tbl"><table>
+<tr><th class="n"><span class="en">inclination</span><span class="zh">倾角</span></th><th class="n"><span class="en">period (d)</span><span class="zh">周期（天）</span></th><th class="n"><span class="en">Jacobi C</span><span class="zh">雅可比常数</span></th><th class="n"><span class="en">z amplitude</span><span class="zh">z振幅</span></th><th class="n"><span class="en">behind Moon (km)</span><span class="zh">月背距离（km）</span></th><th class="n">ν₁</th><th class="n">ν₂</th><th class="n"><span class="en">e-fold 1 (d)</span><span class="zh">e倍时间1（天）</span></th><th class="n"><span class="en">e-fold 2 (d)</span><span class="zh">e倍时间2（天）</span></th></tr>
+<tr><td class="n">0° (L2)</td><td class="n">15.30</td><td class="n">3.172</td><td class="n">0</td><td class="n">64,500</td><td class="n">993</td><td class="n">0.96</td><td class="n">2.01</td><td class="n">—</td></tr>
+<tr><td class="n">10°</td><td class="n">16.77</td><td class="n">3.051</td><td class="n">0.190</td><td class="n">52,900</td><td class="n">317</td><td class="n">0.79</td><td class="n">2.60</td><td class="n">—</td></tr>
+<tr><td class="n">20°</td><td class="n">22.38</td><td class="n">2.874</td><td class="n">0.341</td><td class="n">45,500</td><td class="n">160</td><td class="n">2.43</td><td class="n">3.88</td><td class="n">14.6</td></tr>
+<tr><td class="n">30°</td><td class="n">25.04</td><td class="n">2.704</td><td class="n">0.489</td><td class="n">42,600</td><td class="n">214</td><td class="n">5.65</td><td class="n">4.13</td><td class="n">10.4</td></tr>
+<tr><td class="n">45°</td><td class="n">26.44</td><td class="n">2.363</td><td class="n">0.694</td><td class="n">38,200</td><td class="n">241</td><td class="n">8.64</td><td class="n">4.28</td><td class="n">9.3</td></tr>
+<tr class="hl"><td class="n">55.2° CE6</td><td class="n">26.82</td><td class="n">2.076</td><td class="n">0.808</td><td class="n">35,900</td><td class="n">226</td><td class="n">9.45</td><td class="n">4.39</td><td class="n">9.13</td></tr>
+<tr><td class="n">70°</td><td class="n">27.09</td><td class="n">1.599</td><td class="n">0.926</td><td class="n">33,300</td><td class="n">181</td><td class="n">9.60</td><td class="n">4.60</td><td class="n">9.2</td></tr>
+<tr><td class="n">90°</td><td class="n">27.25</td><td class="n">0.896</td><td class="n">0.985</td><td class="n">31,000</td><td class="n">113</td><td class="n">8.69</td><td class="n">5.03</td><td class="n">9.6</td></tr>
+<tr><td class="n">110°</td><td class="n">27.32</td><td class="n">0.213</td><td class="n">0.926</td><td class="n">29,600</td><td class="n">59</td><td class="n">7.10</td><td class="n">5.72</td><td class="n">10.3</td></tr>
+<tr><td class="n">130°</td><td class="n">27.36</td><td class="n">−0.396</td><td class="n">0.757</td><td class="n">28,800</td><td class="n">25</td><td class="n">5.07</td><td class="n">6.99</td><td class="n">11.9</td></tr>
+<tr><td class="n">150°</td><td class="n">27.38</td><td class="n">−0.856</td><td class="n">0.492</td><td class="n">28,300</td><td class="n">7.6</td><td class="n">2.85</td><td class="n">10.1</td><td class="n">16.0</td></tr>
+<tr><td class="n">165°</td><td class="n">27.38</td><td class="n">−1.058</td><td class="n">0.254</td><td class="n">28,100</td><td class="n">2.4</td><td class="n">1.48</td><td class="n">18.0</td><td class="n">28.9</td></tr>
+<tr><td class="n">180° (end)</td><td class="n">27.38</td><td class="n">−1.127</td><td class="n">0</td><td class="n">28,000</td><td class="n">1.000</td><td class="n">0.915</td><td class="n">∞</td><td class="n">—</td></tr>
+</table></div>
+<p class="note en">ν = (λ + 1/λ)/2 for each reciprocal pair of Floquet multipliers λ; |ν| ≤ 1 is stable. e-folding time = period / ln λ. Lengths in Earth–Moon distances (384,400 km). A member nearly identical to Chang'e 6's has been in a published table since 2006 (stability index 217.8). <span class="tag tw">this work</span></p>
+<p class="note zh">ν = (λ + 1/λ)/2，λ为每对互逆弗洛凯乘子；|ν| ≤ 1 为稳定。e倍增长时间 = 周期 / ln λ。长度以地月距离（384,400 km）为单位。一条与嫦娥六号几乎相同的成员早在2006年就已出现在公开的数值表中（稳定性指数217.8）。<span class="tag tw">本工作</span></p>
+</section>
+
+<!-- ============================================================ 6 identify -->
+<section id="identify">
+<h2><span class="num">6</span><span class="en">Which member Chang'e 6 flies</span><span class="zh">嫦娥六号位于族中哪一条</span></h2>
+<p class="en">The 25 passes have a mean spacing of 13.41 days, so the period is 26.82 days. The CR3BP member with exactly that period then predicts everything else: <span class="tag tw">this work</span></p>
+<p class="zh">25次过月背的平均间隔为13.41天，故周期为26.82天。CR3BP中周期恰为此值的成员随即预测出其余所有量：<span class="tag tw">本工作</span></p>
+<div class="tbl"><table>
+<tr><th><span class="en">quantity (Earth–Moon distances)</span><span class="zh">物理量（以地月距离为单位）</span></th><th class="n"><span class="en">CR3BP member</span><span class="zh">CR3BP成员</span></th><th class="n"><span class="en">flown track</span><span class="zh">实际轨迹</span></th></tr>
+<tr><td><span class="en">out-of-plane amplitude z</span><span class="zh">面外振幅 z</span></td><td class="n">±0.808 (310,000 km)</td><td class="n">±0.820</td></tr>
+<tr><td><span class="en">y amplitude</span><span class="zh">y 振幅</span></td><td class="n">±0.257</td><td class="n">±0.282</td></tr>
+<tr><td><span class="en">nearest to Earth (x at the apexes)</span><span class="zh">最近地点（顶点处x）</span></td><td class="n">0.549</td><td class="n">0.530</td></tr>
+<tr><td><span class="en">behind the Moon at the crossing</span><span class="zh">穿越时距月心</span></td><td class="n">0.0934 (35,900 km)</td><td class="n">0.0920 ± 0.0017</td></tr>
+<tr><td><span class="en">Jacobi constant</span><span class="zh">雅可比常数</span></td><td class="n">2.076</td><td class="n">2.063 ± 0.017</td></tr>
+<tr><td><span class="en">inclination to the Moon's orbit plane</span><span class="zh">相对月球轨道面倾角</span></td><td class="n">55.2°</td><td class="n">55.6° (54.6–56.5°)</td></tr>
+<tr><td><span class="en">speed at the pass</span><span class="zh">过月背速度</span></td><td class="n">1.10 km/s</td><td class="n">1.00–1.13 km/s</td></tr>
+</table></div>
+<figure class="fig"><a href="../plots/08_ce6_vs_cr3bp.png"><img src="{{IMG:08_ce6_vs_cr3bp}}" alt="Flown track against the family member" loading="lazy"></a>
+<figcaption><span class="en">Figure 4 · The flown track (blue) over the CR3BP member (yellow) in the rotating frame scaled by the instantaneous Earth–Moon distance. Right: distance behind the Moon at each pass; time between passes against the Moon's own motion; Jacobi constant. <a href="../plots/08_ce6_vs_cr3bp.png">full-resolution PNG</a></span><span class="zh">图4 · 按瞬时地月距离归一化的旋转坐标系中，实际轨迹（蓝）与CR3BP成员（黄）的叠加。右：每次过月背的距离、过月背间隔与月球自身运动的对比、雅可比常数。<a href="../plots/08_ce6_vs_cr3bp.png">全分辨率PNG</a></span></figcaption></figure>
+<p class="en"><b>Why not simply an inclined Earth orbit?</b> Seen from the Earth it is one: near-circular, at lunar distance, inclined 56° to the Moon's orbit plane and locked 1:1 to the Moon. Catalogues describe it that way. The family label adds the relation between period, amplitude, crossing distance and energy, and the track obeys that relation. <span class="tag inf">inference</span></p>
+<p class="zh"><b>为什么不直接说它是一条倾斜的地球轨道？</b>从地球看确实如此：近圆、月球距离、相对月球轨道面倾斜56°，并与月球1:1锁定，各目录正是这样描述它的。"轨道族"的标签则多给出了周期、振幅、穿越距离和能量之间的关系，而实际轨迹服从这一关系。<span class="tag inf">推断</span></p>
+<p class="en"><b>Why L2?</b> The L1 vertical family has a near-twin with the same out-of-plane amplitude, but it crosses the plane on the Earth side of the Moon. Chang'e 6 crosses behind the Moon, which selects the L2 family. It is an "L2 orbit" by descent, not by location: it spends its time 265,000–326,000 km from the Moon and touches the L2 region for a few hours every 13.4 days. <span class="tag tw">this work</span></p>
+<p class="zh"><b>为什么是L2？</b>L1垂直族中有一条面外振幅相同的"近似孪生"轨道，但它在月球朝地一侧穿越轨道面。嫦娥六号在月球背后穿越，由此选定L2族。它之所以称为"L2轨道"，是因为族的延拓关系而非空间位置：它大部分时间距月球26.5–32.6万公里，每13.4天只有几小时经过L2区域。<span class="tag tw">本工作</span></p>
+<p class="en"><b>Energy.</b> The Jacobi constant of 2.06 lies far below that of L1 and L2 (3.19 and 3.17). Nothing confines the spacecraft energetically; only its phasing with the Moon does. <span class="tag tw">this work</span></p>
+<p class="zh"><b>能量。</b>雅可比常数2.06远低于L1和L2（3.19和3.17）。能量上没有任何东西约束探测器，起约束作用的只有它与月球的相位关系。<span class="tag tw">本工作</span></p>
+</section>
+
+<!-- ============================================================ 7 stability -->
+<section id="stability">
+<h2><span class="num">7</span><span class="en">Stability statistics</span><span class="zh">稳定性统计</span></h2>
+<p class="en">Chang'e 6's member sits on the broad maximum of the stability index per revolution (226). Per day the picture is different: the period nearly doubles along the family, so the e-folding time grows steadily from 2.0 days at L2 to 4.4 days here and 10 days at 150°. The orbit diverges about half as fast as a small L2 halo and about twice as fast as the 9:2 near-rectilinear halo orbit. <span class="tag tw">this work</span></p>
+<p class="zh">嫦娥六号所在成员处于"每圈稳定性指数"的宽峰上（226）。但按每天计则不同：周期沿族几乎翻倍，e倍增长时间从L2处的2.0天稳步增加到此处的4.4天和150°处的10天。这条轨道的发散速度约为小幅L2晕轨道的一半、9:2近直线晕轨道的两倍。<span class="tag tw">本工作</span></p>
+<div class="claim warn"><p class="en"><b>Two unstable directions, no centre manifold.</b> Every halo, Lissajous and near-rectilinear halo orbit flown so far has one unstable direction and a set of bounded neighbouring orbits, so a displaced spacecraft can settle nearby. This orbit has two unstable directions and no such neighbours.</p><p class="zh"><b>两个不稳定方向，没有中心流形。</b>迄今飞行过的晕轨道、李萨如轨道和近直线晕轨道都只有一个不稳定方向，并有一组有界的邻近轨道，偏离的航天器可以"落"在附近。这条轨道有两个不稳定方向，且没有这样的邻近轨道。</p></div>
+<p class="en"><b>Measured on the real track.</b> Growth factors over one revolution were computed along the 2026 track, starting at each of 23 apexes, in a model with the real positions of the Earth, Moon and Sun and with radiation pressure: <span class="tag tw">this work</span></p>
+<p class="zh"><b>在真实轨迹上测得。</b>在包含真实地、月、日引力和光压的模型中，沿2026年轨迹从23个顶点出发，分别计算一圈的增长倍数：<span class="tag tw">本工作</span></p>
+<div class="tbl"><table>
+<tr><th><span class="en">quantity</span><span class="zh">量</span></th><th class="n"><span class="en">CR3BP member</span><span class="zh">CR3BP成员</span></th><th class="n"><span class="en">track: median</span><span class="zh">轨迹：中位数</span></th><th class="n"><span class="en">range</span><span class="zh">范围</span></th><th class="n"><span class="en">scatter</span><span class="zh">离散度</span></th></tr>
+<tr><td><span class="en">first mode, growth per revolution</span><span class="zh">第一模态，每圈增长</span></td><td class="n">451</td><td class="n">473</td><td class="n">397–545</td><td class="n">7 %</td></tr>
+<tr><td><span class="en">second mode, growth per revolution</span><span class="zh">第二模态，每圈增长</span></td><td class="n">18.9</td><td class="n">19.7</td><td class="n">18.6–22.2</td><td class="n">4 %</td></tr>
+<tr><td><span class="en">neutral pair</span><span class="zh">中性对</span></td><td class="n">1</td><td class="n">1.00</td><td class="n">0.89–1.13</td><td class="n">—</td></tr>
+<tr><td><span class="en">e-folding time, first · second mode</span><span class="zh">e倍时间，第一 · 第二模态</span></td><td class="n">4.39 · 9.13 d</td><td class="n">4.36 · 8.99 d</td><td class="n">—</td><td class="n">—</td></tr>
+</table></div>
+<p class="note en">The real orbit keeps the two unstable directions of the CR3BP, about 5 % stronger. The leading mode grows 21-fold per half revolution and doubles every 3.0 days: a 1 mm/s velocity error at an apex is 9.5 km at the next apex and 131 km after a revolution.</p>
+<p class="note zh">真实轨道保留了CR3BP中的两个不稳定方向，强度约高5%。主模态每半圈增长21倍、每3.0天翻倍：顶点处1 mm/s的速度误差在下一个顶点变为9.5公里，一圈后为131公里。</p>
+<figure class="fig"><a href="../plots/09_instability_control.png"><img src="{{IMG:09_instability_control}}" alt="Instability and control" loading="lazy"></a>
+<figcaption><span class="en">Figure 5 · Top left: growth factors measured on the track against the CR3BP values. Top right: divergence when burns stop. Bottom left: simulated station-keeping cost. Bottom right: fate of 400 clones over four years without control. <a href="../plots/09_instability_control.png">full-resolution PNG</a></span><span class="zh">图5 · 左上：轨迹上测得的增长倍数与CR3BP值对比；右上：停止机动后的发散；左下：模拟的轨道维持代价；右下：400个克隆在无控制情况下四年内的归宿。<a href="../plots/09_instability_control.png">全分辨率PNG</a></span></figcaption></figure>
+<h3><span class="en">With no burns</span><span class="zh">不再机动</span></h3>
+<div class="tbl"><table>
+<tr><th><span class="en">start of the ballistic run</span><span class="zh">无机动积分的起点</span></th><th class="n"><span class="en">runs</span><span class="zh">样本数</span></th><th class="n"><span class="en">2 passes</span><span class="zh">2次</span></th><th class="n"><span class="en">3</span><span class="zh">3次</span></th><th class="n"><span class="en">4</span><span class="zh">4次</span></th><th class="n"><span class="en">5</span><span class="zh">5次</span></th><th class="n"><span class="en">days the passes continue</span><span class="zh">过月背持续天数</span></th></tr>
+<tr><td><span class="en">each apex of the 2026 track</span><span class="zh">2026年轨迹的各顶点</span></td><td class="n">25</td><td class="n">6</td><td class="n">12</td><td class="n">6</td><td class="n">1</td><td class="n"><span class="en">median 34 (19.5–61)</span><span class="zh">中位数34（19.5–61）</span></td></tr>
+<tr><td><span class="en">clones of the Nov 22–25 orbit</span><span class="zh">11月22–25日轨道的克隆</span></td><td class="n">300</td><td class="n">150</td><td class="n">141</td><td class="n">9</td><td class="n">0</td><td class="n"><span class="en">median 22 (5–95 %: 16–29)</span><span class="zh">中位数22（5–95%：16–29）</span></td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th><span class="en">outcome after 4 years, 400 clones</span><span class="zh">四年后的归宿（400个克隆）</span></th><th class="n"><span class="en">clones</span><span class="zh">个数</span></th><th class="n"><span class="en">share</span><span class="zh">比例</span></th><th class="n"><span class="en">95 % interval</span><span class="zh">95%区间</span></th><th class="n"><span class="en">first</span><span class="zh">最早</span></th><th class="n"><span class="en">median time</span><span class="zh">时间中位数</span></th></tr>
+<tr><td><span class="en">still in Earth–Moon space</span><span class="zh">仍在地月空间</span></td><td class="n">234</td><td class="n">58.5 %</td><td class="n">53.6–63.2 %</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td><span class="en">escaped to heliocentric orbit</span><span class="zh">逃逸到日心轨道</span></td><td class="n">139</td><td class="n">34.8 %</td><td class="n">30.2–39.5 %</td><td class="n">136 d</td><td class="n">2.2 yr</td></tr>
+<tr><td><span class="en">re-entered at Earth</span><span class="zh">再入地球</span></td><td class="n">22</td><td class="n">5.5 %</td><td class="n">3.7–8.2 %</td><td class="n">117 d</td><td class="n">1.3 yr</td></tr>
+<tr><td><span class="en">hit the Moon</span><span class="zh">撞月</span></td><td class="n">5</td><td class="n">1.3 %</td><td class="n">0.5–2.9 %</td><td class="n">111 d</td><td class="n">0.8 yr</td></tr>
+</table></div>
+<p class="note en">After one year 5 % of the clones have left Earth–Moon space or hit a body; after two years 20 %, after three 32 % and after four 42 %. The regime is chaotic: these are statistics, not predictions, and the two small classes rest on 22 and 5 clones. <span class="tag tw">this work</span></p>
+<p class="note zh">克隆离开地月空间或撞上天体的比例：一年后5%，两年后20%，三年后32%，四年后42%。这是混沌区域，以上是统计结果而非预报；两个小类分别只有22个和5个克隆。<span class="tag tw">本工作</span></p>
+</section>
+
+<!-- ============================================================ 8 sk -->
+<section id="sk">
+<h2><span class="num">8</span><span class="en">Station-keeping</span><span class="zh">轨道维持</span></h2>
+<div class="claim sun"><p class="en"><b>A natural orbit exists right next to the track.</b> With the real Sun, Moon and radiation pressure included, there is a trajectory with <b>no burns at all</b> that stays within 71 km (median), 149 km (90 %) and 270 km (maximum) of the flown track for 322 days. The perturbations deform the CR3BP orbit; they do not destroy it. The burns therefore pay for <b>errors</b>: orbit-determination error, burn-execution error and unmodelled forces, each amplified 21-fold per half revolution. <span class="tag tw">this work</span></p><p class="zh"><b>紧邻实际轨迹存在一条自然轨道。</b>在包含真实太阳、月球和光压的模型中，存在一条<b>完全无需机动</b>的轨迹，322天内与实际轨迹的距离中位数71公里、90%分位149公里、最大270公里。摄动只是使CR3BP轨道变形，而没有破坏它。因此机动付出的是<b>误差</b>的代价：定轨误差、机动执行误差和未建模力，每半圈放大21倍。<span class="tag tw">本工作</span></p></div>
+<p class="en">A linear Monte Carlo about that natural orbit (400 trials per case) gives the yearly cost against navigation error and burn cadence. The error budget is assumed, not known. <span class="tag tw">this work</span></p>
+<p class="zh">围绕这条自然轨道做线性蒙特卡洛模拟（每种情形400次），得到每年代价与导航误差、机动间隔的关系。误差预算为假设值，并非已知。<span class="tag tw">本工作</span></p>
+<div class="tbl"><table>
+<tr><th><span class="en">burn every</span><span class="zh">机动间隔</span></th><th class="n">0.1 km · 1 mm/s</th><th class="n">1 km · 3 mm/s</th><th class="n">3 km · 10 mm/s</th><th class="n">10 km · 30 mm/s</th><th class="n">30 km · 100 mm/s</th></tr>
+<tr><td>3.4 d (109/yr)</td><td class="n">1.3</td><td class="n">2.3</td><td class="n">6.0</td><td class="n">18.8</td><td class="n">58.7</td></tr>
+<tr><td>6.7 d (54/yr)</td><td class="n">1.7</td><td class="n">2.6</td><td class="n">6.5</td><td class="n">20.0</td><td class="n">62.6</td></tr>
+<tr class="hl"><td>13.4 d (27/yr)</td><td class="n">4.3</td><td class="n">6.3</td><td class="n">15.2</td><td class="n">46.4</td><td class="n">142</td></tr>
+<tr><td>26.8 d (14/yr)</td><td class="n" colspan="5"><span class="en">fails: more than 95 % of trials diverge at every accuracy</span><span class="zh">失败：任何精度下均有95%以上的试验发散</span></td></tr>
+</table></div>
+<p class="note en">Median Δv in m/s per year against navigation error (position · velocity, 1σ per axis). For the highlighted case of 13.4 days and 1 km · 3 mm/s the 90th percentile is 8.0 m/s per year, in 27 burns of median 0.23 m/s. The reconstructed history of Chang'e 6, 5.0 m/s per year in 20 burns of mean 0.23 m/s, matches a correction about once per half revolution with velocity knowledge of a few mm/s. One burn per revolution cannot hold this orbit.</p>
+<p class="note zh">表中为每年Δv的中位数（m/s），列为导航误差（位置 · 速度，每轴1σ）。高亮的情形（13.4天、1 km · 3 mm/s）90%分位为每年8.0 m/s，共27次机动、中位数0.23 m/s。嫦娥六号的重建结果为每年5.0 m/s、20次、平均0.23 m/s，对应约每半圈修正一次、速度已知精度为几mm/s。每圈只机动一次无法维持这条轨道。</p>
+<div class="tbl"><table>
+<tr><th><span class="en">mission · orbit</span><span class="zh">任务 · 轨道</span></th><th class="n"><span class="en">e-fold</span><span class="zh">e倍时间</span></th><th class="n"><span class="en">typical burn</span><span class="zh">典型机动</span></th><th class="n"><span class="en">spacing</span><span class="zh">间隔</span></th><th class="n"><span class="en">Δv / yr</span><span class="zh">年Δv</span></th></tr>
+<tr><td>ARTEMIS P1/P2 · L2/L1 Lissajous <a href="https://artemis.igpp.ucla.edu/pubs/2011_nonrefereed/AAS_11-515.pdf">[1]</a></td><td class="n">~2–3 d</td><td class="n">7–14 cm/s</td><td class="n">~8 d</td><td class="n">5.1–7.4 m/s</td></tr>
+<tr><td><span class="en">Queqiao · L2 halo</span><span class="zh">鹊桥 · L2晕轨道</span> <a href="https://spj.science.org/doi/10.34133/2021/3471608">[2]</a></td><td class="n">2.1–2.5 d</td><td class="n"><span class="en">dm/s level</span><span class="zh">分米每秒量级</span></td><td class="n">~9 d</td><td class="n">~20 m/s</td></tr>
+<tr><td>CAPSTONE · 9:2 NRHO <a href="https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=6190&amp;context=smallsat">[3]</a></td><td class="n">8.4 d</td><td class="n">28 cm/s</td><td class="n">~24 d</td><td class="n">4.78 m/s</td></tr>
+<tr class="hl"><td><span class="en">Chang'e 6 · L2 vertical (reconstruction)</span><span class="zh">嫦娥六号 · L2垂直轨道（重建）</span></td><td class="n">4.4 d</td><td class="n">23 cm/s</td><td class="n">~17 d</td><td class="n">5.0 m/s</td></tr>
+</table></div>
+<p class="note en">The e-folding times are this project's CR3BP estimates. Published simulations for L2 vertical orbits give 88 m/s per year for a 16-day member (a deliberately pessimistic estimate) and 3.5–29 m/s per year for a 24.5-day member <a href="https://engineering.purdue.edu/people/kathleen.howell.1/Publications/Journals/2008_JSR_GreOziHowFol.pdf">[Grebow et al. 2008]</a> <a href="https://arxiv.org/abs/2610.10803">[Phung &amp; Shimane 2026]</a>. The reconstructed Chang'e 6 cost sits inside the flown envelope.</p>
+<p class="note zh">e倍时间为本项目的CR3BP估算。已发表的L2垂直轨道仿真给出：16天成员每年88 m/s（刻意悲观的估计），24.5天成员每年3.5–29 m/s <a href="https://engineering.purdue.edu/people/kathleen.howell.1/Publications/Journals/2008_JSR_GreOziHowFol.pdf">[Grebow 等 2008]</a> <a href="https://arxiv.org/abs/2610.10803">[Phung与Shimane 2026]</a>。嫦娥六号的重建代价落在已飞行任务的范围之内。</p>
+</section>
+
+<!-- ============================================================ 9 precession -->
+<section id="precession">
+<h2><span class="num">9</span><span class="en">Orbit-plane precession and forecast</span><span class="zh">轨道面进动与预报</span></h2>
+<p class="en">The equatorial inclination fell from 84.1° in late February to 62.4° in late November 2026. <b>Measured against the Moon's orbit plane, nothing declines</b>: the inclination stays at 55.6° (54.6–56.5°) all year. The orbit plane precesses on a cone about the Moon's orbit pole, which itself stood 28° from the Earth's pole. In February the two tilts added; since then they have been turning out of alignment. <span class="tag tw">this work</span></p>
+<p class="zh">赤道倾角从2026年2月下旬的84.1°降到11月下旬的62.4°。<b>但若以月球轨道面为参考，什么都没有下降</b>：倾角全年保持在55.6°（54.6–56.5°）。轨道面沿一个圆锥绕月球轨道极进动，而月球轨道极本身距地球自转极28°。2月时两个倾角恰好相加，此后逐渐错开。<span class="tag tw">本工作</span></p>
+<p class="en">A model with a fixed 55.6° to the Moon's orbit pole and a crossing on the Earth–Moon line every 13.41 days reproduces the 2026 orbit pole to 0.65° rms (1.0° maximum). Carried forward, it forecasts the equatorial inclination if the orbit is held: about 41° in mid-2027, <b>a minimum near 29° around December 2027</b>, and back up to about 79° in early 2030. A deliberate change of the orbit, or the end of maintenance, would break the forecast. <span class="tag tw">this work</span></p>
+<p class="zh">取相对月球轨道极固定的55.6°、每13.41天在地月连线上穿越一次，这个模型复现2026年轨道极方向的均方根误差为0.65°（最大1.0°）。向后外推，可预报轨道保持不变时的赤道倾角：2027年中期约41°，<b>2027年12月前后达到约29°的最低点</b>，2030年初回升到约79°。若操控方有意改变轨道或停止维持，预报就会失效。<span class="tag tw">本工作</span></p>
+<figure class="fig"><a href="../plots/12_plane_precession.png"><img src="{{IMG:12_plane_precession}}" alt="Orbit plane precession and forecast" loading="lazy"></a>
+<figcaption><span class="en">Figure 6 · Left: the orbit pole on a map centred on the north celestial pole (distance from the centre = inclination to the equator), with the forecast circle around the moving lunar orbit pole. Right: inclination to the Moon's orbit plane (constant) and to the equator, 2025–2030. <a href="../plots/12_plane_precession.png">full-resolution PNG</a></span><span class="zh">图6 · 左：以北天极为中心的轨道极分布图（到中心的距离 = 赤道倾角），以及绕移动中的月球轨道极的预报圆。右：相对月球轨道面的倾角（恒定）与相对赤道的倾角，2025–2030年。<a href="../plots/12_plane_precession.png">全分辨率PNG</a></span></figcaption></figure>
+</section>
+
+<!-- ============================================================ 10 ops -->
+<section id="ops">
+<h2><span class="num">10</span><span class="en">What operating here means</span><span class="zh">在此轨道运行意味着什么</span></h2>
+<ul>
+<li class="en"><b>No passive safe state.</b> A month without control ends the mission orbit, and over years the outcome includes Earth re-entry and lunar impact at the per-cent level. Leaving must be planned. <span class="tag inf">inference</span></li>
+<li class="zh"><b>没有被动安全状态。</b>一个月不控，任务轨道即告终结；数年内的归宿包括百分之几量级的再入地球和撞月。离轨必须事先规划。<span class="tag inf">推断</span></li>
+<li class="en"><b>Every pass is an occultation.</b> At each of the 25 passes the orbiter was hidden from every point on Earth for 33–42 minutes. The blackout is built into the family and falls where the Moon acts most strongly. <span class="tag tw">this work</span></li>
+<li class="zh"><b>每次过月背都是一次掩星。</b>25次过月背中，轨道器每次对地球上所有地点都不可见33–42分钟。这种中断是该轨道族固有的，而且恰好发生在月球作用最强之处。<span class="tag tw">本工作</span></li>
+<li class="en"><b>Propellant is cheap; navigation is the price.</b> At 5 m/s per year any plausible propellant remainder lasts many years. What costs is a velocity solution good to a few mm/s and a burn every two weeks, indefinitely. <span class="tag inf">inference</span></li>
+<li class="zh"><b>推进剂便宜，导航才是代价。</b>按每年5 m/s计，任何合理的剩余推进剂都可维持多年。真正的代价是精度达几mm/s的速度解，以及无限期地每两周一次机动。<span class="tag inf">推断</span></li>
+<li class="en"><b>A vantage point, not a relay.</b> The spacecraft spends most of its time about 300,000 km from the Moon and up to 310,000 km north or south of the Earth–Moon plane. That makes it a poor lunar relay, but a platform and a tracking target with geometry that no planar orbit offers. <span class="tag inf">inference</span></li>
+<li class="zh"><b>是观测位置，而不是中继位置。</b>探测器大部分时间距月球约30万公里，并可到达地月平面南北各31万公里处。它并不适合做月球中继，却是一个具有任何平面轨道都无法提供的几何构型的平台和跟踪目标。<span class="tag inf">推断</span></li>
+<li class="en"><b>Purpose.</b> No source states one. The best-supported reading is a flight test of a new cislunar orbit family and of its navigation and station-keeping; eleven months of maintenance exclude a parking or disposal orbit. <span class="tag inf">inference</span></li>
+<li class="zh"><b>目的。</b>没有任何来源说明。证据最充分的解读是：对一类新的地月空间轨道族及其导航与轨道维持进行飞行试验；持续11个月的维持排除了停泊或弃置轨道。<span class="tag inf">推断</span></li>
+</ul>
+</section>
+
+<!-- ============================================================ 11 learned -->
+<section id="learned">
+<h2><span class="num">11</span><span class="en">What 2026 taught; open questions</span><span class="zh">2026年的收获与待解问题</span></h2>
+<p class="en">A year of flight turned a row of a family table into a measured orbit. Each result below is this project's own and rests on the reconstructed track. <span class="tag tw">this work</span></p>
+<p class="zh">一年的飞行把轨道族数值表中的一行变成了一条经过实测的轨道。以下各项都是本项目自己的结果，均以重建轨迹为依据。<span class="tag tw">本工作</span></p>
+<ul>
+<li class="en"><b>The family table holds in the real solar system.</b> Before 2026 no published study had put a vertical orbit this large into a model with the Sun, so it was not known whether the CR3BP numbers would survive. They do. Growth factors measured along the real track have medians 5 % above the CR3BP values, and an orbit with no burns stays within 270 km of the track for 322 days. The Sun, the Moon's eccentricity and radiation pressure bend the periodic orbit into a bounded one that does not repeat exactly; they do not break it. A table computed for the CR3BP is therefore a reliable design guide at an amplitude of 310,000 km.</li>
+<li class="zh"><b>轨道族的数值表在真实太阳系中依然成立。</b>2026年以前，没有任何已发表的研究把如此大的垂直轨道放进含太阳的模型，因此并不清楚CR3BP的数值能否保持。结果是能够保持：沿真实轨迹测得的增长倍数，中位数只比CR3BP值高5%；一条无机动的轨道在322天内与实际轨迹相距不超过270公里。太阳、月球轨道偏心率和光压只是把周期轨道变形为一条有界但不严格重复的轨道，并没有破坏它。因此，按CR3BP算出的数值表在31万公里振幅下仍是可靠的设计依据。</li>
+<li class="en"><b>The orbit follows the Moon's true position, not its mean motion.</b> In kilometres the pass distance alternates between about 34,000 and 37,000 km. Divided by the Earth–Moon distance at the same instant, it is constant at 0.0920 ± 0.0017. The time between passes alternated between about 14.3 and 12.5 days early in the year and settled at 13.4 days by November. One number explains every interval to 48 minutes rms: the time the Moon takes to advance 176.4° along its ellipse. The orbit breathes with the Moon's distance and speed, and its pattern drifts with a beat of about 1,010 days against the Moon's perigee cycle.</li>
+<li class="zh"><b>轨道跟随的是月球的真实位置，而不是平均运动。</b>以公里计，穿越距离在约3.4万和3.7万公里之间交替变化；除以同一时刻的地月距离后，则恒为0.0920 ± 0.0017。过月背的间隔年初在约14.3天和12.5天之间交替，到11月收敛为13.4天。只用一个数就能把所有间隔解释到48分钟（均方根）以内，即月球沿其椭圆轨道前进176.4°所需的时间。轨道随月球的距离和速度一起"呼吸"，其形态相对月球近地点周期以约1,010天的拍周期缓慢漂移。</li>
+<li class="en"><b>The Sun leaves a 146-day signature.</b> The Jacobi constant swings by ±0.025. The orbit's line of nodes turns once relative to the Sun in about 290 days, and the solar tide acts twice per turn, which gives 146 days. The swing equals a shift of 1–2° in inclination along the family, so the Sun keeps pushing the spacecraft between neighbouring members. The natural orbit absorbs this with no burns. It also sets a detection floor: a deliberate change of the orbit has to exceed the swing before an outside observer can see it.</li>
+<li class="zh"><b>太阳留下一个146天的印记。</b>雅可比常数摆动±0.025。轨道节线相对太阳约290天转一圈，而太阳潮汐每圈作用两次，于是得到146天。这一摆幅相当于沿轨道族移动1–2°的倾角，也就是说太阳不断把探测器在相邻成员之间推来推去；自然轨道无需机动即可承受。它还给出了一个探测下限：操控方若有意改变轨道，其幅度必须超过这一摆动，外部观测者才看得出来。</li>
+<li class="en"><b>The plane precesses at constant tilt.</b> In catalogue elements the equatorial inclination fell from 84° to 62°, which looks like a decaying orbit. It is the projection of a steady precession at 55.6° about the Moon's orbit pole. The same model that reproduces 2026 to 0.65° forecasts about 41° in mid-2027 and a minimum near 29° around December 2027. For observers, the spacecraft's swing in declination shrinks from ±62° now to about ±29°.</li>
+<li class="zh"><b>轨道面以恒定倾角进动。</b>在各目录的根数中，赤道倾角从84°降到62°，看上去像是轨道在衰变；其实它只是绕月球轨道极、以55.6°稳定进动的投影。同一个模型以0.65°的精度复现了2026年，并预报2027年中期约41°、2027年12月前后达到约29°的最低点。对观测者而言，探测器的赤纬摆幅将从目前的±62°收缩到约±29°。</li>
+<li class="en"><b>The cost is low, and it measures navigation.</b> About 5 m/s per year is an order of magnitude below the only earlier published figure for an L2 vertical orbit, a deliberately pessimistic 88 m/s per year, and it sits beside ARTEMIS and CAPSTONE. Because a natural orbit exists, the burns pay only for errors. The mean burn of 0.23 m/s answers a disturbance of about 5 mm/s one burn interval earlier. That is the size of a momentum-wheel unloading, of a few per cent execution error on the previous burn, or of a 10 % error in the radiation-pressure model.</li>
+<li class="zh"><b>代价很低，而且它度量的是导航水平。</b>每年约5 m/s，比此前唯一公开的L2垂直轨道估计（刻意悲观的每年88 m/s）低一个数量级，与ARTEMIS和CAPSTONE相当。由于存在自然轨道，机动只为误差买单。平均0.23 m/s的机动，对应的是一个机动间隔之前约5 mm/s的扰动，这相当于一次动量轮卸载、上一次机动百分之几的执行误差，或光压模型10%的误差。</li>
+<li class="en"><b>A lunar flyby is a cheap way in.</b> The spacecraft came back from Sun–Earth L2, and one ballistic flyby 3,178 km from the Moon's centre tilted its orbit from 2° to 56° against the Moon's orbit plane. The burns around the flyby total 6.4 m/s. A spacecraft at the end of another mission, with little propellant left, can therefore reach this family.</li>
+<li class="zh"><b>月球飞掠是一条便宜的入轨途径。</b>探测器从日地L2返回，一次距月心3,178公里的弹道式飞掠把轨道相对月球轨道面的倾角从2°拉到56°，飞掠前后的机动合计只有6.4 m/s。可见，一颗完成了其他任务、推进剂所剩不多的航天器也能进入这一轨道族。</li>
+<li class="en"><b>The orbit cannot be flown discreetly.</b> A burn of 0.2 m/s is invisible when it is made and unmistakable two weeks later, after 21-fold growth. That is what allowed this project to rebuild a year of station-keeping from ground astrometry alone. The limit is that a burn and a small unmodelled force two weeks earlier look alike afterwards, so an outside observer recovers the effective correction in each segment, not the exact burn times.</li>
+<li class="zh"><b>这条轨道无法悄悄飞行。</b>0.2 m/s的机动在实施时看不出来，两周后放大21倍便一目了然。正因如此，本项目才能仅凭地面天体测量重建出一年的轨道维持过程。其局限在于：一次机动与两周前一个微小的未建模力，事后看起来几乎一样，所以外部观测者能恢复的是每一段的等效修正，而不是确切的机动时刻。</li>
+</ul>
+<h3><span class="en">Open questions, and what would settle them</span><span class="zh">待解问题，以及如何解答</span></h3>
+<ul>
+<li class="en"><b>The real burn log.</b> The operators' burns, reference orbit, navigation accuracy and cadence are unknown. Radio tracking data or an official paper would settle them. Either would also turn this reconstruction into a calibrated test of how well burns can be recovered from angles alone.</li>
+<li class="zh"><b>真实的机动记录。</b>操控方的实际机动、参考轨道、导航精度和机动频度都不得而知。射电跟踪数据或官方论文即可解答，并且能把本重建变成一次标定检验：仅凭角度观测究竟能把机动恢复到什么程度。</li>
+<li class="en"><b>Burns or radiation pressure?</b> An error of 10–30 % in the radiation-pressure coefficient, acting for two weeks, can mimic a burn of about 0.1 m/s. This is the main weakness of the present burn count. The test is to fit the coefficient separately in each segment and see which burns remain.</li>
+<li class="zh"><b>是机动还是光压？</b>光压系数10–30%的误差作用两周，就足以模拟出约0.1 m/s的机动，这是目前机动次数统计的主要弱点。检验办法是逐段单独拟合光压系数，看哪些机动依然存在。</li>
+<li class="en"><b>The slow dynamics.</b> Three predictions can be checked as data accumulate: an equatorial inclination near 41° in mid-2027 and near 29° at the end of 2027; a repeat of the 146-day swing of the Jacobi constant; and the return of the alternating pass intervals as the 1,010-day beat advances. A miss on any of them would mean the orbit was changed or is no longer maintained.</li>
+<li class="zh"><b>慢变动力学。</b>随着数据积累，有三项预测可以检验：赤道倾角在2027年中期约41°、2027年底约29°；雅可比常数146天的摆动再次出现；随着1,010天拍周期的推进，过月背间隔重新出现交替。任何一项不符，都意味着轨道已被改变或不再维持。</li>
+<li class="en"><b>Occultation timing.</b> Every pass hides the spacecraft behind the Moon for 33–42 minutes. Timing the loss and return of its radio signal would fix the orbit at its most sensitive point, more sharply than optical positions taken days away from the pass.</li>
+<li class="zh"><b>掩星计时。</b>每次过月背，探测器都被月球遮挡33–42分钟。测定其射电信号消失和重现的时刻，可以在轨道最敏感之处给出约束，比距过月背数天的光学位置更为精确。</li>
+<li class="en"><b>Theory for large members.</b> No invariant manifolds, transfer families or Sun-perturbed models have been published for members this large, and this project followed only the main branch of the family.</li>
+<li class="zh"><b>大振幅成员的理论。</b>对如此大的成员，尚无已发表的不变流形、转移轨道族或含太阳摄动模型的研究；本项目也只沿轨道族的主支做了计算。</li>
+<li class="en"><b>The exit.</b> With no control the orbit lasts about a month, and after that the outcome is a matter of statistics. How and when the operators will leave, and whether they hold the orbit through 2027, is not known.</li>
+<li class="zh"><b>如何离开。</b>失去控制后轨道只能维持约一个月，此后的结局只能用统计来描述。操控方将在何时、以何种方式离轨，是否会把轨道维持过2027年，目前都不清楚。</li>
+</ul>
+</section>
+
+<!-- ============================================================ 12 methods -->
+<section id="methods">
+<h2><span class="num">12</span><span class="en">Methods and caveats</span><span class="zh">方法与局限</span></h2>
+<p class="en"><b>Data.</b> Optical positions from public survey reports, from archived survey images measured in this project against Gaia, and from one dedicated station.</p>
+<p class="zh"><b>数据。</b>光学位置来自公开的巡天报告、本项目以Gaia为参考从存档巡天图像中测得的位置，以及一个专门测站。</p>
+<p class="en"><b>Models.</b> Window orbits were fitted with all planets as perturbers. The year was reconstructed by multiple shooting with a minimum burn size. The family was computed by numerical continuation in the circular restricted three-body problem. Growth factors, the natural orbit, the station-keeping Monte Carlo and the clone runs use an Earth–Moon–Sun model with radiation pressure and the JPL DE440 ephemeris.</p>
+<p class="zh"><b>模型。</b>各窗口的轨道拟合计入全部行星摄动；全年轨迹用多重打靶重建，并设机动下限；轨道族在圆型限制性三体问题中用数值延拓计算；增长倍数、自然轨道、轨道维持蒙特卡洛和克隆积分采用含光压的地-月-日模型和JPL DE440星历。</p>
+<p class="en"><b>Caveats.</b> The "flown track" is a reconstruction: inside observing gaps of up to nine weeks it is constrained only by dynamics and by the preference for few, small burns. Burn times are known to within days. The station-keeping simulation is linear with an assumed error budget. The clone statistics for re-entry and lunar impact rest on small numbers. Absence of evidence for an earlier vertical-orbit flight is not proof.</p>
+<p class="zh"><b>局限。</b>"实际轨迹"是重建结果：在长达九周的观测空档中，只受动力学和"机动少而小"这一偏好的约束；机动时刻只能确定到数天以内。轨道维持仿真为线性模型，误差预算为假设值。再入与撞月的克隆统计样本很小。没有找到更早的垂直轨道飞行证据并不等于证明其不存在。</p>
+</section>
+
+<!-- ============================================================ 13 refs -->
+<section id="refs" class="refs">
+<h2><span class="num">13</span><span class="en">References</span><span class="zh">参考文献</span></h2>
+<h3><span class="en">The family</span><span class="zh">轨道族</span></h3>
+<ul>
+<li>Doedel et al. 2007, Elemental periodic orbits associated with the libration points in the CR3BP, IJBC 17(8) — <a href="https://doi.org/10.1142/S0218127407018671">doi</a></li>
+<li>Grebow 2006, Generating periodic orbits in the CR3BP with applications to lunar south pole coverage, Purdue MS thesis — <a href="https://engineering.purdue.edu/people/kathleen.howell.1/Publications/Masters/2006_Grebow.pdf">pdf</a></li>
+<li>Aydin 2026, Comet-type periodic motions and their out-of-plane bifurcations in the Earth–Moon CR3BP — <a href="https://arxiv.org/abs/2602.16354">arXiv 2602.16354</a></li>
+<li>JPL Three-Body Periodic Orbits catalogue, Earth–Moon L2 vertical — <a href="https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&amp;family=vertical&amp;libr=2">API</a></li>
+</ul>
+<h3><span class="en">Station-keeping</span><span class="zh">轨道维持</span></h3>
+<ul>
+<li>[1] Folta, Woodard, Cosgrove 2011, ARTEMIS libration orbit operations, AAS 11-515 — <a href="https://artemis.igpp.ucla.edu/pubs/2011_nonrefereed/AAS_11-515.pdf">pdf</a></li>
+<li>[2] Zhang 2021, Queqiao relay satellite, Space Sci. Technol. — <a href="https://spj.science.org/doi/10.34133/2021/3471608">doi</a></li>
+<li>[3] Forsman et al. 2025, CAPSTONE operations — <a href="https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=6190&amp;context=smallsat">SmallSat</a></li>
+<li>Grebow, Ozimek, Howell, Folta 2008, Multibody orbit architectures for lunar south pole coverage, JSR 45(2) — <a href="https://engineering.purdue.edu/people/kathleen.howell.1/Publications/Journals/2008_JSR_GreOziHowFol.pdf">pdf</a></li>
+<li>Phung &amp; Shimane 2026, High-fidelity baseline design and station keeping for Earth–Moon vertical orbits — <a href="https://arxiv.org/abs/2610.10803">arXiv 2610.10803</a></li>
+</ul>
+<h3><span class="en">Chang'e 6</span><span class="zh">嫦娥六号</span></h3>
+<ul>
+<li><span class="en">Papers by the spacecraft's builders on the mission and its extended phase, 2025–2026.</span><span class="zh">研制方关于任务及其拓展阶段的论文，2025–2026年。</span></li>
+<li><span class="en">Public tracking reports by independent optical and radio observers, 2024–2026, and public space-object catalogues.</span><span class="zh">独立光学与射电观测者的公开跟踪报告（2024–2026年），以及公开的空间目标目录。</span></li>
+</ul>
+</section>
+</main>
+<footer><span class="en">Illustration and analysis: Mickey · short version 2 · built {{BUILT}}. Data: public survey astrometry, archived survey images, one dedicated station; JPL DE440.</span><span class="zh">图示与分析：Mickey · 简版（第2版）· 生成于 {{BUILT}}。数据：公开巡天天体测量、存档巡天图像、一个专门测站；JPL DE440。</span></footer>
+
+<div id="lb"><img alt=""><div class="bar"><a id="lbfull" href="#"><span class="en">open full-resolution PNG</span><span class="zh">打开全分辨率PNG</span></a> · <span class="en">click anywhere to close</span><span class="zh">点击任意处关闭</span></div></div>
+
+<script>
+const DATA = {{VIEWER_DATA}};
+(function(){
+// ---------------------------------------------------------------- language
+const KEY='ce6page.lang';
+function setLang(l){document.body.className='l-'+l;document.documentElement.lang=l==='zh'?'zh-CN':'en';
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem(KEY,l)}catch(e){} if(window.__draw)window.__draw();}
+let l0=null;const q=new URLSearchParams(location.search).get('lang');
+if(q&&['en','zh','both'].includes(q))l0=q;
+if(!l0){try{l0=localStorage.getItem(KEY)}catch(e){}}
+if(!l0)l0=(navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en';
+setLang(l0);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const isZh=()=>document.body.classList.contains('l-zh');
+// ---------------------------------------------------------------- lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbf=document.getElementById('lbfull');
+document.querySelectorAll('figure.fig > a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lbi.src=a.querySelector('img').src;lbf.href=a.getAttribute('href');lb.classList.add('on')}));
+lb.addEventListener('click',e=>{if(e.target!==lbf&&!lbf.contains(e.target))lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+// ---------------------------------------------------------------- viewer
+const cv=document.getElementById('v3d'),ctx=cv.getContext('2d');
+const turbo=t=>{t=Math.min(1,Math.max(0,t));const r=0.13572138+t*(4.6153926+t*(-42.66032258+t*(132.13108234+t*(-152.94239396+t*59.28637943)))),g=0.09140261+t*(2.19418839+t*(4.84296658+t*(-14.18503333+t*(4.27729857+t*2.82956604)))),b=0.1066733+t*(12.64194608+t*(-60.58204836+t*(110.36276771+t*(-89.90310912+t*27.34824973))));return `rgb(${Math.round(255*Math.min(1,Math.max(0,r)))},${Math.round(255*Math.min(1,Math.max(0,g)))},${Math.round(255*Math.min(1,Math.max(0,b)))})`};
+let az=-0.95,el=0.42,zoom=0.86,tgt=[0.62,0,0];
+const views={obl:[-0.95,0.42,0.86,[0.62,0,0]],yz:[0,0,1.25,[0.8,0,0]],xz:[-Math.PI/2,0,1.0,[0.55,0,0]],xy:[-Math.PI/2,1.5699,1.0,[0.55,0,0]]};
+const C=DATA.ce6,I=DATA.ins,F=DATA.fam,B=DATA.burns;
+// one timeline: 2025 approach then 2026
+const T=[];if(I)for(let i=0;i<I.t.length;i++)T.push({s:'i',i});for(let i=0;i<C.t.length;i++)T.push({s:'c',i});
+const tsl=document.getElementById('tsl');tsl.max=T.length-1;tsl.value=T.length-1;
+const fsl=document.getElementById('fsl');fsl.max=F.length-1;
+let ce6m=0;F.forEach((f,i)=>{if(Math.abs(f.inc-55.2)<Math.abs(F[ce6m].inc-55.2))ce6m=i});fsl.value=ce6m;
+function basis(){const c=[Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)];
+  let r=[-c[1],c[0],0];const n=Math.hypot(r[0],r[1])||1;r=[r[0]/n,r[1]/n,0];
+  const u=[c[1]*r[2]-c[2]*r[1],c[2]*r[0]-c[0]*r[2],c[0]*r[1]-c[1]*r[0]];return [r,u,c]}
+let W=0,H=0,S=1,R,U;
+function P(x,y,z){const dx=x-tgt[0],dy=y-tgt[1],dz=z-tgt[2];return [W/2+S*(dx*R[0]+dy*R[1]+dz*R[2]),H/2-S*(dx*U[0]+dy*U[1]+dz*U[2])]}
+function line(xs,ys,zs,col,lw,a,i0,i1){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.globalAlpha=a;ctx.beginPath();
+  for(let i=i0;i<i1;i++){const p=P(xs[i],ys[i],zs[i]);i===i0?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1])}ctx.stroke();ctx.globalAlpha=1}
+function dot(x,y,z,r,col){const p=P(x,y,z);ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();return p}
+function label(p,t,col){ctx.font='12px Menlo,monospace';ctx.fillStyle=col;ctx.strokeStyle='rgba(5,8,12,.85)';ctx.lineWidth=3;ctx.strokeText(t,p[0]+7,p[1]-6);ctx.fillText(t,p[0]+7,p[1]-6)}
+function fmt(j){const d=new Date((j+DATA.j0-2440587.5)*864e5);return d.toISOString().slice(0,16).replace('T',' ')}
+function draw(){const dpr=window.devicePixelRatio||1,bw=cv.clientWidth,bh=cv.clientHeight;
+  if(cv.width!==Math.round(bw*dpr)||cv.height!==Math.round(bh*dpr)){cv.width=Math.round(bw*dpr);cv.height=Math.round(bh*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);W=bw;H=bh;S=Math.min(W,H)/2.15*zoom;[R,U]=basis();
+  ctx.fillStyle='#0b0e11';ctx.fillRect(0,0,W,H);
+  // lunar orbit circle and axes
+  ctx.setLineDash([3,4]);ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.beginPath();
+  for(let k=0;k<=120;k++){const a=k/120*2*Math.PI,p=P(Math.cos(a),Math.sin(a),0);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke();ctx.setLineDash([]);
+  const o=P(0,0,0),ex=P(0.25,0,0),ey=P(0,0.25,0),ez=P(0,0,0.25);ctx.lineWidth=1;
+  [[ex,'x'],[ey,'y'],[ez,'z']].forEach(([p,t])=>{ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='11px Menlo,monospace';ctx.fillText(t,p[0]+3,p[1]-3)});
+  const fi=+fsl.value;
+  if(document.getElementById('lfam').checked){F.forEach((f,i)=>{if(i%3===0&&i!==fi)line(f.x,f.y,f.z,turbo(f.inc/180),1,0.28,0,f.x.length)});
+    const f=F[fi];line(f.x,f.y,f.z,'#ffd54f',2.2,0.95,0,f.x.length)}
+  if(I&&document.getElementById('lins').checked)line(I.x,I.y,I.z,'#cfd6dd',1.3,0.85,0,I.x.length);
+  const ti=+tsl.value,cur=T[ti];
+  if(document.getElementById('lce6').checked){const n=C.t.length,t0=C.t[0],t1=C.t[n-1];const iend=cur.s==='c'?cur.i+1:0;
+    for(let i=0;i<n-1;i+=12){const j=Math.min(i+13,n);line(C.x,C.y,C.z,turbo((C.t[i]-t0)/(t1-t0)),C.k[i]===0?2.2:1.1,i<iend?0.95:0.18,i,j)}}
+  if(document.getElementById('lburn').checked){for(let i=0;i<B.t.length;i++){const p=P(B.x[i],B.y[i],B.z[i]);ctx.fillStyle='#ffb84f';ctx.beginPath();ctx.moveTo(p[0],p[1]-5);ctx.lineTo(p[0]+4,p[1]);ctx.lineTo(p[0],p[1]+5);ctx.lineTo(p[0]-4,p[1]);ctx.fill()}}
+  const pe=dot(0,0,0,Math.max(5,0.0166*S),'#4fc3f7');label(pe,isZh()?'地球':'Earth','#4fc3f7');
+  const pm=dot(1,0,0,Math.max(3.5,0.0045*S),'#cfd6dd');label(pm,isZh()?'月球':'Moon','#cfd6dd');
+  ['L1','L2'].forEach(k=>{const p=P(DATA.pts[k],0,0);ctx.strokeStyle='#ffb84f';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(p[0]-5,p[1]);ctx.lineTo(p[0]+5,p[1]);ctx.moveTo(p[0],p[1]-5);ctx.lineTo(p[0],p[1]+5);ctx.stroke();ctx.fillStyle='#ffb84f';ctx.font='11px Menlo,monospace';ctx.fillText(k,p[0]+5,p[1]+13)});
+  // current position
+  const A=cur.s==='c'?C:I,k=cur.i,pp=dot(A.x[k],A.y[k],A.z[k],5,'#ffffff');ctx.strokeStyle='#ffd54f';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(pp[0],pp[1],9,0,7);ctx.stroke();
+  const zh=isZh();
+  const seg=cur.s==='i'?(zh?'2025接近段（拟合）':'2025 approach (fit)'):(C.k[k]===0?(zh?'观测弧段内':'inside an observed arc'):(C.k[k]===3?(zh?'最后观测之后（预报）':'after the last obs (prediction)'):(zh?'重建段':'reconstructed')));
+  document.getElementById('tread').innerHTML=`<b>${fmt(A.t[k])} UTC</b> · ${zh?'距地':'Earth'} ${A.dE[k].toFixed(0)}k km · ${zh?'距月':'Moon'} ${A.dM[k].toFixed(0)}k km · z ${A.z[k].toFixed(2)} · ${seg}`;
+  const f=F[fi];
+  document.getElementById('fread').innerHTML=`<b>${zh?'倾角':'incl.'} ${f.inc.toFixed(1)}°</b> · ${zh?'周期':'P'} ${f.T.toFixed(2)} d · C ${f.C.toFixed(3)} · ν₁ ${f.nu1.toFixed(1)} · ν₂ ${f.nu2.toFixed(2)} · e-fold ${f.e1==null?'—':f.e1.toFixed(1)}${f.e2==null?'':' / '+f.e2.toFixed(1)} d · z ±${Math.round(f.zmax*384.4)}k km · ${zh?'月背':'behind Moon'} ${(f.dmoon/1000).toFixed(1)}k km`;
+  document.getElementById('vleg').innerHTML=`<span style="color:#ffd54f">━</span> ${zh?'所选族成员':'selected family member'}<br><span style="color:#4fc3f7">━</span> ${zh?'2026轨迹（按日期着色）':'2026 track (colour = date)'}<br><span style="color:#cfd6dd">━</span> ${zh?'2025接近与飞掠':'2025 approach & flyby'}<br><span style="color:#ffb84f">◆</span> ${zh?'重建机动':'reconstructed burns'}`;
+}
+window.__draw=draw;
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{[az,el,zoom,tgt]=views[b.dataset.v].map(v=>Array.isArray(v)?v.slice():v);document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));draw()}));
+document.getElementById('zin').onclick=()=>{zoom*=1.25;draw()};document.getElementById('zout').onclick=()=>{zoom/=1.25;draw()};
+['lce6','lins','lfam','lburn'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+tsl.addEventListener('input',draw);fsl.addEventListener('input',draw);
+document.getElementById('ce6m').onclick=()=>{fsl.value=ce6m;draw()};
+let drag=null;cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*0.008;el=Math.max(-1.5699,Math.min(1.5699,el+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];document.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('on'));draw()});
+cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*0.0015);zoom=Math.max(0.15,Math.min(12,zoom));draw()},{passive:false});
+let timer=null;document.getElementById('play').onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='▶';return}
+  if(+tsl.value>=T.length-1)tsl.value=0;this.textContent='❚❚';timer=setInterval(()=>{tsl.value=Math.min(T.length-1,+tsl.value+2);draw();if(+tsl.value>=T.length-1){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶'}},30)};
+new ResizeObserver(draw).observe(cv);draw();
+if(new URLSearchParams(location.search).get('debug')){setTimeout(()=>{const W=document.documentElement.clientWidth,out=[];
+  document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>W+1&&r.width>0){out.push(e.tagName+'.'+e.className+' w='+Math.round(r.width)+' right='+Math.round(r.right)+' '+(e.textContent||'').slice(0,40).replace(/\s+/g,' '))}});
+  const d=document.createElement('pre');d.id='dbg';d.textContent='canvasTop='+Math.round(cv.getBoundingClientRect().top+scrollY)+' W='+W+' scrollW='+document.documentElement.scrollWidth+'\n'+out.slice(0,40).join('\n');document.body.appendChild(d)},500)}
+})();
+</script>
+</body>
+</html>

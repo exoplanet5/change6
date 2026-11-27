@@ -10,7 +10,7 @@ Input: the connected 2026 trajectory of the orbiter (`plots/data/year_traj_dv0.1
 trajectory fitted to all 190 optical positions of 2025 Dec 29 – 2026 Nov 25 with 20 reconstructed burns of
 0.10–0.58 m/s (4.65 m/s in total, 5.0 m/s per year, on average one per 17 days). It is called "the flown
 track" below. Caveat that applies to everything: the track is a reconstruction between nine observing
-windows; inside the gaps (up to 7 weeks) it is constrained only by dynamics and by the requirement of as
+windows; inside the gaps (up to 9 weeks: 62 days from May 4 to Jul 5) it is constrained only by dynamics and by the requirement of as
 few and as small burns as possible. The burns are "what the astrometry requires at least", not measured burns.
 
 Models: (1) Earth–Moon circular restricted three-body problem (CR3BP), mass ratio 0.0121506, own
@@ -33,7 +33,7 @@ together with the state-transition matrix; it reproduces the project's HPOP prop
 | nearest point to Earth (barycentric x at the apexes) | 0.549 | 0.530 |
 | distance behind the Moon at the plane crossing | 0.0934 (35,900 km) | 0.0920 ± 0.0017 (33,100–37,300 km) |
 | Jacobi constant | 2.076 | 2.063 ± 0.017 (2.031–2.095) |
-| inclination to the Moon's orbit plane (geocentric, at apex) | 55.2° | 55–57° |
+| inclination to the Moon's orbit plane (geocentric, at apex) | 55.2° | 55.6° (54.6–56.5°), see section 8 |
 | speed at the pass, relative to the rotating frame | 1.10 km/s | 1.00–1.13 km/s relative to the Moon |
 
 - So the identification holds on all seven quantities of the table, with one free parameter (the period).
@@ -117,7 +117,7 @@ The family is one-parameter. Using the geocentric inclination to the lunar orbit
   between neighbouring family members.
 - **Every pass is an occultation.** At each of the 25 passes the orbiter went 0.002–0.094° from the centre of
   the lunar disc as seen from the geocentre (lunar radius 0.246–0.277°). It was behind the Moon for 52–60
-  minutes as seen from the Earth's centre and hidden from *every* point on Earth for 34–41 minutes. This is
+  minutes as seen from the Earth's centre and hidden from *every* point on Earth for 33–42 minutes (`plots/data/evo.json`; an earlier pass gave 34–41). This is
   built into the family (the orbits cross the Earth–Moon line exactly), and it happens at the most dynamically
   sensitive point of the orbit.
 
@@ -177,7 +177,8 @@ acceleration worth 7 mm/s per half revolution (about 10 % of the solar-radiation
 | 26.8 d (14 burns/yr) | fails | fails | fails | fails | fails |
 
 - "Fails" = the deviation leaves the linear regime (> 20,000 km) in > 95 % of trials: one burn per revolution
-  cannot hold this orbit at any realistic navigation accuracy.
+  cannot hold this orbit at any realistic navigation accuracy. The 13.4 d cadence at 30 km / 100 mm/s keeps
+  only 83 % of its trials.
 - At a 13.4 d cadence with 1 km / 3 mm/s navigation the simulated cost is 6.3 m/s per year in 27 burns of
   0.23 m/s (median), with excursions of ≈ 400 km from the reference. The reconstruction of the real spacecraft
   gives 5.0 m/s per year in 20 burns (22 per year) of 0.10–0.58 m/s, mean 0.23 m/s, and 70–270 km excursions.
@@ -243,3 +244,17 @@ Total ≈ 6.4 m/s after the Nov 8 maneuver.
   cannonball radiation-pressure model with one fitted area/mass for the year.
 - The station-keeping simulation is linear and its error budget is assumed.
 - The CR3BP family was followed only along its main branch; bifurcating families were not computed.
+
+## 10. Summary statistics (added 2026-11-27, `scripts/stats_plots.py` → `plots/data/stats.json`, `plots/14_statistics.png`)
+
+Taken from the saved results; nothing was re-integrated.
+
+- Burns: 20 of 52 candidate joints; median 0.19 m/s, mean 0.23, quartiles 0.14–0.28; 6 at ≤ 0.15 m/s, 5 at ≥ 0.3 m/s;
+  10 north and 10 south of the Moon's orbit plane, 18 of 20 more than half an Earth–Moon distance from it;
+  median spacing 13.4 d (range 2.2–40 d), one per 16.8 d on average.
+- Passes: intervals 12.33–14.32 d (sd 0.67 d); scaled distance 0.0923 ± 0.0010 without the first pass.
+- Multipliers at 23 apexes: medians 473 and 19.7 are 5 % above the CR3BP values; scatter 7.1 % and 3.8 %.
+- Survival with no burns, 25 apex starts: 2 passes (6), 3 (12), 4 (6), 5 (1); 300 November clones: 2 (150), 3 (141), 4 (9).
+- Fate of 400 clones after 4 years, with Wilson 95 % intervals: escape 139 (30.2–39.5 %), Earth 22 (3.7–8.2 %),
+  Moon 5 (0.5–2.9 %), still bound 234 (53.6–63.2 %). Gone by 1 / 2 / 3 / 4 years: 5 / 20 / 32 / 42 %.
+- Astrometry: P13 78 positions, T08 31, T05 15; longest gap 62 d; χ² 279.5 for 380 residuals.
