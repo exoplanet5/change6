@@ -1,10 +1,13 @@
 # Chang'e 6 orbiter on an Earth–Moon L2 vertical Lyapunov orbit
 
 A dynamics study of the Chang'e 6 orbiter (2024-083A, NORAD 59627) after its 2025 December 12 lunar
-flyby.
+flyby, and an interactive 3D view of its track.
 
-**Page (English / 中文):** <https://exoplanet5.github.io/change6/> opens
-`page/CE6_dynamics_v2.html`. Add `?lang=zh` or `?lang=both` to the page URL to choose the language.
+- **3D view:** <https://exoplanet5.github.io/change6/> opens `page/CE6_cislunar_3d.html`: the orbiter from
+  2025 Nov 9 to 2027 Jan 1 in an inertial and an Earth–Moon rotating frame, with sky charts for a ground site.
+  See "Interactive 3D view" below.
+- **Dynamics study (English / 中文):** <https://exoplanet5.github.io/change6/page/CE6_dynamics_v2.html>, also
+  linked from the 3D view's **?** panel. Add `?lang=zh` or `?lang=both` to choose the language.
 
 Since the flyby, the orbiter has flown a figure-eight in the Earth–Moon rotating frame. It swings
 about 310,000 km north and south of the Moon's orbit plane and crosses that plane about 35,000 km
@@ -43,11 +46,45 @@ The burns come from a reconstruction: one trajectory with the fewest burns of at
 fits all the astrometry. It shows the smallest corrections the data require, not the burns that were
 actually flown. The report lists the caveats.
 
+## Interactive 3D view
+
+`page/CE6_cislunar_3d.html` is one self-contained file (3.3 MiB; it needs WebGL 2 and also opens from a local
+copy). The **?** button on the page explains the frames and the caveats.
+
+- **3D stage.** Earth, Moon and orbiter to scale, the Sun, 9,827 Hipparcos stars with constellation lines,
+  Earth–Moon L1–L5 and Sun–Earth L1 / L2.
+- **Two frames** (keys 1 and 2). ECI: ICRF axes and true distances. EM rotating: the Moon stays on +x and
+  lengths are divided by the instantaneous Earth–Moon distance, so the Moon and L1–L5 stay fixed and the
+  figure-eight closes on itself; the CR3BP family member of period 26.82 d is drawn under the track.
+- **Timeline.** Four phases: return leg, flyby insertion, vertical orbit, prediction. It also marks the
+  observing nights, the 23 fitted burns and the 29 lunar passes. Drag to scrub, wheel to zoom.
+- **Ground site.** A latitude / longitude box, five presets (Mauna Kea is the default) and a world map to
+  click. For that site the page draws the all-sky chart with the figure-eight, the same sky centred on the
+  Moon with the horizon, the altitude over ±12 hours, and the topocentric RA / Dec, altitude, azimuth,
+  range and sky motion.
+- **Phones.** On a narrow screen the 3D stage stays pinned and the panels scroll past it.
+
+What the track is:
+
+| span (UTC) | source |
+|---|---|
+| 2025 Nov 9 – Nov 28 | the insertion fit carried backward; no data, indicative only (dashed) |
+| 2025 Nov 28 – 2026 Nov 30 | the reconstruction: insertion fit, then the 2026 trajectory with its 20 burns |
+| 2026 Nov 30 – 2027 Jan 1 | prediction with no further burn (dashed); it keeps the pattern through the Dec 23 pass |
+
+The Sun–Earth L2 stay before 2025 November is not drawn, because this project has no data for it.
+
+Checks: the page's own interpolation and geometry agree with the propagator to 0.08 km and with astropy to
+10″ in altitude and azimuth and 0.17″ in J2000 topocentric RA / Dec (`scripts/c3d_check.py`). The page uses
+precession and mean sidereal time only and no refraction, and it does not model brightness. Layout and touch
+were tested in Chrome's device emulation (`scripts/c3d_phone_test.mjs`), not on a real phone or in Safari.
+
 ## Contents
 
 | path | holds |
 |---|---|
-| `page/` | The bilingual page, one self-contained HTML file. Its template is `page/src/template_v2.html`, and `scripts/build_page.py v2` builds it |
+| `page/CE6_cislunar_3d.html` | The interactive 3D view, one self-contained HTML file. Its source is `page/src/c3d/` (JavaScript modules, the exported track, textures, star data, three.js r170) |
+| `page/CE6_dynamics_v2.html` | The bilingual dynamics page, one self-contained HTML file. Its template is `page/src/template_v2.html`, and `scripts/build_page.py v2` builds it |
 | `reports/CE6 L2 vertical Lyapunov dynamics.md` | The written report: the literature plus this project's computations |
 | `research_notes/CE6 L2 vertical Lyapunov dynamics/` | The notes behind the report: vertical Lyapunov theory, missions flown and proposed, the CE6 extended mission, station-keeping, and the numerical results of this project |
 | `plots/` | Figures `01`–`14` and the video `CE6_figure8_2026.mp4` (the 2026 orbit in the rotating frame, with the burn history) |
@@ -68,6 +105,9 @@ actually flown. The report lists the caveats.
 | `vis_video.py` | the 2026 rotating-frame video (needs ffmpeg) |
 | `anniv_video.py` | the anniversary video, 4K: inertial frame → rotating frame, the family, the year (needs ffmpeg, Montserrat and Bebas Neue; the music file and the video are not in the repository, see `assets/music/SOURCE.md`) |
 | `build_page.py v2` | `page/CE6_dynamics_v2.html` |
+| `c3d_export.py` | the 3D view's track: re-integrates the saved insertion and 2026 solutions and carries the last one to 2027 Jan 1 → `page/src/c3d/data/ce6_ephem.json` (needs HPOP) |
+| `c3d_build.mjs` | bundles `page/src/c3d/` into `page/CE6_cislunar_3d.html` (node with esbuild) |
+| `c3d_check.py`, `c3d_phone_test.mjs` | the 3D view's arithmetic against HPOP and astropy; its phone layouts and panel toggles in Chrome (Playwright) |
 
 ```bash
 python scripts/dyn_cr3bp.py
@@ -75,6 +115,7 @@ python scripts/dyn_ce6.py
 python scripts/dyn_plots.py
 python scripts/stats_plots.py
 python scripts/build_page.py v2
+node scripts/c3d_build.mjs          # the 3D view, from the track already in page/src/c3d/data
 ```
 
 The astrometry is not in this repository, and neither are the earlier measurement and orbit-fitting
