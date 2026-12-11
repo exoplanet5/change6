@@ -27,8 +27,9 @@ const result = await build({
 });
 const read = (p, enc) => readFile(path.join(src, p), enc);
 const uri = async (p, mime) => `data:${mime};base64,${(await read(p)).toString('base64')}`;
-const [template, ephemText, hipText, refText, license] = await Promise.all([read('index.template.html', 'utf8'), read('data/ce6_ephem.json', 'utf8'),
-  read('assets/hipparcos.json', 'utf8'), read('assets/stars.json', 'utf8'), read('vendor/three/LICENSE', 'utf8')]);
+const [template, ephemText, hipText, refText, license, starLicense, ownLicense] = await Promise.all([read('index.template.html', 'utf8'), read('data/ce6_ephem.json', 'utf8'),
+  read('assets/hipparcos.json', 'utf8'), read('assets/stars.json', 'utf8'), read('vendor/three/LICENSE', 'utf8'), read('assets/STARDATA-LICENSE.txt', 'utf8'),
+  readFile(path.join(root, 'LICENSE'), 'utf8')]);
 const ephem = JSON.parse(ephemText), hip = JSON.parse(hipText), ref = JSON.parse(refText), m = ephem.meta;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = ms => { const d = new Date(ms); return `${d.getUTCFullYear()} ${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; };
@@ -46,7 +47,8 @@ const fields = {
   ABOUT: about, EPHEM: safe(ephem), HIP: safe({ stars: hip.stars }), REF: safe({ lines: ref.lines, names: ref.names }),
   EARTH: await uri('assets/earth_day_4k.webp', 'image/webp'), NIGHT: await uri('assets/earth_night_4k.webp', 'image/webp'),
   MOON: await uri('assets/moon_2k.webp', 'image/webp'), MAP: await uri('assets/earth_map_1k.webp', 'image/webp'),
-  APP: `/* three.js r170\n${license}*/\n` + result.outputFiles[0].text.replaceAll('</script', '<\\/script'),
+  // the notices travel with the page: this project's MIT licence, three.js (MIT), the star data (d3-celestial, BSD 3-clause)
+  APP: `/* Chang'e 6 cislunar 3D view\n${ownLicense}\nthree.js r170\n${license}\nStar data\n${starLicense}*/\n`.replaceAll('</script', '') + result.outputFiles[0].text.replaceAll('</script', '<\\/script'),
 };
 const html = template.replace(/\{\{([A-Z_]+)\}\}/g, (_, k) => { if (!(k in fields)) throw new Error(`unknown field ${k}`); return fields[k]; });
 const out = path.join(root, 'index.html');

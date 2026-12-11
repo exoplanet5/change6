@@ -123,3 +123,13 @@ steps. The scripts that read the observations (`dv_solve.py`, `dyn_insertion.py`
 therefore cannot be rerun from this repository alone. Their results are saved in `plots/data/` and
 `plots/`. The scripts also use local tools that are not published here: the HPOP propagator and a
 shared plot style module.
+
+## License
+
+The code, text, figures and results of this project are under the MIT License (`LICENSE`).
+
+Third-party material bundled for the 3D view keeps its own terms: three.js r170 (MIT,
+`page/src/c3d/vendor/three/LICENSE`); the constellation lines and star names from d3-celestial (BSD 3-clause) and
+the Hipparcos star list (`page/src/c3d/assets/STARDATA-LICENSE.txt`); the Earth maps from NASA Blue Marble and
+NASA Earth Observatory and the Moon map from the LROC WAC mosaic (`page/src/c3d/assets/SOURCES.md`). The
+observations behind the orbit come from the asteroid-observing community through the Minor Planet Center.
