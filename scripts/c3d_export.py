@@ -1,4 +1,4 @@
-"""Ephemeris and event data for the cislunar 3D page (page/CE6_cislunar_3d.html).
+"""Ephemeris and event data for the cislunar 3D page (index.html at the repository root).
 
 One geocentric ICRF track of the Chang'e 6 orbiter from 2025 Nov 9 to 2027 Jan 1 (UTC), on a uniform
 1-hour grid plus a 2-minute grid round the 2025 Dec 12 lunar flyby, with the Moon and the Sun on the

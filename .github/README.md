@@ -3,7 +3,7 @@
 A dynamics study of the Chang'e 6 orbiter (2024-083A, NORAD 59627) after its 2025 December 12 lunar
 flyby, and an interactive 3D view of its track.
 
-- **3D view:** <https://exoplanet5.github.io/change6/> opens `page/CE6_cislunar_3d.html`: the orbiter from
+- **3D view:** <https://exoplanet5.github.io/change6/> is `index.html` itself, with no redirect: the orbiter from
   2025 Nov 9 to 2027 Jan 1 in an inertial and an Earth–Moon rotating frame, with sky charts for a ground site.
   See "Interactive 3D view" below.
 - **Dynamics study (English / 中文):** <https://exoplanet5.github.io/change6/page/CE6_dynamics_v2.html>, also
@@ -48,7 +48,7 @@ actually flown. The report lists the caveats.
 
 ## Interactive 3D view
 
-`page/CE6_cislunar_3d.html` is one self-contained file (3.3 MiB; it needs WebGL 2 and also opens from a local
+`index.html` is one self-contained file (3.3 MiB; it needs WebGL 2 and also opens from a local
 copy). The **?** button on the page explains the frames and the caveats.
 
 - **3D stage.** Earth, Moon and orbiter to scale, the Sun, 9,827 Hipparcos stars with constellation lines,
@@ -83,7 +83,7 @@ were tested in Chrome's device emulation (`scripts/c3d_phone_test.mjs`), not on 
 
 | path | holds |
 |---|---|
-| `page/CE6_cislunar_3d.html` | The interactive 3D view, one self-contained HTML file. Its source is `page/src/c3d/` (JavaScript modules, the exported track, textures, star data, three.js r170) |
+| `index.html` | The interactive 3D view and the site's home page, one self-contained HTML file. Its source is `page/src/c3d/` (JavaScript modules, the exported track, textures, star data, three.js r170) |
 | `page/CE6_dynamics_v2.html` | The bilingual dynamics page, one self-contained HTML file. Its template is `page/src/template_v2.html`, and `scripts/build_page.py v2` builds it |
 | `reports/CE6 L2 vertical Lyapunov dynamics.md` | The written report: the literature plus this project's computations |
 | `research_notes/CE6 L2 vertical Lyapunov dynamics/` | The notes behind the report: vertical Lyapunov theory, missions flown and proposed, the CE6 extended mission, station-keeping, and the numerical results of this project |
@@ -106,7 +106,7 @@ were tested in Chrome's device emulation (`scripts/c3d_phone_test.mjs`), not on 
 | `anniv_video.py` | the anniversary video, 4K: inertial frame → rotating frame, the family, the year (needs ffmpeg, Montserrat and Bebas Neue; the music file and the video are not in the repository, see `assets/music/SOURCE.md`) |
 | `build_page.py v2` | `page/CE6_dynamics_v2.html` |
 | `c3d_export.py` | the 3D view's track: re-integrates the saved insertion and 2026 solutions and carries the last one to 2027 Jan 1 → `page/src/c3d/data/ce6_ephem.json` (needs HPOP) |
-| `c3d_build.mjs` | bundles `page/src/c3d/` into `page/CE6_cislunar_3d.html` (node with esbuild) |
+| `c3d_build.mjs` | bundles `page/src/c3d/` into `index.html` (node with esbuild) |
 | `c3d_check.py`, `c3d_phone_test.mjs` | the 3D view's arithmetic against HPOP and astropy; its phone layouts and panel toggles in Chrome (Playwright) |
 
 ```bash

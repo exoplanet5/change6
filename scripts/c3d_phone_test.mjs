@@ -1,4 +1,4 @@
-// Phone and tablet test of page/CE6_cislunar_3d.html with touch emulation (system Chrome, Playwright device
+// Phone and tablet test of index.html (the 3D view) with touch emulation (system Chrome, Playwright device
 // descriptors): layout, taps, timeline scrub, one-finger turn, pinch zoom, panel scrolling, site map, site box;
 // then the desktop left-panel toggle and the site presets.  Emulation only: no real phone, no Safari.
 //   /opt/homebrew/opt/node@22/bin/node scripts/c3d_phone_test.mjs [screenshot dir] [device names ...]
@@ -14,7 +14,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.argv[2] || path.join(os.tmpdir(), 'c3d_phone_shots');
 const which = process.argv.length > 3 ? process.argv.slice(3) : ['iPhone SE', 'iPhone 14', 'iPhone 14 landscape', 'iPhone 14 Pro Max landscape', 'Pixel 7', 'iPad Mini'];
 mkdirSync(out, { recursive: true });
-const url = 'file://' + path.join(root, 'page/CE6_cislunar_3d.html');
+const url = 'file://' + path.join(root, 'index.html');
 const browser = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--use-angle=metal', '--enable-gpu'] });
 let fails = 0;
 const check = (ok, name, detail = '') => { if (!ok) fails++; console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name}${detail !== '' ? ' · ' + (typeof detail === 'string' ? detail : JSON.stringify(detail)) : ''}`); };
@@ -128,7 +128,7 @@ await page.click('#btn-left'); await page.click('#btn-right'); await page.waitFo
 check((await w()).join() === w0.join() && await page.evaluate(() => document.getElementById('dome').width > 100), 'both shown again, sky chart redrawn');
 await page.click('#btn-help'); await page.waitForTimeout(200);
 const link = await page.evaluate(() => { const a = document.querySelector('#help a[href]'); return a ? [a.getAttribute('href'), a.textContent] : null; });
-check(link && link[0] === 'CE6_dynamics_v2.html', 'help popup links to the dynamics study', link);
+check(link && link[0] === 'page/CE6_dynamics_v2.html', 'help popup links to the dynamics study', link);
 const [resp] = await Promise.all([page.waitForNavigation(), page.click('#help a[href]')]);
 check(/Vertical Orbit/.test(await page.title()), 'the link opens the dynamics page', await page.title());
 await page.goBack(); await page.waitForFunction(() => window.__c3d); await page.waitForTimeout(500);
