@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """HPOP ephemeris of CE6 from the adopted November orbit (osculating geocentric
-elements, J2000 equator, epoch 2026 Nov 24.0 TT, orbits/2026-11-22_to_11-25/best), plus the checks that
+elements, J2000 equator, epoch 2026 Nov 24.0 TT, orbits/2026-11-22_to_11-30/best), plus the checks that
 say how long it can be trusted.
 
   python scripts/nov_ephem.py check
@@ -11,7 +11,7 @@ say how long it can be trusted.
       3. writes checks/ephem_check.json.
 
   python scripts/nov_ephem.py ephem --obs P13 --start 2026-11-26 --end 2026-12-05 --step 1h \
-        [--clones 300] [--srp-amr 0.018] [-o orbits/2026-11-22_to_11-25/ephem_P13.csv]
+        [--clones 300] [--srp-amr 0.018] [-o orbits/2026-11-22_to_11-30/ephem_P13.csv]
       Astrometric (light-time) topocentric RA/Dec from HPOP, gravity only by default,
       plus the 1-sigma / 95 % sky uncertainty (arcsec, geocentric direction spread of
       covariance clones) when --clones > 0.
@@ -141,7 +141,7 @@ def cmd_ephem(a):
             row += f",{sig[0][k]:.1f},{sig[1][k]:.1f}"
         out.append(row)
     txt = "\n".join(out) + "\n"
-    meta = (f"# CE6 (2024-083A) HPOP ephemeris for {a.obs}; orbit orbits/2026-11-22_to_11-25/best (epoch 2026 Nov 24.0 TT); "
+    meta = (f"# CE6 (2024-083A) HPOP ephemeris for {a.obs}; orbit orbits/2026-11-22_to_11-30/best (epoch 2026 Nov 24.0 TT); "
             f"force {str(tr.force if hasattr(tr, 'force') else force).replace(',', ';')}; {hpop.EPHEMERIS_NAME}; astrometric light-time; "
             f"no maneuvers; sky_unc = geocentric-direction spread of {a.clones} clones; covariance x {a.cov_scale}\n")
     if a.o:

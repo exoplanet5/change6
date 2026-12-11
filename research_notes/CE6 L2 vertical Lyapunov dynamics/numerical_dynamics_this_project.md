@@ -258,3 +258,77 @@ Taken from the saved results; nothing was re-integrated.
 - Fate of 400 clones after 4 years, with Wilson 95 % intervals: escape 139 (30.2–39.5 %), Earth 22 (3.7–8.2 %),
   Moon 5 (0.5–2.9 %), still bound 234 (53.6–63.2 %). Gone by 1 / 2 / 3 / 4 years: 5 / 20 / 32 / 42 %.
 - Astrometry: P13 78 positions, T08 31, T05 15; longest gap 62 d; χ² 279.5 for 380 residuals.
+
+## 11. Update of 2026-12-09: Nov 30 observations, prediction to Dec 12
+
+Sections 1–10 keep their November text. The analysis was rerun after four positions of 2026 Nov 30 (Z84)
+were added; the numbers that changed are listed here, and the report carries the new values in its text.
+
+**Input.** The connected trajectory is now fitted to 193 positions of 2025 Dec 29 – 2026 Nov 30
+(`dv_solve.py --polish`: same 20 burns, 4.63 m/s, χ² 275.8 for 386 residuals, AMR 0.0144 m²/kg) and is a
+prediction from Nov 30 to Dec 13.0 TT. The November window is Nov 22–30 (`orbits/2026-11-22_to_11-30/`).
+
+**The Nov 26 pass was ballistic.**
+- The orbit of Nov 22–25 predicts the Nov 30 positions 33″ off (PA 324°, scatter 0.11″), inside its 95 %
+  spread (1.7–3.4′).
+- One orbit fits Nov 22–30: 54 of 55 positions, 0.44″; a 444,117 ± 8 km; state 1σ 0.5–1.3 km, 2–9 mm/s
+  (eight times tighter than Nov 22–25); an HPOP refit is 0.08 km from find_orb.
+- With the area-to-mass ratio free: 0.0144 ± 0.0044 m²/kg (0.41″). The year's single value is 0.0144.
+
+**Changed numbers.**
+
+| section | quantity | before | now |
+|---|---|---|---|
+| 1, 3 | passes in the statistics | 25 | 26 (Dec 9 16:24 UTC, 37,809 km, 0.0932, predicted) |
+| 3 | pass ratio, mean ± sd | 0.0920 ± 0.0017 | 0.0921 ± 0.0017 |
+| 4 | apexes · λ₁ range (median) · λ₂ range (median) | 23 · 397–545 (473) · 18.6–22.2 (19.7) | 24 · 395–546 (471) · 18.5–22.3 (19.7) |
+| 4 | survival from apexes, days | 19.5–61 (median 34) | 19.6–61 (median 34) |
+| 4 | clones of the Nov orbit (×4 covariance, 300) | 2–3 passes, 15.7 / 22.5 / 29.5 d | 3 passes, 29.4 d; 297 miss the fourth |
+| 4 | fate, 400 clones, 4 yr: escape / Earth / Moon / bound | 139 / 22 / 5 / 234 | 165 / 6 / 0 / 229 |
+| 4 | first escape · first re-entry · first lunar impact | 136 d · 117 d · 111 d | 262 d · 550 d · none |
+| 5 | burn-free orbit: nodes · span · median / 90 % / max | 97 · 322 d · 71 / 149 / 270 km | 101 · 334 d · 72 / 158 / 274 km |
+| 6 | simulation span | 0.88 yr | 0.92 yr |
+| 6 | 13.4 d, 1 km · 3 mm/s: median (p90) · per burn · excursion | 6.3 (8.0) m/s/yr · 0.23 m/s · 419 km | 6.4 (8.5) · 0.24 · 491 km |
+| 6 | 13.4 d row, all navigation levels | 4.3 / 6.3 / 15.2 / 46.4 / 142 | 4.5 / 6.4 / 15.4 / 48.0 / 145 |
+| 6 | by place of the burn (apex / +¼ / pass / +¾ half-rev) | 6.3 / – / 4.5 / 4.4 | 6.4 / 7.1 / 4.4 / 4.6 |
+| 6 | lost at 30 km · 100 mm/s, 13.4 d | 17 % | 20 % |
+| 10 | positions · stations · station-nights | 232 · 30 · 69 | 235 · 31 · 70 |
+| 10 | burns: total · median · per year | 4.65 · 0.19 · 5.0 m/s | 4.63 · 0.18 · 5.0 m/s (per observed year) |
+
+- **Why the fate shares moved.** The clone cloud is four times the covariance of the fitted state, and that
+  covariance is now 8× smaller. The clones stay together for longer, so nothing is lost in the first eight
+  months and the rare classes shrink. The shares of re-entry (0.7–3.2 %) and lunar impact (< 1.0 %) depend on
+  the starting cloud and should be quoted with that caveat.
+- **Forecast** (gravity-only clones, ×4 covariance): Dec 9 16:28 UTC 37.9k km (37.8–37.9k); Dec 23 08:58 UTC
+  34.2k km (33.7–34.8k); Jan 5 74.9k km, i.e. the pattern ends without a burn. Sky spread 33″ (95 %) on
+  Dec 12 19:27 UTC; the gravity-only orbit and the year solution differ by 67″ (289 km) then, so the force
+  model sets the error (about 1′).
+- **Unchanged.** The CR3BP family and member, the Jacobi statistics (2.063 ± 0.017), the interval model
+  (48 min rms), the pole model (0.65° rms), the occultation durations, and the 2025 insertion fit.
+
+## 12. The figure-8 as an analemma (2026-12-10)
+
+Computed on the 2026 track from the first pass (Jan 8) to the last observation (Nov 30), in the Moon's
+instantaneous orbit frame; u is CE6's argument of latitude from its node on the Moon's plane.
+
+- **Sky track from the geocentre, relative to the Moon:** latitude above the Moon's plane ±56.4°, longitude
+  offset ±19.4°. That is the analemma: what an observer would see photographing CE6 against the Moon daily.
+- **Circular 1:1 model at i = 56.4°:** ±56.4° × ±16.7° on the sky (sin Δλ = tan²(i/2)); in the pulsating frame
+  y ±0.224, z ±0.833, x 0.553–1.000. Observed: y ±0.27, z ±0.82, x 0.542–1.094.
+- **Width decomposition:** the longitude offset is a projection term of ±16.8° (the inclined circle seen in the
+  Moon's plane, as in a ground track or the equation of time's obliquity part) plus an along-track lag of ±2.9°.
+  Both are 2×/rev in phase (harmonic fit: lag 2×/rev 2.50°, 1×/rev 0.04°), so they add. The lag is the Moon's
+  forcing: r / d_Moon is 1.092 at the nodes and 0.986 at the apexes (2×/rev 0.048, 1×/rev 0.000), and CE6 is
+  slower where it is farther out. It is the analogue of the lunar "variation" (Sun on the Moon, ±0.66°).
+- **No 1×/rev term:** the longitude offset has 18.5° at 2×/rev and 0.06° at 1×/rev, so the two loops are
+  identical. The solar analemma is lopsided because Earth's eccentricity adds a 1×/yr term (±1.9°) to the 2×/yr
+  obliquity term (±2.5°). CE6's osculating e = 0.08–0.16 is not a Kepler ellipse: the radial motion is a centred
+  oval (2×/rev), as the family's double symmetry requires. The Moon's own eccentricity shows instead in the timing
+  and km of the passes (intervals 12.3 / 14.3 d, 34k / 37k km).
+- **The synchrony is not Keplerian.** Mean angular rate about the Earth 13.281°/d (27.11 d) against the Moon's
+  13.157°/d (27.36 d). A circular Kepler orbit at CE6's mean distance (396k km) would take 28.7 d; the osculating
+  Earth-only period averages 34.4 d (32.1–40.7). The Moon's tidal pull adds on average 11 % to the inward force
+  (+200 % at the passes), which is what (28.7 / 27.1)² − 1 = 12 % requires. A geosynchronous satellite is
+  synchronous by its semi-major axis alone; CE6 is synchronous because the Moon pulls it.
+- **13.4 d = half a "draconic" cycle:** between passes the Moon moves 176.43°; the rest of the 180° is the
+  regression of CE6's node, 0.266°/d (a full circuit in 3.7 yr), the same bookkeeping as eclipse seasons.

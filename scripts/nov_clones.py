@@ -2,7 +2,7 @@
 """Covariance clones of the adopted November orbit through the lunar passes of
 2026 Nov 12 (backward) and Nov 26 (forward), with HPOP (gravity only, no maneuvers).
 
-Reads orbits/2026-11-22_to_11-25/CE6_state_epoch2026-11-24.0TT.json (state_fo +
+Reads orbits/2026-11-22_to_11-30/CE6_state_epoch2026-11-24.0TT.json (state_fo +
 covariance_hpop_formal at Nov 24.0 TT). Writes checks/clones_summary.json and prints flyby distance/time spread, osculating
 elements before/after, and the geocentric sky spread for follow-up planning.
 
@@ -60,7 +60,7 @@ def main():
                   f"clones 2.5/16/50/84/97.5% = {', '.join(f'{v/1e3:.1f}' for v in pct(dmin[1:]))}k km; "
                   f"time ±{np.std((tmin[1:].jd - tmin[0].jd) * 24) * 60:.0f} min")
         # osculating elements at checkpoints
-        checks = ["2026-11-24T00:00", "2026-12-01T00:00", "2026-12-15T00:00", "2026-12-30T00:00"] \
+        checks = ["2026-11-24T00:00", "2026-12-01T00:00", "2026-12-12T19:27", "2026-12-15T00:00", "2026-12-30T00:00"] \
             if lab == "forward" else ["2026-11-18T00:00", "2026-11-08T00:00"]
         for c in checks:
             j = int(np.argmin(np.abs((t - Time(c)).sec)))

@@ -141,7 +141,7 @@ def p08():
     mt = A["mem_traj"]
     fig = plt.figure(figsize=(16, 8.8))
     V.header(fig, f"{OBJ} · the flown 2026 track against the L2 vertical Lyapunov orbit of the same period",
-             "pulsating rotating frame (lengths in the instantaneous Earth–Moon distance) · blue = flown track, 2025 Dec 29 – 2026 Nov 26 · "
+             "pulsating rotating frame (lengths in the instantaneous Earth–Moon distance) · blue = flown track, 2025 Dec 29 – 2026 Dec 12 · "
              f"yellow = CR3BP member, period {R['match']['period_mean_d']:.2f} d")
     a1 = fig.add_axes([0.04, 0.08, 0.185, 0.80]); a2 = fig.add_axes([0.265, 0.08, 0.324, 0.80])
     x0, w, h, g = 0.652, 0.30, 0.215, 0.0775

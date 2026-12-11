@@ -5,9 +5,9 @@
     python scripts/vis_plots.py     # all figures -> plots/
     python scripts/vis_plots.py 05  # one figure
 
-01_year_eci.png              ECI X-Y and X-Z, Dec 29 2025 -> Dec 1 2026
+01_year_eci.png              ECI X-Y and X-Z, Dec 29 2025 -> Dec 13 2026
 02_year_rotating.png         Earth-Moon rotating frame, three views
-03_year_monthly_figure8.png  the figure-8 month by month (rotating y-z)
+03_year_monthly_figure8.png  the figure-8 month by month (rotating y-z), 12 panels: Dec 2025 (approach, flyby) -> Nov 2026
 04_nov_eci.png               November, ECI X-Y and X-Z
 05_nov_rotating.png          November, rotating frame, three views
 06_year_timeline.png         what is fitted and what is bridged: distances, passes, bridge dv
@@ -39,10 +39,14 @@ if HAVE_YEAR:
     D = np.load(V.DATA / f"year_traj{TAG}.npz")
     SUM = json.load(open(V.DATA / f"year_summary{TAG}.json"))
     jd, y, ym, rot, kind, piece = D["jd"], D["y"], D["ym"], D["rot"], D["kind"], D["piece"]
+    # The short arc after the last observation (Nov 30 -> Dec 12) is drawn like the rest of the reconstruction.
+    kind = np.where(kind == 3, 1, kind)
+    for p_ in SUM["passes_final"]:
+        p_["kind"] = 1 if p_["kind"] == 3 else p_["kind"]
     T0, T1 = jd[0], jd[-1]
     WIN = SUM["windows"]
 else:                                   # November figures need only the Nov fit
-    T0, T1 = V.jd_tt("2025-12-29T00:00:00"), V.jd_tt("2026-12-01T00:00:00")
+    T0, T1 = V.jd_tt("2025-12-29T00:00:00"), V.jd_tt("2026-12-13T00:00:00")
 CMAP = plt.get_cmap("turbo")
 NORM = plt.Normalize(T0, T1)
 OBJ = "Chang'e 6 orbiter (2024-083A)"
@@ -120,7 +124,6 @@ def legend_year(ax, loc="lower left", extra=(), fs=8.5):
     c = CMAP(0.62)
     h = [Line2D([], [], color=c, lw=2.4, label="multi-day observed arc"),
          Line2D([], [], color=c, lw=0.8, label="between windows"),
-         Line2D([], [], color=CMAP(0.98), lw=1.1, ls=(0, (2.2, 1.6)), label="prediction"),
          Line2D([], [], ls="", marker="o", color="w", mec="k", ms=5, label="observing window"),
          Line2D([], [], ls="", marker="s", mfc="none", mec="w", ms=5, label="single tracklet")] + list(extra)
     return ax.legend(handles=h, loc=loc, fontsize=fs, ncol=1, borderpad=0.7)
@@ -188,7 +191,7 @@ IJ = {"yz": (1, 2), "xz": (0, 2), "xy": (0, 1)}
 def p01():
     fig = plt.figure(figsize=(16, 9.9))
     V.header(fig, f"{OBJ} · 2026 in the geocentric inertial frame",
-             "J2000 equatorial (ECI) · 2025 Dec 29 → 2026 Dec 1 · colour = date · thick = multi-day observed arcs · "
+             "J2000 equatorial (ECI) · 2025 Dec 29 → 2026 Dec 12 · colour = date · thick = multi-day observed arcs · "
              "thin = reconstructed between windows · grey = Moon")
     axs = [fig.add_axes([0.05, 0.07, 0.44, 0.83]), fig.add_axes([0.535, 0.07, 0.44, 0.83])]
     lim = 540
@@ -241,33 +244,65 @@ def p02():
 
 # ------------------------------------------------------------------ 03 monthly figure-8
 def p03():
+    """12 panels: December 2025 (approach in the Moon's plane, the Dec 12 flyby, the first loop; insertion fit) and
+    January - November 2026; legend and colour bar in a strip below."""
+    from vis_build import read_obs
     cols, rows = 6, 2
     wy, wz = 1.04, 2.04
-    figw = 16.0; left, right, gap, top, bottom, vgap = 0.6, 0.25, 0.28, 1.25, 0.95, 0.55
+    figw = 16.0; left, right, gap, top, bottom, vgap = 0.6, 0.25, 0.30, 1.25, 1.30, 0.55
     s = (figw - left - right - (cols - 1) * gap) / (cols * wy)
     figh = top + bottom + rows * wz * s + (rows - 1) * vgap
     fig = plt.figure(figsize=(figw, figh))
-    V.header(fig, f"{OBJ} · the figure-8, month by month",
+    V.header(fig, f"{OBJ} · the figure-8, month by month, 2025 Dec – 2026 Nov",
              "Earth–Moon rotating frame, y–z seen along the Earth–Moon line, Moon at the centre · colour = day of month · "
-             "thick = multi-day observed arc · thin = reconstructed")
-    cm = plt.get_cmap("turbo"); nrm = plt.Normalize(1, 31)
+             "thick = observed arc · thin = reconstructed")
+    cm = plt.get_cmap("turbo"); nrm = plt.Normalize(1, 32)
     R = rot - [V.X_MOON, 0, 0]
-    dom = np.array([t.day + (t.hour + t.minute / 60) / 24 for t in V.tt(jd).utc.datetime])
-    mon = np.array([t.month if t.year == 2026 else 0 for t in V.tt(jd).utc.datetime])
-    el = V.elements(y)
-    hm = np.cross(ym[:, :3], ym[:, 3:]); h = np.cross(y[:, :3], y[:, 3:])
-    im = np.degrees(np.arccos((h * hm).sum(1) / np.linalg.norm(h, axis=1) / np.linalg.norm(hm, axis=1)))
-    for m in range(1, 12):
-        r, c = divmod(m - 1, cols)
+    day = lambda t_: np.array([q.day + (q.hour + q.minute / 60) / 24 for q in V.tt(t_).utc.datetime])  # noqa: E731
+    dom = day(jd)
+    mon = np.array([q.month if q.year == 2026 else 0 for q in V.tt(jd).utc.datetime])
+    # December 2025 from the insertion fit (dyn_insertion.py), up to the first sample of the 2026 solution
+    INS = np.load(V.DATA / "insertion.npz")
+    t_fb = float(INS["t_perilune"])
+    fb = json.load(open(V.DATA / "insertion.json"))["final"]["flyby"]
+    ki = (INS["jd"] >= V.jd_tt("2025-12-01T00:00:00")) & (INS["jd"] < jd[0])
+    Ri, ti, yi, ymi = INS["rot_joint"][ki] - [V.X_MOON, 0, 0], INS["jd"][ki], INS["y_joint"][ki], INS["ym"][ki]
+    o1 = np.array([V.jd_tt(V.Time(j_, format="jd", scale="utc").isot) for j_, *_ in read_obs("obs/apparition_1.txt")])
+    arcs = [(o1[o1 < t_fb].min(), o1[o1 < t_fb].max()), (o1[o1 > t_fb].min(), o1[o1 > t_fb].max())]
+    ip = [q for q in V.lunar_passes(INS["jd"], INS["y_joint"], INS["ym"], 80e3) if q[0] > t_fb + 2]
+
+    def incl(yy, mm_):
+        h_ = np.cross(yy[:, :3], yy[:, 3:]); hm_ = np.cross(mm_[:, :3], mm_[:, 3:])
+        return V.elements(yy)["i"], np.degrees(np.arccos((h_ * hm_).sum(1) / np.linalg.norm(h_, axis=1) / np.linalg.norm(hm_, axis=1)))
+    el_i, im = incl(y, ym)
+    ei_i, eim = incl(yi, ymi)
+    before, after = ti < t_fb - 0.5, ti > t_fb + 2.5
+    lc = None
+    for m in range(0, 12):                                      # 0 = December 2025
+        r, c = divmod(m, cols)
         ax = fig.add_axes([(left + c * (wy * s + gap)) / figw, (bottom + (rows - 1 - r) * (wz * s + vgap)) / figh,
                            wy * s / figw, wz * s / figh])
         mk = mon == m
+        if m == 0:
+            di = day(ti)
+            colored(ax, Ri[:, 1], Ri[:, 2], di, LW[BRIDGE] * 0.95, ALPHA[BRIDGE], nrm, cm, z=3)
+            for t0_, t1_ in arcs:
+                ko = (ti >= t0_) & (ti <= t1_)
+                if ko.sum() > 1:
+                    colored(ax, Ri[ko, 1], Ri[ko, 2], di[ko], LW[FIT] * 0.95, 1.0, nrm, cm, z=5)
+                kmid = int(np.argmin(abs(ti - 0.5 * (t0_ + t1_))))
+                ax.plot(Ri[kmid, 1], Ri[kmid, 2], "o", ms=4.5, color="w", mec="k", mew=0.5, zorder=9)
+            ax.plot(0, 0, "*", ms=11, mfc=S.WARN, mec="k", mew=0.5, zorder=10)
+            S.label(ax, 0.05, -0.11, "Dec 12 flyby", size=6.8, color=S.WARN, ha="left")
+            S.label(ax, 0.49, 0.07, "approach in the\nMoon's plane ←", size=6.3, color=S.FGDIM, ha="right", va="bottom")
+            for tp_, dp_, kk_ in ip:
+                q = INS["rot_joint"][kk_] - [V.X_MOON, 0, 0]
+                ax.plot(q[1], q[2], "*", ms=9, mfc=S.SUN, mec="k", mew=0.5, zorder=8)
         for k, idx in runs(mk):
-            lc = colored(ax, R[idx, 1], R[idx, 2], dom[idx], LW[k] * 0.95, ALPHA[k], nrm, cm,
-                         z=5 if k == FIT else 3, ls=(0, (2.2, 1.6)) if k == PRED else "-")
+            lc = colored(ax, R[idx, 1], R[idx, 2], dom[idx], LW[k] * 0.95, ALPHA[k], nrm, cm, z=5 if k == FIT else 3)
         rot_deco(ax, "yz", labels=False)
         for t_, mk_ in [(0.5 * (w["obs0"] + w["obs1"]), "o") for w in WIN] + [(t, "s") for _, t in TRK]:
-            if mon[at(t_)] == m:
+            if mon[at(t_)] == m and (m or t_ >= jd[0]):
                 ax.plot(R[at(t_), 1], R[at(t_), 2], mk_, ms=4.5, color="w", mec="k" if mk_ == "o" else "w", mew=0.5 if mk_ == "o" else 1.1,
                         mfc="w" if mk_ == "o" else "none", zorder=9)
         for p in SUM["passes_final"]:
@@ -279,23 +314,27 @@ def p03():
         ax.set_xticks([-0.4, 0, 0.4]); ax.set_yticks([-1, -0.5, 0, 0.5, 1]); ax.tick_params(labelsize=7)
         if c:
             ax.set_yticklabels([])
-        ax.set_title(MONTHS[m - 1][1], color=S.FG, fontsize=10, pad=3)
-        ps = [p for p in SUM["passes_final"] if V.tt(p["jd"]).utc.datetime.month == m and V.tt(p["jd"]).utc.datetime.year == 2026]
-        txt = (f"i {el['i'][mk].mean():.0f}°  to Moon's plane {im[mk].mean():.0f}°\n"
-               + "passes " + ", ".join(f"{p['d_km']/1e3:.0f}k" for p in ps) + " km")
+        ax.set_title("Dec 2025" if m == 0 else MONTHS[m - 1][1], color=S.FG, fontsize=10, pad=3)
+        if m == 0:
+            txt = (f"i {ei_i[before].mean():.0f}°→{ei_i[after].mean():.0f}°  to Moon's plane {eim[before].mean():.0f}°→{eim[after].mean():.0f}°\n"
+                   f"flyby {fb['d_km']/1e3:.1f}k km · pass " + ", ".join(f"{dp_/1e3:.0f}k" for _, dp_, _ in ip) + " km")
+        else:
+            ps = [p for p in SUM["passes_final"] if V.tt(p["jd"]).utc.datetime.month == m and V.tt(p["jd"]).utc.datetime.year == 2026]
+            txt = (f"i {el_i[mk].mean():.0f}°  to Moon's plane {im[mk].mean():.0f}°\n"
+                   + "passes " + ", ".join(f"{p['d_km']/1e3:.0f}k" for p in ps) + " km")
         S.label(ax, -0.49, -0.99, txt, size=6.8, va="bottom", color=S.FGDIM)
-    # legend panel in the 12th slot
-    ax = fig.add_axes([(left + 5 * (wy * s + gap)) / figw, bottom / figh, wy * s / figw, wz * s / figh]); ax.axis("off")
+    # legend and colour bar in a strip below the panels
+    lax = fig.add_axes([left / figw, 0.30 / figh, 0.66, 0.55 / figh]); lax.axis("off")
     h_ = [Line2D([], [], color=cm(0.6), lw=2.2, label="observed arc"),
           Line2D([], [], color=cm(0.6), lw=0.8, label="reconstructed"),
-          Line2D([], [], color=cm(0.95), lw=1.1, ls=(0, (2.2, 1.6)), label="prediction"),
           Line2D([], [], ls="", marker="*", mfc=S.SUN, mec="k", ms=10, label="lunar pass"),
+          Line2D([], [], ls="", marker="*", mfc=S.WARN, mec="k", ms=11, label="2025 Dec 12 flyby"),
           Line2D([], [], ls="", marker="o", color="w", mec="k", ms=5, label="observing window"),
           Line2D([], [], ls="", marker="s", mfc="none", mec="w", ms=5, label="single tracklet"),
           Line2D([], [], color=(1, 1, 1, 0.5), lw=0.8, ls="--", label="Hill sphere")]
-    ax.legend(handles=h_, loc="upper left", fontsize=8.5, borderpad=0.8)
-    cax = fig.add_axes([(left + 5 * (wy * s + gap) + 0.1) / figw, (bottom + 0.9) / figh, (wy * s - 0.2) / figw, 0.16 / figh])
-    cb = fig.colorbar(lc, cax=cax, orientation="horizontal"); cb.set_ticks([1, 10, 20, 30]); cb.solids.set_alpha(1)
+    lax.legend(handles=h_, loc="center left", fontsize=8.5, ncol=4, borderpad=0.7, columnspacing=1.6)
+    cax = fig.add_axes([0.74, 0.62 / figh, 0.22, 0.15 / figh])
+    cb = fig.colorbar(lc, cax=cax, orientation="horizontal"); cb.set_ticks([1, 10, 20, 31]); cb.solids.set_alpha(1)
     cb.set_label("day of month (UTC)", color=S.FGDIM, fontsize=8.5); cb.ax.tick_params(labelsize=8, colors=S.FGDIM)
     V.credit(fig)
     save(fig, "03_year_monthly_figure8" + SUFFIX + ".png")
@@ -320,7 +359,7 @@ def nov_track(ax, N, xyz, i, j, norm, scale=1.0, lw=1.0):
     lc = colored(ax, xyz[pre, i] / scale, xyz[pre, j] / scale, t[pre], 1.5 * lw, 1.0, norm, z=4)
     ax.plot(xyz[obs, i] / scale, xyz[obs, j] / scale, color="w", lw=5.2 * lw, alpha=0.9, zorder=4, solid_capstyle="round")
     colored(ax, xyz[obs, i] / scale, xyz[obs, j] / scale, t[obs], 2.6 * lw, 1.0, norm, z=5)
-    colored(ax, xyz[post, i] / scale, xyz[post, j] / scale, t[post], 1.5 * lw, 1.0, norm, z=4, ls=(0, (2.4, 1.5)))
+    colored(ax, xyz[post, i] / scale, xyz[post, j] / scale, t[post], 1.5 * lw, 1.0, norm, z=4)
     return lc
 
 
@@ -353,10 +392,9 @@ def nov_cbar(fig, lc, cax):
 
 def nov_legend(ax, loc, fs=8.5, moon=False):
     c = CMAP(0.6)
-    h = [Line2D([], [], color=c, lw=3.0, label="observed arc, Nov 22–25",
+    h = [Line2D([], [], color=c, lw=3.0, label="observed arc, Nov 22–30",
                 path_effects=[matplotlib.patheffects.withStroke(linewidth=5.5, foreground="w")]),
-         Line2D([], [], color=c, lw=1.6, label="fit, back-propagated"),
-         Line2D([], [], color=CMAP(0.95), lw=1.6, ls=(0, (2.4, 1.5)), label="prediction"),
+         Line2D([], [], color=c, lw=1.6, label="fit, propagated"),
          Line2D([], [], ls="", marker="*", mfc=S.SUN, mec="k", ms=12, label="lunar pass")]
     if moon:
         h.append(Line2D([], [], color=c, lw=3.5, alpha=0.45, label="Moon, same dates"))
@@ -370,7 +408,7 @@ def p04():
     fig = plt.figure(figsize=(16, 9.9))
     V.header(fig, f"{OBJ} · November 2026 in the geocentric inertial frame",
              "J2000 equatorial (ECI) · Nov 1 → Dec 1 · colour = date, for the orbiter and for the Moon · "
-             "orbit fitted to Nov 22–25, epoch Nov 24.0 TT")
+             "orbit fitted to Nov 22–30 (55 positions, through the Nov 26 pass), epoch Nov 24.0 TT")
     axs = [fig.add_axes([0.05, 0.07, 0.44, 0.83]), fig.add_axes([0.535, 0.07, 0.44, 0.83])]
     lim = 540
     offs = [{1: (0, 24, "left"), 30: (-6, 20, "right"), 25: (0, -14, "left")}, {}]
@@ -415,7 +453,7 @@ def p05():
     fig, ax, box = three_view()
     V.header(fig, f"{OBJ} · the November 2026 figure-8",
              "Earth–Moon rotating frame: x → Moon, z = lunar orbit normal, unit = instantaneous Earth–Moon distance · "
-             "Nov 1 → Dec 1 · orbit fitted to Nov 22–25")
+             "Nov 1 → Dec 1 · orbit fitted to Nov 22–30")
     R = {"xy": N["rot"], "xz": N["rot"], "yz": N["rot"] - [V.X_MOON, 0, 0]}
     offs = {"yz": {15: (0, 0, "right"), 20: (0, 0, "right"), 10: (0, 0.02, "left")}, "xz": {}, "xy": {}}
     for k, (i, j) in IJ.items():

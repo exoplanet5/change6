@@ -10,7 +10,7 @@ observations instead, so here nothing is pinned:
   unknowns   the state at the start of every segment (multiple shooting, same node layout as
              vis_build.py) and one SRP area/mass for the year
   data       all 2026 astrometry used by the window fits (find_orb's own inclusion flags and
-             sigmas, read from each fit's elements.json), Dec 29 -> Nov 25
+             sigmas, read from each fit's elements.json), Dec 29 -> Nov 30
   burns      allowed only at the nodes; a node is off (velocity continuous), free, or held at
              >= DV_MIN.  Start with all nodes free (L1 cost, which already empties many of them),
              then take the smallest burn below DV_MIN and decide:
@@ -27,6 +27,13 @@ instead from vis_build.py's trajectory (plots/data/init_traj.npz; run vis_build.
     python scripts/dv_solve.py                 # dv_min 0.1 m/s -> plots/data/year_traj_dv0.1.npz, year_summary_dv0.1.json
     python scripts/dv_solve.py --dv-min 1      # another threshold -> ..._dv1...
     python scripts/dv_solve.py --dry-run       # load the start, print its fit, stop
+    python scripts/dv_solve.py --polish        # keep the saved burn set (on / off / held), re-fit states, burns and AMR
+
+New observations after the saved solution's last node (2026-12-09: the four Z84 positions of Nov 30)
+extend its last segment; no node is added, since the node layout is 30 % / 70 % of each pass-to-pass
+interval plus the ends of the multi-day windows, and the window is now Nov 22 - 30.  --polish is the
+update for such a case: the new data bear only on the last segment, so the burn set is not searched again.
+The prediction runs to T_END.
 """
 import argparse, json, multiprocessing as mp, subprocess, sys, time
 from pathlib import Path
@@ -44,7 +51,7 @@ DCHI2 = 12.0                       # a burn is dropped if that raises the total 
 CLAMP_FRAC = 0.03                  # stiffness of the ">= DV_MIN" condition, as a fraction of DV_MIN
 AMR0, SIG_AMR = 0.018, 0.03        # m^2/kg: weak prior on the SRP area/mass
 V0_PER_KM = 2.5e-6                 # 1/s: velocity-continuity scale of an off node = sig_p * this (0.3 km -> 0.75 mm/s)
-T_END = V.jd_tt("2026-12-01T00:00:00")
+T_END = V.jd_tt("2026-12-13T00:00:00")          # the prediction ends here: one year after the 2025 Dec 12 flyby
 T_RUN = time.time()
 STEP = 1 / 24.0
 FORCE = dict(harmonics=False, rtol=1e-10, atol=1e-12, cr=1.0, srp=True)
@@ -222,6 +229,7 @@ def main():
     ap.add_argument("--start", default=str(V.DATA / "year_traj_dv0.1.npz"), help="saved dv_solve.py solution to start from")
     ap.add_argument("--cold", action="store_true", help="start from vis_build.py's plots/data/init_traj.npz instead")
     ap.add_argument("--dry-run", action="store_true", help="print the fit of the start and stop")
+    ap.add_argument("--polish", action="store_true", help="keep the burn set of the saved solution; only re-fit")
     a = ap.parse_args()
     tag = f"_dv{a.dv_min:g}"
     t_run = time.time()
@@ -229,8 +237,11 @@ def main():
     t0, t1 = obs[0]["tt"] - 0.01, obs[-1]["tt"] + 0.01
     if not a.cold:                                              # warm: nodes, states and AMR of a saved solution
         Z = np.load(a.start)
-        t = Z["nodes"]
-        assert abs(t[0] - t0) < 1e-6 and abs(t[-1] - t1) < 1e-6, "the saved solution spans different observations; use --cold"
+        t = Z["nodes"].copy()
+        assert abs(t[0] - t0) < 1e-6 and t[-1] <= t1 + 1e-6 and t[-2] < t1, "the saved solution spans different observations; use --cold"
+        if t1 - t[-1] > 1e-6:
+            print(f"new observations after the saved solution: last segment extended {V.utc_str(t[-1])} -> {V.utc_str(t1)}", flush=True)
+            t[-1] = t1
         z0 = np.concatenate([[float(Z["amr"]) / 0.01], Z["X"].ravel()])
         src = Path(a.start).name
     else:                                                       # cold: node layout and states of vis_build.py
@@ -266,17 +277,27 @@ def main():
             hist.append(dict(step=tag_, n_burns=int((c.active & c.cand).sum()), sum_dv_ms=s["sum_active"], chi2=s["chi2"],
                              amr=s["amr"], rms=s["rms"], min_dv=float(s["mag"][c.active].min()) if c.active.any() else 0.0))
             return s
-        log("start", z0)
+        if a.polish:                                            # burn set of the saved solution
+            assert not a.cold
+            mag0 = np.linalg.norm(Z["dv"], axis=1)
+            c.active = Z["active"].astype(bool) & cand
+            c.clamp = c.active & (mag0 < a.dv_min * 1.02)       # burns that sit at the minimum were held there
+            c.dv_min = a.dv_min * 1e-3
+            c.w = np.sqrt((mag0 * 1e-3 + EPS_V) / SIG_V)
+        s = log("start", z0)
         if a.dry_run:
             return
-        z = c.solve(z0, stages=(30.0, 3.0, 0.3), irls=1)
-        log("all nodes, L2->L1", z)
-        z = c.solve(z, stages=(0.3,), irls=3)
-        s = log("all nodes, L1", z)
+        if not a.polish:
+            z = c.solve(z0, stages=(30.0, 3.0, 0.3), irls=1)
+            log("all nodes, L2->L1", z)
+            z = c.solve(z, stages=(0.3,), irls=3)
+            s = log("all nodes, L1", z)
+        else:
+            z = z0
         # ---- every burn below dv_min: off if the data allow it, else held at >= dv_min
         c.dv_min = a.dv_min * 1e-3
         ck = V.DATA / f"dv_solve{tag}_ckpt.npz"
-        while True:
+        while not a.polish:
             free = c.active & ~c.clamp & (s["mag"] < a.dv_min)
             if not free.any():
                 break

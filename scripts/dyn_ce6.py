@@ -28,7 +28,7 @@ OUT_NPZ, OUT_JSON = V.DATA / "dyn_ce6.npz", V.DATA / "dyn_ce6.json"
 D = np.load(V.DATA / "year_traj_dv0.1.npz")
 JD, Y, YM, AMR = D["jd"], D["y"], D["ym"], float(D["amr"])
 NODES, DV, ACTIVE = D["nodes"], D["dv"], D["active"]
-T_END_OBS = V.jd_tt("2026-11-25T13:10:00")
+T_END_OBS = V.jd_tt("2026-11-30T05:12:00")          # last observation (Z84, Nov 30)
 R_MOON, R_EARTH = 1737.4, 6378.14
 _E = None
 
@@ -151,7 +151,7 @@ def step_life(arr, pool):
     out = list(pool.map(_survive, jobs))
     L = np.array([[j[1], o[0], o[1]] for j, o in zip(jobs, out)])
     # the Nov fit: nominal and 300 clones of its covariance (x4, the conservative cloud)
-    st = json.load(open(V.ROOT / "orbits/2026-11-22_to_11-25/CE6_state_epoch2026-11-24.0TT.json"))
+    st = json.load(open(V.ROOT / "orbits/2026-11-22_to_11-30/CE6_state_epoch2026-11-24.0TT.json"))
     x0, cov, ep = _state_cov(st)
     rng = np.random.default_rng(6)
     cl = rng.multivariate_normal(x0, 4 * cov, 300)
@@ -323,7 +323,7 @@ def _fate(args):
 
 
 def step_fate(pool, nclone=400, span=1460.0):
-    st = json.load(open(V.ROOT / "orbits/2026-11-22_to_11-25/CE6_state_epoch2026-11-24.0TT.json"))
+    st = json.load(open(V.ROOT / "orbits/2026-11-22_to_11-30/CE6_state_epoch2026-11-24.0TT.json"))
     x0, cov, ep = _state_cov(st)
     rng = np.random.default_rng(66)
     cl = rng.multivariate_normal(x0, 4 * cov, nclone)

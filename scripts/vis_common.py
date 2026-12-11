@@ -41,7 +41,7 @@ WINDOWS = [
          obs="catch/A8_jul/fit/obs_combined.txt"),
     dict(key="aug", label="Aug 1", fit="catch/A9_aug/fit/fo_out", anchor=False, amr=0.0,
          obs="catch/A9_aug/fit/obs_combined.txt"),
-    dict(key="nov", label="Nov 22 – 25", fit="orbits/2026-11-22_to_11-25/best", anchor=True, amr=0.0),
+    dict(key="nov", label="Nov 22 – 30", fit="orbits/2026-11-22_to_11-30/best", anchor=True, amr=0.0),
 ]
 # Single-tracklet windows: plane only, no orbit; astrometry used in the same way.
 TRACKLETS = [dict(key="apr", label="Apr 23", fit="catch/A6_apr/fit", obs="catch/A6_apr/fit/obs_combined.txt"),
@@ -137,7 +137,7 @@ sys.path.insert(0, str(Path.home() / "ciscluar/Change3/src"))
 import common as C3  # noqa: E402  (Change3/src/common.py: style, header, credit, save_fig)
 
 style, header, save_fig = C3.style, C3.header, C3.save_fig
-DATA_CREDIT = "MPC NEOCP, ATLAS (CATCH/SBN), P13 Baihuashan astrometry · orbits Find_Orb + HPOP, JPL DE440"
+DATA_CREDIT = "MPC NEOCP, ATLAS (CATCH/SBN) astrometry · orbits Find_Orb + HPOP, JPL DE440"
 
 
 def credit(fig, extra=""):

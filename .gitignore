@@ -14,3 +14,12 @@ orbits/_fo_cfg/
 __pycache__/
 *.pyc
 .DS_Store
+# Music of the anniversary video (public domain, 26 MB; see assets/music/SOURCE.md) and render scratch
+assets/music/*.mp3
+assets/music/*.flac
+plots/_anniv_frames/
+plots/_frames/
+# Anniversary videos stay local, not on GitHub (4K masters and 1080p copies)
+plots/CE6_anniversary_2026*.mp4
+# Fonts derived from the installed Montserrat by scripts/anniv_video.py (ensure_fonts); see assets/fonts/SOURCE.md
+assets/fonts/*.ttf

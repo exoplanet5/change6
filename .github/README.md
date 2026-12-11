@@ -14,17 +14,29 @@ instability and gives the statistics of its first year. No official source has p
 The identification and every number below come from this project's own analysis of public optical
 astrometry.
 
+**One year on (update of 2026 Dec 9).** Four positions of 2026 Nov 30 extend the last window through
+the Nov 26 lunar pass: no burn was needed there, and the orbit is now known eight times better. The
+trajectory is carried as a prediction to 2026 Dec 12 19:27 UTC, one year after the flyby. An
+anniversary video (4.8 min, 4K, with music; not in this repository, `scripts/anniv_video.py` makes it)
+starts in the inertial frame with the flyby, lets the view turn with the Moon until
+the loop folds into the figure-eight, explains why it is an 8 (two motions; the 8 on the sky around the
+Moon, also at true scale on a night sky from 40° N; the Sun, a BeiDou IGSO satellite and Chang'e 6 folding from
+tilted circles into 8s together), grows the vertical Lyapunov
+family out of L2 up to the orbiter's member, and ends on 2026 Dec 12. The observations come from the asteroid-observing
+community, through the Minor Planet Center; the orbit is this project's fit, not an official release.
+
 ## Results
 
 | quantity | value |
 |---|---|
 | family member | L2 vertical Lyapunov, period 26.82 d (0.98 sidereal month), 55.2° to the Moon's orbit plane |
 | match to the flown track | z ±0.808 vs ±0.820, y ±0.257 vs ±0.282 Earth–Moon distances; Jacobi constant 2.076 vs 2.063 ± 0.017 |
-| data | 232 optical positions from 30 stations, 2025 Nov – 2026 Nov |
+| data | 235 optical positions from 31 stations, 2025 Nov 28 – 2026 Nov 30 |
 | instability | two unstable modes, error growth ×451 and ×19 per revolution (e-folding 4.4 d and 9.1 d) |
-| lunar passes in 2026 | 25, every 12.3–14.3 d, 33,100–37,300 km behind the Moon; every pass is an occultation as seen from Earth |
-| reconstructed burns in 2026 | 20 burns, 4.65 m/s in total (median 0.19 m/s) |
-| without control | the orbit keeps its passes for a median of 34 d; over 4 years, 35 % escape to solar orbit and 58 % stay in Earth–Moon space |
+| lunar passes in 2026 | 25 from Jan 8 to Nov 26, every 12.3–14.3 d, 33,100–37,300 km behind the Moon, and one predicted for Dec 9 (37,800 km); every pass is an occultation as seen from Earth |
+| reconstructed burns in 2026 | 20 burns, 4.63 m/s in total (median 0.18 m/s) |
+| without control | the orbit keeps its passes for a median of 34 d; over 4 years, 41 % escape to solar orbit and 57 % stay in Earth–Moon space |
+| forecast | pass on 2026 Dec 9 16:24 UTC at 37,800 km; on Dec 12 19:27 UTC 417,200 km from the Earth, good to about 1′; without a burn the pattern ends after the Dec 23 pass |
 | 2025 insertion | ballistic lunar flyby on 2025 Dec 12 (1,440 km altitude), then a 5.3 m/s burn on Dec 17 |
 
 The burns come from a reconstruction: one trajectory with the fewest burns of at least 0.1 m/s that
@@ -38,9 +50,9 @@ actually flown. The report lists the caveats.
 | `page/` | The bilingual page, one self-contained HTML file. Its template is `page/src/template_v2.html`, and `scripts/build_page.py v2` builds it |
 | `reports/CE6 L2 vertical Lyapunov dynamics.md` | The written report: the literature plus this project's computations |
 | `research_notes/CE6 L2 vertical Lyapunov dynamics/` | The notes behind the report: vertical Lyapunov theory, missions flown and proposed, the CE6 extended mission, station-keeping, and the numerical results of this project |
-| `plots/` | Figures `01`–`14` and the video `CE6_figure8_2026.mp4` (the 2026 orbit in the rotating frame) |
+| `plots/` | Figures `01`–`14` and the video `CE6_figure8_2026.mp4` (the 2026 orbit in the rotating frame, with the burn history) |
 | `plots/data/` | Saved results: the reconstructed 2026 trajectory and its burns, the CR3BP family, the stability results, the insertion fit and the statistics |
-| `orbits/` | The orbit fits of the observing windows that the reconstruction starts from |
+| `orbits/` | The orbit fits of the observing windows that the reconstruction starts from; `2026-11-22_to_11-30/` is the latest |
 | `scripts/` | The analysis code (see below) |
 
 ## Scripts
@@ -53,7 +65,8 @@ actually flown. The report lists the caveats.
 | `dyn_ce6.py` | CE6 in the ephemeris model: multipliers, burn-free orbit, survival, station-keeping → `plots/data/dyn_ce6.*` |
 | `dyn_insertion.py` | the 2025 December insertion and flyby fit → `plots/data/insertion.*` |
 | `dyn_plots.py`, `evo_plots.py`, `vis_plots.py`, `stats_plots.py` | figures 07–09, 10–13, 01–06 and 14 |
-| `vis_video.py` | the video (needs ffmpeg) |
+| `vis_video.py` | the 2026 rotating-frame video (needs ffmpeg) |
+| `anniv_video.py` | the anniversary video, 4K: inertial frame → rotating frame, the family, the year (needs ffmpeg, Montserrat and Bebas Neue; the music file and the video are not in the repository, see `assets/music/SOURCE.md`) |
 | `build_page.py v2` | `page/CE6_dynamics_v2.html` |
 
 ```bash

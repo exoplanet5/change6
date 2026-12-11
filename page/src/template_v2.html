@@ -94,7 +94,8 @@ body.l-both .inl span.zh::before{content:" · "}
 footer{max-width:1180px;margin:0 auto;padding:24px 16px 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
 .refs li{font-size:14px;margin:4px 0;max-width:1100px}
 .refs h3{font-size:15px}
-video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
+video{width:100%;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);background:#000}
+body.l-both video.en{display:none}
 </style>
 </head>
 <body class="l-en">
@@ -108,7 +109,7 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 
 <main>
 <div class="hero">
-  <div class="kicker">2024-083A · NORAD 59627 · <span class="en">dynamics study · short version 2, 2026-11-27</span><span class="zh">动力学研究 · 简版（第2版），2026-11-27</span></div>
+  <div class="kicker">2024-083A · NORAD 59627 · <span class="en">dynamics study · short version 2, 2026-11-27 · updated 2026-12-09</span><span class="zh">动力学研究 · 简版（第2版），2026-11-27 · 2026-12-09更新</span></div>
   <h1><span class="en">Chang'e 6 orbiter on an Earth–Moon L2 vertical Lyapunov orbit</span><span class="zh">嫦娥六号轨道器：地月L2垂直李雅普诺夫轨道</span></h1>
   <p class="lede en">Since a lunar flyby on 2025 December 12 the Chang'e 6 orbiter has flown a figure-eight in the Earth–Moon rotating frame, 310,000 km north and south of the Moon's orbit plane, crossing it about 35,000 km behind the Moon every 13.4 days. This page places the orbit in the L2 vertical Lyapunov family, which no spacecraft is known to have flown before, and gives the statistics of its first year: the observations, the passes behind the Moon, the burns, the instability, and the outcome if control stops.</p>
   <p class="lede zh">自2025年12月12日月球借力飞行以来，嫦娥六号轨道器在地月旋转坐标系中沿一条"8"字形轨道运行：在月球轨道面南北两侧各摆动约31万公里，每13.4天在月球背后约3.5万公里处穿越一次轨道面。本页说明这条轨道在L2垂直李雅普诺夫轨道族中的位置（此前未见有航天器飞过这一轨道族），并给出它第一年的统计数字：观测数据、过月背、机动、不稳定性，以及失去控制后的结局。</p>
@@ -116,10 +117,10 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
     <div class="tile sun"><b>26.82 d</b><span class="en">period, 0.98 sidereal month</span><span class="zh">周期，0.98个恒星月</span></div>
     <div class="tile"><b>55.2°</b><span class="en">family member, by inclination to the Moon's orbit plane</span><span class="zh">族成员（以相对月球轨道面的倾角标记）</span></div>
     <div class="tile"><b>±310,000 km</b><span class="en">out of the Moon's orbit plane</span><span class="zh">偏离月球轨道面的幅度</span></div>
-    <div class="tile"><b>232 · 30</b><span class="en">optical positions and stations, 2025 Nov – 2026 Nov</span><span class="zh">光学位置数与测站数，2025年11月–2026年11月</span></div>
+    <div class="tile"><b>235 · 31</b><span class="en">optical positions and stations, 2025 Nov – 2026 Nov</span><span class="zh">光学位置数与测站数，2025年11月–2026年11月</span></div>
     <div class="tile warn"><b>×451 · ×19</b><span class="en">error growth per revolution, two unstable modes</span><span class="zh">每圈误差放大倍数，两个不稳定模态</span></div>
     <div class="tile warn"><b>4.4 d</b><span class="en">e-folding time of the leading mode</span><span class="zh">主模态 e 倍增长时间</span></div>
-    <div class="tile ok"><b>20 · 4.65 m/s</b><span class="en">reconstructed burns in 2026, median 0.19 m/s</span><span class="zh">2026年重建机动次数与总量，中位数0.19 m/s</span></div>
+    <div class="tile ok"><b>20 · 4.63 m/s</b><span class="en">reconstructed burns in 2026, median 0.18 m/s</span><span class="zh">2026年重建机动次数与总量，中位数0.18 m/s</span></div>
     <div class="tile warn"><b>34 d</b><span class="en">median life of the orbit with no burns</span><span class="zh">不再机动时轨道维持时间的中位数</span></div>
   </div>
   <p class="note en">Labels: <span class="tag pub">published</span> a paper or catalogue; <span class="tag tw">this work</span> computed in this project; <span class="tag inf">inference</span> a conclusion no source states. Nothing official has been published about this orbit; the "vertical Lyapunov" identification is this project's own.</p>
@@ -137,6 +138,7 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
   <li><a href="#sk"><span class="en">Station-keeping</span><span class="zh">轨道维持</span></a></li>
   <li><a href="#precession"><span class="en">Orbit-plane precession and forecast</span><span class="zh">轨道面进动与预报</span></a></li>
   <li><a href="#ops"><span class="en">What operating here means</span><span class="zh">在此轨道运行意味着什么</span></a></li>
+  <li><a href="#anniv"><span class="en">One year after the flyby (update of 2026 Dec 9)</span><span class="zh">飞掠一周年（2026年12月9日更新）</span></a></li>
   <li><a href="#learned"><span class="en">What 2026 taught; open questions</span><span class="zh">2026年的收获与待解问题</span></a></li>
   <li><a href="#methods"><span class="en">Methods and caveats</span><span class="zh">方法与局限</span></a></li>
   <li><a href="#refs"><span class="en">References</span><span class="zh">参考文献</span></a></li>
@@ -152,10 +154,10 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <li class="zh"><b>首次。</b>在检索到的目录和文献中，此前没有任何航天器飞行过垂直李雅普诺夫轨道。该轨道族自2006年起就有公开的数值表，但所有应用设想都停留在研究阶段。<span class="tag pub">已发表</span> <span class="tag inf">推断</span></li>
 <li class="en"><b>The family.</b> It runs from L2 (period 15.3 days) to a planar retrograde orbit round the Earth (27.4 days). Between inclinations of 14° and 174° its members have two unstable directions. Chang'e 6 sits at 55.2°, on the broad maximum of instability per revolution. <span class="tag tw">this work</span> <span class="tag pub">published</span></li>
 <li class="zh"><b>轨道族。</b>它从L2（周期15.3天）延伸到一条绕地球的平面逆行轨道（27.4天）。倾角在14°到174°之间的成员都有两个不稳定方向。嫦娥六号位于55.2°，处在"每圈不稳定性"的宽峰上。<span class="tag tw">本工作</span> <span class="tag pub">已发表</span></li>
-<li class="en"><b>The instability.</b> Errors grow ×451 and ×19 per revolution in the CR3BP. Along the real 2026 track the medians of 23 measurements are ×473 and ×19.7. With no burns the orbit keeps its pattern for a median of 34 days, about three passes behind the Moon. <span class="tag tw">this work</span></li>
-<li class="zh"><b>不稳定性。</b>在CR3BP中误差每圈放大451倍和19倍；沿2026年真实轨迹做的23次测量，中位数为473倍和19.7倍。若不再机动，轨道形态维持时间的中位数为34天，约三次过月背。<span class="tag tw">本工作</span></li>
-<li class="en"><b>The cost.</b> One trajectory fits all 190 positions of 2026 with 20 burns of 0.10–0.58 m/s, which is 5.0 m/s per year. A natural orbit with no burns runs within 71 km (median) of that track, so the burns pay for errors, not for the orbit. <span class="tag tw">this work</span></li>
-<li class="zh"><b>代价。</b>用一条轨迹拟合2026年全部190个位置，需要20次0.10–0.58 m/s的机动，合每年5.0 m/s。在这条轨迹旁（距离中位数71公里）存在一条无需机动的自然轨道，所以机动付出的是误差的代价，而不是轨道本身的代价。<span class="tag tw">本工作</span></li>
+<li class="en"><b>The instability.</b> Errors grow ×451 and ×19 per revolution in the CR3BP. Along the real 2026 track the medians of 24 measurements are ×471 and ×19.7. With no burns the orbit keeps its pattern for a median of 34 days, about three passes behind the Moon. <span class="tag tw">this work</span></li>
+<li class="zh"><b>不稳定性。</b>在CR3BP中误差每圈放大451倍和19倍；沿2026年真实轨迹做的24次测量，中位数为471倍和19.7倍。若不再机动，轨道形态维持时间的中位数为34天，约三次过月背。<span class="tag tw">本工作</span></li>
+<li class="en"><b>The cost.</b> One trajectory fits all 193 positions of 2026 with 20 burns of 0.10–0.58 m/s, which is 5.0 m/s per year. A natural orbit with no burns runs within 72 km (median) of that track, so the burns pay for errors, not for the orbit. <span class="tag tw">this work</span></li>
+<li class="zh"><b>代价。</b>用一条轨迹拟合2026年全部193个位置，需要20次0.10–0.58 m/s的机动，合每年5.0 m/s。在这条轨迹旁（距离中位数72公里）存在一条无需机动的自然轨道，所以机动付出的是误差的代价，而不是轨道本身的代价。<span class="tag tw">本工作</span></li>
 <li class="en"><b>The forecast.</b> The orbit plane precesses at a constant 55.6° about the Moon's orbit pole. The equatorial inclination was 84° in February 2026 and 62° in November. If the orbit is held, it should reach a minimum near 29° around the end of 2027. <span class="tag tw">this work</span></li>
 <li class="zh"><b>预报。</b>轨道面以恒定的55.6°绕月球轨道极进动。赤道倾角2026年2月为84°，11月为62°；若轨道继续维持，将在2027年底前后降到约29°的最低点。<span class="tag tw">本工作</span></li>
 </ul>
@@ -195,7 +197,7 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <li class="tw"><span class="d">2025-12-04</span><span class="en">A correction of about 0.9 m/s aims the flyby. <span class="tag tw">this work</span></span><span class="zh">一次约0.9 m/s的修正为飞掠瞄准。<span class="tag tw">本工作</span></span></li>
 <li class="key"><span class="d">2025-12-12 19:27 UTC</span><span class="en">Ballistic lunar flyby 3,178 km from the Moon's centre. Trackers had predicted about 3,000 km. The Moon tilts the orbit from 2° to 56° against its own orbit plane. <span class="tag tw">this work</span></span><span class="zh">弹道式月球飞掠，距月心3,178公里（观测者此前预报约3000公里）。月球把轨道相对月球轨道面的倾角从2°拉到56°。<span class="tag tw">本工作</span></span></li>
 <li class="tw"><span class="d">2025-12-17</span><span class="en">A 5.3 m/s burn sets the vertical orbit; a trim of 0.1–0.3 m/s follows within nine days. <span class="tag tw">this work</span></span><span class="zh">一次5.3 m/s的机动确立垂直轨道；此后九天内还有一次0.1–0.3 m/s的微调。<span class="tag tw">本工作</span></span></li>
-<li><span class="d">2026-01-08</span><span class="en">First pass behind the Moon, 33,100 km from its centre.</span><span class="zh">首次过月背，距月心33,100公里。</span></li>
+<li><span class="d">2026-01-08</span><span class="en">First pass of 2026 behind the Moon, 33,100 km from its centre (one earlier pass, on 2025 Dec 27, was at 43,500 km).</span><span class="zh">2026年首次过月背，距月心33,100公里（此前2025年12月27日的一次为43,500公里）。</span></li>
 <li class="key"><span class="d">2026-01 → 11</span><span class="en">25 passes, one every 13.4 days; the figure-eight is held all year.</span><span class="zh">每13.4天过月背一次，共25次；"8"字形全年保持。</span></li>
 </ul>
 <p class="en">One trajectory fits all 75 positions of 2025 Nov 28 – 2026 Jan 6 at 0.43″ rms and joins the 2026 track. The three burns total about 6.4 m/s; the Moon did the plane change. For comparison, a design study published in 2026 puts an insertion by lunar gravity assist after an Earth launch at about 300 m/s. <span class="tag tw">this work</span> <span class="tag inf">inference</span></p>
@@ -205,23 +207,23 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <!-- ============================================================ 4 numbers -->
 <section id="numbers">
 <h2><span class="num">4</span><span class="en">The year in numbers</span><span class="zh">一年的统计数字</span></h2>
-<p class="en">Everything rests on optical astrometry in eleven observing windows. No two windows link as one ballistic orbit, because each pass behind the Moon amplifies a velocity error 21-fold. The reconstruction therefore fits a single trajectory to all 190 positions of 2026. Burns are allowed at 52 epochs, and each one is either absent or at least 0.1 m/s. The 20 burns that result are the least the astrometry requires. They are not a measured burn log. <span class="tag tw">this work</span></p>
-<p class="zh">一切都基于11个观测窗口的光学天体测量。任意两个窗口都无法用同一条弹道轨道连接，因为每次过月背都会把速度误差放大21倍。因此重建时用一条轨迹拟合2026年全部190个位置，允许在52个时刻施加机动，每次机动要么不存在、要么不小于0.1 m/s。由此得到的20次机动是天体测量数据"至少需要"的修正，并非实测的机动记录。<span class="tag tw">本工作</span></p>
+<p class="en">Everything rests on optical astrometry in eleven observing windows. No two windows link as one ballistic orbit, because each pass behind the Moon amplifies a velocity error 21-fold. The reconstruction therefore fits a single trajectory to all 193 positions of 2026. Burns are allowed at 52 epochs, and each one is either absent or at least 0.1 m/s. The 20 burns that result are the least the astrometry requires. They are not a measured burn log. <span class="tag tw">this work</span></p>
+<p class="zh">一切都基于11个观测窗口的光学天体测量。任意两个窗口都无法用同一条弹道轨道连接，因为每次过月背都会把速度误差放大21倍。因此重建时用一条轨迹拟合2026年全部193个位置，允许在52个时刻施加机动，每次机动要么不存在、要么不小于0.1 m/s。由此得到的20次机动是天体测量数据"至少需要"的修正，并非实测的机动记录。<span class="tag tw">本工作</span></p>
 <figure class="fig"><a href="../plots/03_year_monthly_figure8.png"><img src="{{IMG:03_year_monthly_figure8}}" alt="The figure-eight month by month"></a>
 <figcaption><span class="en">Figure 1 · The 2026 track in the Earth–Moon rotating frame, seen along the Earth–Moon line, month by month. <a href="../plots/03_year_monthly_figure8.png">full-resolution PNG</a></span><span class="zh">图1 · 地月旋转坐标系中沿地月连线方向看到的2026年轨迹，逐月显示。<a href="../plots/03_year_monthly_figure8.png">全分辨率PNG</a></span></figcaption></figure>
 <div class="tbl"><table>
 <tr><th><span class="en">group</span><span class="zh">类别</span></th><th><span class="en">statistic</span><span class="zh">统计量</span></th><th class="n"><span class="en">value</span><span class="zh">数值</span></th></tr>
-<tr><td rowspan="4"><span class="en">Astrometry</span><span class="zh">天体测量</span></td><td><span class="en">positions · stations · station-nights · windows</span><span class="zh">位置数 · 测站数 · 测站-夜 · 窗口数</span></td><td class="n">232 · 30 · 69 · 11</td></tr>
+<tr><td rowspan="4"><span class="en">Astrometry</span><span class="zh">天体测量</span></td><td><span class="en">positions · stations · station-nights · windows</span><span class="zh">位置数 · 测站数 · 测站-夜 · 窗口数</span></td><td class="n">235 · 31 · 70 · 11</td></tr>
 <tr><td><span class="en">residual rms per window in 2026</span><span class="zh">2026年各窗口残差均方根</span></td><td class="n">0.20–0.62″ <span class="en">(one at 1.14″)</span><span class="zh">（一个为1.14″）</span></td></tr>
-<tr><td><span class="en">χ² of the year fit · residuals</span><span class="zh">全年拟合χ² · 残差个数</span></td><td class="n">279.5 · 380</td></tr>
+<tr><td><span class="en">χ² of the year fit · residuals</span><span class="zh">全年拟合χ² · 残差个数</span></td><td class="n">275.8 · 386</td></tr>
 <tr><td><span class="en">longest gap between windows</span><span class="zh">窗口间最长空档</span></td><td class="n">62 d</td></tr>
-<tr><td rowspan="4"><span class="en">Passes behind the Moon</span><span class="zh">过月背</span></td><td><span class="en">number, 2026 Jan 8 – Nov 26</span><span class="zh">次数，2026年1月8日–11月26日</span></td><td class="n">25</td></tr>
-<tr><td><span class="en">interval: mean · range · standard deviation</span><span class="zh">间隔：平均 · 范围 · 标准差</span></td><td class="n">13.41 · 12.33–14.32 · 0.67 d</td></tr>
-<tr><td><span class="en">distance from the Moon's centre: mean · range</span><span class="zh">距月心：平均 · 范围</span></td><td class="n">35,300 · 33,100–37,300 km</td></tr>
+<tr><td rowspan="4"><span class="en">Passes behind the Moon</span><span class="zh">过月背</span></td><td><span class="en">number, 2026 Jan 8 – Dec 9 (the last one, Dec 9, predicted)</span><span class="zh">次数，2026年1月8日–12月9日（最后一次12月9日为预报）</span></td><td class="n">26</td></tr>
+<tr><td><span class="en">interval: mean · range · standard deviation</span><span class="zh">间隔：平均 · 范围 · 标准差</span></td><td class="n">13.41 · 12.33–14.32 · 0.66 d</td></tr>
+<tr><td><span class="en">distance from the Moon's centre: mean · range</span><span class="zh">距月心：平均 · 范围</span></td><td class="n">35,400 · 33,100–37,800 km</td></tr>
 <tr><td><span class="en">the same in instantaneous Earth–Moon distances</span><span class="zh">同上，以瞬时地月距离为单位</span></td><td class="n">0.0920 ± 0.0017</td></tr>
 <tr><td rowspan="5"><span class="en">Reconstructed burns</span><span class="zh">重建机动</span></td><td><span class="en">number · of candidate epochs</span><span class="zh">次数 · 候选时刻数</span></td><td class="n">20 · 52</td></tr>
-<tr><td><span class="en">total · per year</span><span class="zh">总量 · 每年</span></td><td class="n">4.65 m/s · 5.0 m/s</td></tr>
-<tr><td><span class="en">size: median · mean · range · quartiles</span><span class="zh">大小：中位数 · 平均 · 范围 · 四分位</span></td><td class="n">0.19 · 0.23 · 0.10–0.58 · 0.14–0.28 m/s</td></tr>
+<tr><td><span class="en">total · per year</span><span class="zh">总量 · 每年</span></td><td class="n">4.63 m/s · 5.0 m/s</td></tr>
+<tr><td><span class="en">size: median · mean · range · quartiles</span><span class="zh">大小：中位数 · 平均 · 范围 · 四分位</span></td><td class="n">0.18 · 0.23 · 0.10–0.58 · 0.14–0.30 m/s</td></tr>
 <tr><td><span class="en">spacing: median · mean</span><span class="zh">间隔：中位数 · 平均</span></td><td class="n">13.4 d · 16.8 d</td></tr>
 <tr><td><span class="en">north · south of the Moon's orbit plane</span><span class="zh">月球轨道面以北 · 以南</span></td><td class="n">10 · 10</td></tr>
 <tr><td rowspan="2"><span class="en">2025 insertion</span><span class="zh">2025年入轨</span></td><td><span class="en">positions · residual rms</span><span class="zh">位置数 · 残差均方根</span></td><td class="n">75 · 0.43″</td></tr>
@@ -230,7 +232,7 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <p class="note en">Three patterns stand out. The median burn spacing equals half a revolution. Eighteen of the 20 burns fall more than half an Earth–Moon distance from the Moon's orbit plane, far from the Moon. And without the first pass, which still belonged to the insertion, the scaled pass distance is 0.0923 ± 0.0010, constant to 1 %.</p>
 <p class="note zh">有三个特点值得注意：机动间隔的中位数恰为半圈；20次机动中有18次发生在距月球轨道面半个地月距离以外、远离月球之处；若不计仍属入轨阶段的第一次过月背，归一化穿越距离为0.0923 ± 0.0010，稳定在1%以内。</p>
 <figure class="fig"><a href="../plots/14_statistics.png"><img src="{{IMG:14_statistics}}" alt="The 2026 orbit in numbers" loading="lazy"></a>
-<figcaption><span class="en">Figure 2 · Top: positions and residuals per window; sizes of the 20 reconstructed burns; growth per revolution measured at 23 apexes, divided by the CR3BP value. Bottom: distance between the burn-free natural orbit and the track; how long the passes continue with no burns; where 400 clones end up after four years. <a href="../plots/14_statistics.png">full-resolution PNG</a></span><span class="zh">图2 · 上：各窗口的位置数与残差；20次重建机动的大小；在23个顶点测得的每圈增长倍数与CR3BP值之比。下：无机动自然轨道与实际轨迹的距离；不再机动时过月背还能持续多久；400个克隆四年后的归宿。<a href="../plots/14_statistics.png">全分辨率PNG</a></span></figcaption></figure>
+<figcaption><span class="en">Figure 2 · Top: positions and residuals per window; sizes of the 20 reconstructed burns; growth per revolution measured at 24 apexes, divided by the CR3BP value. Bottom: distance between the burn-free natural orbit and the track; how long the passes continue with no burns; where 400 clones end up after four years. <a href="../plots/14_statistics.png">full-resolution PNG</a></span><span class="zh">图2 · 上：各窗口的位置数与残差；20次重建机动的大小；在24个顶点测得的每圈增长倍数与CR3BP值之比。下：无机动自然轨道与实际轨迹的距离；不再机动时过月背还能持续多久；400个克隆四年后的归宿。<a href="../plots/14_statistics.png">全分辨率PNG</a></span></figcaption></figure>
 </section>
 
 <!-- ============================================================ 5 family -->
@@ -326,14 +328,14 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <p class="en">Chang'e 6's member sits on the broad maximum of the stability index per revolution (226). Per day the picture is different: the period nearly doubles along the family, so the e-folding time grows steadily from 2.0 days at L2 to 4.4 days here and 10 days at 150°. The orbit diverges about half as fast as a small L2 halo and about twice as fast as the 9:2 near-rectilinear halo orbit. <span class="tag tw">this work</span></p>
 <p class="zh">嫦娥六号所在成员处于"每圈稳定性指数"的宽峰上（226）。但按每天计则不同：周期沿族几乎翻倍，e倍增长时间从L2处的2.0天稳步增加到此处的4.4天和150°处的10天。这条轨道的发散速度约为小幅L2晕轨道的一半、9:2近直线晕轨道的两倍。<span class="tag tw">本工作</span></p>
 <div class="claim warn"><p class="en"><b>Two unstable directions, no centre manifold.</b> Every halo, Lissajous and near-rectilinear halo orbit flown so far has one unstable direction and a set of bounded neighbouring orbits, so a displaced spacecraft can settle nearby. This orbit has two unstable directions and no such neighbours.</p><p class="zh"><b>两个不稳定方向，没有中心流形。</b>迄今飞行过的晕轨道、李萨如轨道和近直线晕轨道都只有一个不稳定方向，并有一组有界的邻近轨道，偏离的航天器可以"落"在附近。这条轨道有两个不稳定方向，且没有这样的邻近轨道。</p></div>
-<p class="en"><b>Measured on the real track.</b> Growth factors over one revolution were computed along the 2026 track, starting at each of 23 apexes, in a model with the real positions of the Earth, Moon and Sun and with radiation pressure: <span class="tag tw">this work</span></p>
-<p class="zh"><b>在真实轨迹上测得。</b>在包含真实地、月、日引力和光压的模型中，沿2026年轨迹从23个顶点出发，分别计算一圈的增长倍数：<span class="tag tw">本工作</span></p>
+<p class="en"><b>Measured on the real track.</b> Growth factors over one revolution were computed along the 2026 track, starting at each of 24 apexes, in a model with the real positions of the Earth, Moon and Sun and with radiation pressure: <span class="tag tw">this work</span></p>
+<p class="zh"><b>在真实轨迹上测得。</b>在包含真实地、月、日引力和光压的模型中，沿2026年轨迹从24个顶点出发，分别计算一圈的增长倍数：<span class="tag tw">本工作</span></p>
 <div class="tbl"><table>
 <tr><th><span class="en">quantity</span><span class="zh">量</span></th><th class="n"><span class="en">CR3BP member</span><span class="zh">CR3BP成员</span></th><th class="n"><span class="en">track: median</span><span class="zh">轨迹：中位数</span></th><th class="n"><span class="en">range</span><span class="zh">范围</span></th><th class="n"><span class="en">scatter</span><span class="zh">离散度</span></th></tr>
-<tr><td><span class="en">first mode, growth per revolution</span><span class="zh">第一模态，每圈增长</span></td><td class="n">451</td><td class="n">473</td><td class="n">397–545</td><td class="n">7 %</td></tr>
-<tr><td><span class="en">second mode, growth per revolution</span><span class="zh">第二模态，每圈增长</span></td><td class="n">18.9</td><td class="n">19.7</td><td class="n">18.6–22.2</td><td class="n">4 %</td></tr>
+<tr><td><span class="en">first mode, growth per revolution</span><span class="zh">第一模态，每圈增长</span></td><td class="n">451</td><td class="n">471</td><td class="n">395–546</td><td class="n">7 %</td></tr>
+<tr><td><span class="en">second mode, growth per revolution</span><span class="zh">第二模态，每圈增长</span></td><td class="n">18.9</td><td class="n">19.7</td><td class="n">18.5–22.3</td><td class="n">4 %</td></tr>
 <tr><td><span class="en">neutral pair</span><span class="zh">中性对</span></td><td class="n">1</td><td class="n">1.00</td><td class="n">0.89–1.13</td><td class="n">—</td></tr>
-<tr><td><span class="en">e-folding time, first · second mode</span><span class="zh">e倍时间，第一 · 第二模态</span></td><td class="n">4.39 · 9.13 d</td><td class="n">4.36 · 8.99 d</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td><span class="en">e-folding time, first · second mode</span><span class="zh">e倍时间，第一 · 第二模态</span></td><td class="n">4.39 · 9.13 d</td><td class="n">4.36 · 8.98 d</td><td class="n">—</td><td class="n">—</td></tr>
 </table></div>
 <p class="note en">The real orbit keeps the two unstable directions of the CR3BP, about 5 % stronger. The leading mode grows 21-fold per half revolution and doubles every 3.0 days: a 1 mm/s velocity error at an apex is 9.5 km at the next apex and 131 km after a revolution.</p>
 <p class="note zh">真实轨道保留了CR3BP中的两个不稳定方向，强度约高5%。主模态每半圈增长21倍、每3.0天翻倍：顶点处1 mm/s的速度误差在下一个顶点变为9.5公里，一圈后为131公里。</p>
@@ -342,35 +344,37 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <h3><span class="en">With no burns</span><span class="zh">不再机动</span></h3>
 <div class="tbl"><table>
 <tr><th><span class="en">start of the ballistic run</span><span class="zh">无机动积分的起点</span></th><th class="n"><span class="en">runs</span><span class="zh">样本数</span></th><th class="n"><span class="en">2 passes</span><span class="zh">2次</span></th><th class="n"><span class="en">3</span><span class="zh">3次</span></th><th class="n"><span class="en">4</span><span class="zh">4次</span></th><th class="n"><span class="en">5</span><span class="zh">5次</span></th><th class="n"><span class="en">days the passes continue</span><span class="zh">过月背持续天数</span></th></tr>
-<tr><td><span class="en">each apex of the 2026 track</span><span class="zh">2026年轨迹的各顶点</span></td><td class="n">25</td><td class="n">6</td><td class="n">12</td><td class="n">6</td><td class="n">1</td><td class="n"><span class="en">median 34 (19.5–61)</span><span class="zh">中位数34（19.5–61）</span></td></tr>
-<tr><td><span class="en">clones of the Nov 22–25 orbit</span><span class="zh">11月22–25日轨道的克隆</span></td><td class="n">300</td><td class="n">150</td><td class="n">141</td><td class="n">9</td><td class="n">0</td><td class="n"><span class="en">median 22 (5–95 %: 16–29)</span><span class="zh">中位数22（5–95%：16–29）</span></td></tr>
+<tr><td><span class="en">each apex of the 2026 track</span><span class="zh">2026年轨迹的各顶点</span></td><td class="n">25</td><td class="n">5</td><td class="n">12</td><td class="n">7</td><td class="n">1</td><td class="n"><span class="en">median 34 (19.6–61)</span><span class="zh">中位数34（19.6–61）</span></td></tr>
+<tr><td><span class="en">clones of the Nov 22–30 orbit</span><span class="zh">11月22–30日轨道的克隆</span></td><td class="n">300</td><td class="n">0</td><td class="n">297</td><td class="n">3</td><td class="n">0</td><td class="n"><span class="en">median 29.4 (5–95 %: 29.4–29.4)</span><span class="zh">中位数29.4（5–95%：29.4–29.4）</span></td></tr>
 </table></div>
+<p class="note en">All 300 clones of the Nov 22–30 orbit keep three passes, those of Nov 26, Dec 9 and Dec 23 (29.4 days), and 297 of them miss the fourth. The earlier version of this page started from the Nov 22–25 orbit, whose uncertainty was 8 times larger, and its clones kept two to three passes. <span class="tag tw">this work</span></p>
+<p class="note zh">11月22–30日轨道的300个克隆全部保持三次过月背，即11月26日、12月9日和12月23日（29.4天），其中297个错过第四次。本页此前的版本从11月22–25日的轨道出发，其不确定度是现在的8倍，克隆只能保持二至三次。<span class="tag tw">本工作</span></p>
 <div class="tbl"><table>
 <tr><th><span class="en">outcome after 4 years, 400 clones</span><span class="zh">四年后的归宿（400个克隆）</span></th><th class="n"><span class="en">clones</span><span class="zh">个数</span></th><th class="n"><span class="en">share</span><span class="zh">比例</span></th><th class="n"><span class="en">95 % interval</span><span class="zh">95%区间</span></th><th class="n"><span class="en">first</span><span class="zh">最早</span></th><th class="n"><span class="en">median time</span><span class="zh">时间中位数</span></th></tr>
-<tr><td><span class="en">still in Earth–Moon space</span><span class="zh">仍在地月空间</span></td><td class="n">234</td><td class="n">58.5 %</td><td class="n">53.6–63.2 %</td><td class="n">—</td><td class="n">—</td></tr>
-<tr><td><span class="en">escaped to heliocentric orbit</span><span class="zh">逃逸到日心轨道</span></td><td class="n">139</td><td class="n">34.8 %</td><td class="n">30.2–39.5 %</td><td class="n">136 d</td><td class="n">2.2 yr</td></tr>
-<tr><td><span class="en">re-entered at Earth</span><span class="zh">再入地球</span></td><td class="n">22</td><td class="n">5.5 %</td><td class="n">3.7–8.2 %</td><td class="n">117 d</td><td class="n">1.3 yr</td></tr>
-<tr><td><span class="en">hit the Moon</span><span class="zh">撞月</span></td><td class="n">5</td><td class="n">1.3 %</td><td class="n">0.5–2.9 %</td><td class="n">111 d</td><td class="n">0.8 yr</td></tr>
+<tr><td><span class="en">still in Earth–Moon space</span><span class="zh">仍在地月空间</span></td><td class="n">229</td><td class="n">57.3 %</td><td class="n">52.4–62.0 %</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td><span class="en">escaped to heliocentric orbit</span><span class="zh">逃逸到日心轨道</span></td><td class="n">165</td><td class="n">41.3 %</td><td class="n">36.5–46.1 %</td><td class="n">262 d</td><td class="n">2.3 yr</td></tr>
+<tr><td><span class="en">re-entered at Earth</span><span class="zh">再入地球</span></td><td class="n">6</td><td class="n">1.5 %</td><td class="n">0.7–3.2 %</td><td class="n">550 d</td><td class="n">2.2 yr</td></tr>
+<tr><td><span class="en">hit the Moon</span><span class="zh">撞月</span></td><td class="n">0</td><td class="n">0 %</td><td class="n">&lt; 1.0 %</td><td class="n">—</td><td class="n">—</td></tr>
 </table></div>
-<p class="note en">After one year 5 % of the clones have left Earth–Moon space or hit a body; after two years 20 %, after three 32 % and after four 42 %. The regime is chaotic: these are statistics, not predictions, and the two small classes rest on 22 and 5 clones. <span class="tag tw">this work</span></p>
-<p class="note zh">克隆离开地月空间或撞上天体的比例：一年后5%，两年后20%，三年后32%，四年后42%。这是混沌区域，以上是统计结果而非预报；两个小类分别只有22个和5个克隆。<span class="tag tw">本工作</span></p>
+<p class="note en">After one year 0.5 % of the clones have left Earth–Moon space or hit a body; after two years 13 %, after three 31 % and after four 43 %. The regime is chaotic: these are statistics, not predictions. Re-entry rests on 6 clones, and no clone hit the Moon. The shares of the rare outcomes depend on the starting cloud: the earlier version, from an orbit known eight times less well, had 35 % escapes, 5.5 % re-entries, 1.3 % lunar impacts and 58 % still in Earth–Moon space, with the first losses after four months. <span class="tag tw">this work</span></p>
+<p class="note zh">克隆离开地月空间或撞上天体的比例：一年后0.5%，两年后13%，三年后31%，四年后43%。这是混沌区域，以上是统计结果而非预报；再入地球只有6个克隆，没有克隆撞月。少见结局所占的比例取决于初始克隆云：此前的版本从一条精度差8倍的轨道出发，得到的是逃逸35%、再入5.5%、撞月1.3%、仍在地月空间58%，最早的损失出现在四个月后。<span class="tag tw">本工作</span></p>
 </section>
 
 <!-- ============================================================ 8 sk -->
 <section id="sk">
 <h2><span class="num">8</span><span class="en">Station-keeping</span><span class="zh">轨道维持</span></h2>
-<div class="claim sun"><p class="en"><b>A natural orbit exists right next to the track.</b> With the real Sun, Moon and radiation pressure included, there is a trajectory with <b>no burns at all</b> that stays within 71 km (median), 149 km (90 %) and 270 km (maximum) of the flown track for 322 days. The perturbations deform the CR3BP orbit; they do not destroy it. The burns therefore pay for <b>errors</b>: orbit-determination error, burn-execution error and unmodelled forces, each amplified 21-fold per half revolution. <span class="tag tw">this work</span></p><p class="zh"><b>紧邻实际轨迹存在一条自然轨道。</b>在包含真实太阳、月球和光压的模型中，存在一条<b>完全无需机动</b>的轨迹，322天内与实际轨迹的距离中位数71公里、90%分位149公里、最大270公里。摄动只是使CR3BP轨道变形，而没有破坏它。因此机动付出的是<b>误差</b>的代价：定轨误差、机动执行误差和未建模力，每半圈放大21倍。<span class="tag tw">本工作</span></p></div>
+<div class="claim sun"><p class="en"><b>A natural orbit exists right next to the track.</b> With the real Sun, Moon and radiation pressure included, there is a trajectory with <b>no burns at all</b> that stays within 72 km (median), 158 km (90 %) and 274 km (maximum) of the flown track for 334 days. The perturbations deform the CR3BP orbit; they do not destroy it. The burns therefore pay for <b>errors</b>: orbit-determination error, burn-execution error and unmodelled forces, each amplified 21-fold per half revolution. <span class="tag tw">this work</span></p><p class="zh"><b>紧邻实际轨迹存在一条自然轨道。</b>在包含真实太阳、月球和光压的模型中，存在一条<b>完全无需机动</b>的轨迹，334天内与实际轨迹的距离中位数72公里、90%分位158公里、最大274公里。摄动只是使CR3BP轨道变形，而没有破坏它。因此机动付出的是<b>误差</b>的代价：定轨误差、机动执行误差和未建模力，每半圈放大21倍。<span class="tag tw">本工作</span></p></div>
 <p class="en">A linear Monte Carlo about that natural orbit (400 trials per case) gives the yearly cost against navigation error and burn cadence. The error budget is assumed, not known. <span class="tag tw">this work</span></p>
 <p class="zh">围绕这条自然轨道做线性蒙特卡洛模拟（每种情形400次），得到每年代价与导航误差、机动间隔的关系。误差预算为假设值，并非已知。<span class="tag tw">本工作</span></p>
 <div class="tbl"><table>
 <tr><th><span class="en">burn every</span><span class="zh">机动间隔</span></th><th class="n">0.1 km · 1 mm/s</th><th class="n">1 km · 3 mm/s</th><th class="n">3 km · 10 mm/s</th><th class="n">10 km · 30 mm/s</th><th class="n">30 km · 100 mm/s</th></tr>
-<tr><td>3.4 d (109/yr)</td><td class="n">1.3</td><td class="n">2.3</td><td class="n">6.0</td><td class="n">18.8</td><td class="n">58.7</td></tr>
-<tr><td>6.7 d (54/yr)</td><td class="n">1.7</td><td class="n">2.6</td><td class="n">6.5</td><td class="n">20.0</td><td class="n">62.6</td></tr>
-<tr class="hl"><td>13.4 d (27/yr)</td><td class="n">4.3</td><td class="n">6.3</td><td class="n">15.2</td><td class="n">46.4</td><td class="n">142</td></tr>
+<tr><td>3.4 d (109/yr)</td><td class="n">1.3</td><td class="n">2.3</td><td class="n">6.0</td><td class="n">18.8</td><td class="n">59.0</td></tr>
+<tr><td>6.7 d (55/yr)</td><td class="n">1.7</td><td class="n">2.6</td><td class="n">6.5</td><td class="n">20.1</td><td class="n">63.0</td></tr>
+<tr class="hl"><td>13.4 d (27/yr)</td><td class="n">4.5</td><td class="n">6.4</td><td class="n">15.4</td><td class="n">48.0</td><td class="n">145</td></tr>
 <tr><td>26.8 d (14/yr)</td><td class="n" colspan="5"><span class="en">fails: more than 95 % of trials diverge at every accuracy</span><span class="zh">失败：任何精度下均有95%以上的试验发散</span></td></tr>
 </table></div>
-<p class="note en">Median Δv in m/s per year against navigation error (position · velocity, 1σ per axis). For the highlighted case of 13.4 days and 1 km · 3 mm/s the 90th percentile is 8.0 m/s per year, in 27 burns of median 0.23 m/s. The reconstructed history of Chang'e 6, 5.0 m/s per year in 20 burns of mean 0.23 m/s, matches a correction about once per half revolution with velocity knowledge of a few mm/s. One burn per revolution cannot hold this orbit.</p>
-<p class="note zh">表中为每年Δv的中位数（m/s），列为导航误差（位置 · 速度，每轴1σ）。高亮的情形（13.4天、1 km · 3 mm/s）90%分位为每年8.0 m/s，共27次机动、中位数0.23 m/s。嫦娥六号的重建结果为每年5.0 m/s、20次、平均0.23 m/s，对应约每半圈修正一次、速度已知精度为几mm/s。每圈只机动一次无法维持这条轨道。</p>
+<p class="note en">Median Δv in m/s per year against navigation error (position · velocity, 1σ per axis). For the highlighted case of 13.4 days and 1 km · 3 mm/s the 90th percentile is 8.5 m/s per year, in 27 burns of median 0.24 m/s. The reconstructed history of Chang'e 6, 5.0 m/s per year in 20 burns of mean 0.23 m/s, matches a correction about once per half revolution with velocity knowledge of a few mm/s. One burn per revolution cannot hold this orbit.</p>
+<p class="note zh">表中为每年Δv的中位数（m/s），列为导航误差（位置 · 速度，每轴1σ）。高亮的情形（13.4天、1 km · 3 mm/s）90%分位为每年8.5 m/s，共27次机动、中位数0.24 m/s。嫦娥六号的重建结果为每年5.0 m/s、20次、平均0.23 m/s，对应约每半圈修正一次、速度已知精度为几mm/s。每圈只机动一次无法维持这条轨道。</p>
 <div class="tbl"><table>
 <tr><th><span class="en">mission · orbit</span><span class="zh">任务 · 轨道</span></th><th class="n"><span class="en">e-fold</span><span class="zh">e倍时间</span></th><th class="n"><span class="en">typical burn</span><span class="zh">典型机动</span></th><th class="n"><span class="en">spacing</span><span class="zh">间隔</span></th><th class="n"><span class="en">Δv / yr</span><span class="zh">年Δv</span></th></tr>
 <tr><td>ARTEMIS P1/P2 · L2/L1 Lissajous <a href="https://artemis.igpp.ucla.edu/pubs/2011_nonrefereed/AAS_11-515.pdf">[1]</a></td><td class="n">~2–3 d</td><td class="n">7–14 cm/s</td><td class="n">~8 d</td><td class="n">5.1–7.4 m/s</td></tr>
@@ -385,8 +389,8 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <!-- ============================================================ 9 precession -->
 <section id="precession">
 <h2><span class="num">9</span><span class="en">Orbit-plane precession and forecast</span><span class="zh">轨道面进动与预报</span></h2>
-<p class="en">The equatorial inclination fell from 84.1° in late February to 62.4° in late November 2026. <b>Measured against the Moon's orbit plane, nothing declines</b>: the inclination stays at 55.6° (54.6–56.5°) all year. The orbit plane precesses on a cone about the Moon's orbit pole, which itself stood 28° from the Earth's pole. In February the two tilts added; since then they have been turning out of alignment. <span class="tag tw">this work</span></p>
-<p class="zh">赤道倾角从2026年2月下旬的84.1°降到11月下旬的62.4°。<b>但若以月球轨道面为参考，什么都没有下降</b>：倾角全年保持在55.6°（54.6–56.5°）。轨道面沿一个圆锥绕月球轨道极进动，而月球轨道极本身距地球自转极28°。2月时两个倾角恰好相加，此后逐渐错开。<span class="tag tw">本工作</span></p>
+<p class="en">The equatorial inclination fell from 84.1° in late February to 62.4° in late November 2026 (60.4° predicted for Dec 12). <b>Measured against the Moon's orbit plane, nothing declines</b>: the inclination stays at 55.6° (54.6–56.5°) all year. The orbit plane precesses on a cone about the Moon's orbit pole, which itself stood 28° from the Earth's pole. In February the two tilts added; since then they have been turning out of alignment. <span class="tag tw">this work</span></p>
+<p class="zh">赤道倾角从2026年2月下旬的84.1°降到11月下旬的62.4°（预报12月12日为60.4°）。<b>但若以月球轨道面为参考，什么都没有下降</b>：倾角全年保持在55.6°（54.6–56.5°）。轨道面沿一个圆锥绕月球轨道极进动，而月球轨道极本身距地球自转极28°。2月时两个倾角恰好相加，此后逐渐错开。<span class="tag tw">本工作</span></p>
 <p class="en">A model with a fixed 55.6° to the Moon's orbit pole and a crossing on the Earth–Moon line every 13.41 days reproduces the 2026 orbit pole to 0.65° rms (1.0° maximum). Carried forward, it forecasts the equatorial inclination if the orbit is held: about 41° in mid-2027, <b>a minimum near 29° around December 2027</b>, and back up to about 79° in early 2030. A deliberate change of the orbit, or the end of maintenance, would break the forecast. <span class="tag tw">this work</span></p>
 <p class="zh">取相对月球轨道极固定的55.6°、每13.41天在地月连线上穿越一次，这个模型复现2026年轨道极方向的均方根误差为0.65°（最大1.0°）。向后外推，可预报轨道保持不变时的赤道倾角：2027年中期约41°，<b>2027年12月前后达到约29°的最低点</b>，2030年初回升到约79°。若操控方有意改变轨道或停止维持，预报就会失效。<span class="tag tw">本工作</span></p>
 <figure class="fig"><a href="../plots/12_plane_precession.png"><img src="{{IMG:12_plane_precession}}" alt="Orbit plane precession and forecast" loading="lazy"></a>
@@ -397,8 +401,8 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <section id="ops">
 <h2><span class="num">10</span><span class="en">What operating here means</span><span class="zh">在此轨道运行意味着什么</span></h2>
 <ul>
-<li class="en"><b>No passive safe state.</b> A month without control ends the mission orbit, and over years the outcome includes Earth re-entry and lunar impact at the per-cent level. Leaving must be planned. <span class="tag inf">inference</span></li>
-<li class="zh"><b>没有被动安全状态。</b>一个月不控，任务轨道即告终结；数年内的归宿包括百分之几量级的再入地球和撞月。离轨必须事先规划。<span class="tag inf">推断</span></li>
+<li class="en"><b>No passive safe state.</b> A month without control ends the mission orbit, and over years the outcome includes Earth re-entry at the per-cent level and, in some clone sets, lunar impact. Leaving must be planned. <span class="tag inf">inference</span></li>
+<li class="zh"><b>没有被动安全状态。</b>一个月不控，任务轨道即告终结；数年内的归宿包括百分之几量级的再入地球，在部分克隆样本中还有撞月。离轨必须事先规划。<span class="tag inf">推断</span></li>
 <li class="en"><b>Every pass is an occultation.</b> At each of the 25 passes the orbiter was hidden from every point on Earth for 33–42 minutes. The blackout is built into the family and falls where the Moon acts most strongly. <span class="tag tw">this work</span></li>
 <li class="zh"><b>每次过月背都是一次掩星。</b>25次过月背中，轨道器每次对地球上所有地点都不可见33–42分钟。这种中断是该轨道族固有的，而且恰好发生在月球作用最强之处。<span class="tag tw">本工作</span></li>
 <li class="en"><b>Propellant is cheap; navigation is the price.</b> At 5 m/s per year any plausible propellant remainder lasts many years. What costs is a velocity solution good to a few mm/s and a burn every two weeks, indefinitely. <span class="tag inf">inference</span></li>
@@ -410,14 +414,46 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 </ul>
 </section>
 
-<!-- ============================================================ 11 learned -->
+<!-- ============================================================ 11 anniversary -->
+<section id="anniv">
+<h2><span class="num">11</span><span class="en">One year after the flyby (update of 2026 Dec 9)</span><span class="zh">飞掠一周年（2026年12月9日更新）</span></h2>
+<p class="note en">Added 2026-12-09. Everything in this section is this project's own. <span class="tag tw">this work</span></p>
+<p class="note zh">2026年12月9日补充。本节内容均为本项目自己的结果。<span class="tag tw">本工作</span></p>
+<ul>
+<li class="en"><b>No burn across the Nov 26 pass.</b> Four new positions on 2026 Nov 30 are the first after the pass of Nov 26. The orbit fitted to Nov 22–25 alone predicted them 33″ off, inside its own forecast spread, so there was no burn between Nov 25 and Nov 30. One ballistic orbit now fits Nov 22–30 through the pass: 54 of 55 positions at 0.44″ rms. The state is known 8 times better than before, to 0.5–1.3 km and 2–9 mm/s. <span class="tag tw">this work</span></li>
+<li class="zh"><b>11月26日过月背前后没有机动。</b>2026年11月30日新增的4个位置，是11月26日过月背之后的首批观测。仅用11月22–25日数据拟合的轨道对它们的预报偏差为33″，在该轨道自身的预报散布范围之内，因此11月25日至30日之间没有机动。现在用一条弹道轨道即可贯穿这次过月背、拟合11月22–30日的数据：55个位置中的54个，残差均方根0.44″。状态的精度提高到此前的8倍，达到0.5–1.3公里和2–9 mm/s。<span class="tag tw">本工作</span></li>
+<li class="en"><b>Radiation pressure, measured in one window.</b> With the longer arc the area-to-mass ratio for radiation pressure can be fitted in a single window: 0.0144 ± 0.0044 m²/kg, the same as the single value fitted to the whole year. The year's reconstruction hardly changes: 193 positions, the same 20 burns, 4.63 m/s in total. <span class="tag tw">this work</span></li>
+<li class="zh"><b>在单个窗口内测出光压。</b>弧段变长后，光压面质比可以在单个窗口内拟合：0.0144 ± 0.0044 m²/kg，与全年只用一个值拟合的结果相同。全年的重建几乎不变：193个位置，仍是那20次机动，总量4.63 m/s。<span class="tag tw">本工作</span></li>
+</ul>
+<p class="en">The forecast, with no burn after the last observation: <span class="tag tw">this work</span></p>
+<p class="zh">最后一次观测之后不再机动时的预报：<span class="tag tw">本工作</span></p>
+<div class="tbl"><table>
+<tr><th><span class="en">when (UTC)</span><span class="zh">时间（UTC）</span></th><th><span class="en">event</span><span class="zh">事件</span></th><th><span class="en">forecast</span><span class="zh">预报</span></th></tr>
+<tr><td>2026 Dec 9, 16:24–16:28</td><td><span class="en">pass 26 behind the Moon</span><span class="zh">第26次过月背</span></td><td><span class="en">37,800–37,900 km behind the Moon</span><span class="zh">月球背后37,800–37,900公里</span></td></tr>
+<tr class="hl"><td>2026 Dec 12, 19:27</td><td><span class="en">one year after the flyby</span><span class="zh">飞掠一周年</span></td><td><span class="en">417,200 km from the Earth, 235,400 km from the Moon; good to about 1′ on the sky</span><span class="zh">距地球417,200公里，距月球235,400公里；天球位置精度约1′</span></td></tr>
+<tr><td>2026 Dec 23, 08:58</td><td><span class="en">pass 27, if no burn is made</span><span class="zh">第27次过月背（若不机动）</span></td><td><span class="en">34,200 km behind the Moon</span><span class="zh">月球背后34,200公里</span></td></tr>
+<tr><td>2027 Jan 5</td><td><span class="en">the pattern is lost, if no burn is made</span><span class="zh">轨道形态消失（若不机动）</span></td><td><span class="en">75,000 km from the Moon</span><span class="zh">距月球75,000公里</span></td></tr>
+</table></div>
+<ul>
+<li class="en"><b>The testable statement.</b> Without a burn the passes continue through Dec 23, and the pattern is lost by early January. If the orbit is being held, a correction of a few decimetres per second therefore has to come by about the Dec 23 pass. <span class="tag tw">this work</span></li>
+<li class="zh"><b>可以检验的论断。</b>若不机动，过月背可以持续到12月23日，到1月初轨道形态即告消失。因此，如果轨道仍在维持，最迟在12月23日过月背前后就必须有一次每秒几分米的修正。<span class="tag tw">本工作</span></li>
+<li class="en"><b>The year in numbers, 2025 Dec 12 – 2026 Dec 12.</b> 13½ revolutions of the figure-eight. 27 passes behind the Moon since the flyby: one at 43,500 km on 2025 Dec 27, 25 at 33,100–37,300 km, and one predicted. 199 positions from 27 observatory codes since the flyby. About 10.1 m/s of reconstructed Δv since the flyby: 5.3 + 0.14 m/s in December 2025, then 4.63 m/s in 20 burns. <span class="tag tw">this work</span></li>
+<li class="zh"><b>一年的数字（2025年12月12日–2026年12月12日）。</b>"8"字形共13½圈。飞掠以来过月背27次：2025年12月27日一次，距离43,500公里；25次在33,100–37,300公里；另有一次为预报。飞掠以来共199个位置，来自27个天文台代码。飞掠以来重建的Δv约10.1 m/s：2025年12月的5.3 + 0.14 m/s，加上此后20次机动的4.63 m/s。<span class="tag tw">本工作</span></li>
+</ul>
+<p class="note en">The positions were measured by the asteroid-observing community and reported through the Minor Planet Center. The orbit is this study's own fit, not an official release.</p>
+<p class="note zh">这些位置由小行星观测界测得，并通过小行星中心（Minor Planet Center）上报。轨道是本研究自己的拟合结果，并非官方发布。</p>
+<figure class="fig"><video class="en" controls preload="none" src="../plots/CE6_anniversary_2026.mp4"></video><video class="zh" controls preload="none" src="../plots/CE6_anniversary_2026_en-zh.mp4"></video>
+<figcaption><span class="en">Video · One year after the flyby (4.8 minutes). It starts in the inertial frame with the flyby, turns the view with the Moon so that the loop folds into the figure-eight, shows why it is an 8 (two motions; the 8 on the sky around the Moon, also at true scale on a night sky from 40° N; the Sun, a BeiDou IGSO satellite and Chang'e 6 folding from tilted circles into 8s together), grows the vertical Lyapunov family out of L2 to Chang'e 6's member, and ends on 2026 Dec 12. Files: <a href="../plots/CE6_anniversary_2026.mp4">English subtitles</a> · <a href="../plots/CE6_anniversary_2026_en-zh.mp4">English + Chinese subtitles</a></span><span class="zh">视频 · 飞掠一周年（4.8分钟）。影片从惯性系中的飞掠开始，随后让视角随月球一起转动，轨迹由此折叠成"8"字形；接着说明它为什么是"8"字（两种运动叠加；从地球看它在月球周围天空中画出的"8"字，并按真实比例画在北纬40°的夜空中；太阳、北斗IGSO卫星和嫦娥六号三个倾斜的圆同时折叠成"8"字），再让垂直李雅普诺夫轨道族从L2逐渐长大到嫦娥六号所在的成员，最后结束于2026年12月12日。文件：<a href="../plots/CE6_anniversary_2026.mp4">英文字幕</a> · <a href="../plots/CE6_anniversary_2026_en-zh.mp4">中英文字幕</a></span></figcaption></figure>
+</section>
+
+<!-- ============================================================ 12 learned -->
 <section id="learned">
-<h2><span class="num">11</span><span class="en">What 2026 taught; open questions</span><span class="zh">2026年的收获与待解问题</span></h2>
+<h2><span class="num">12</span><span class="en">What 2026 taught; open questions</span><span class="zh">2026年的收获与待解问题</span></h2>
 <p class="en">A year of flight turned a row of a family table into a measured orbit. Each result below is this project's own and rests on the reconstructed track. <span class="tag tw">this work</span></p>
 <p class="zh">一年的飞行把轨道族数值表中的一行变成了一条经过实测的轨道。以下各项都是本项目自己的结果，均以重建轨迹为依据。<span class="tag tw">本工作</span></p>
 <ul>
-<li class="en"><b>The family table holds in the real solar system.</b> Before 2026 no published study had put a vertical orbit this large into a model with the Sun, so it was not known whether the CR3BP numbers would survive. They do. Growth factors measured along the real track have medians 5 % above the CR3BP values, and an orbit with no burns stays within 270 km of the track for 322 days. The Sun, the Moon's eccentricity and radiation pressure bend the periodic orbit into a bounded one that does not repeat exactly; they do not break it. A table computed for the CR3BP is therefore a reliable design guide at an amplitude of 310,000 km.</li>
-<li class="zh"><b>轨道族的数值表在真实太阳系中依然成立。</b>2026年以前，没有任何已发表的研究把如此大的垂直轨道放进含太阳的模型，因此并不清楚CR3BP的数值能否保持。结果是能够保持：沿真实轨迹测得的增长倍数，中位数只比CR3BP值高5%；一条无机动的轨道在322天内与实际轨迹相距不超过270公里。太阳、月球轨道偏心率和光压只是把周期轨道变形为一条有界但不严格重复的轨道，并没有破坏它。因此，按CR3BP算出的数值表在31万公里振幅下仍是可靠的设计依据。</li>
+<li class="en"><b>The family table holds in the real solar system.</b> Before 2026 no published study had put a vertical orbit this large into a model with the Sun, so it was not known whether the CR3BP numbers would survive. They do. Growth factors measured along the real track have medians 5 % above the CR3BP values, and an orbit with no burns stays within about 270 km of the track for 334 days. The Sun, the Moon's eccentricity and radiation pressure bend the periodic orbit into a bounded one that does not repeat exactly; they do not break it. A table computed for the CR3BP is therefore a reliable design guide at an amplitude of 310,000 km.</li>
+<li class="zh"><b>轨道族的数值表在真实太阳系中依然成立。</b>2026年以前，没有任何已发表的研究把如此大的垂直轨道放进含太阳的模型，因此并不清楚CR3BP的数值能否保持。结果是能够保持：沿真实轨迹测得的增长倍数，中位数只比CR3BP值高5%；一条无机动的轨道在334天内与实际轨迹相距不超过约270公里。太阳、月球轨道偏心率和光压只是把周期轨道变形为一条有界但不严格重复的轨道，并没有破坏它。因此，按CR3BP算出的数值表在31万公里振幅下仍是可靠的设计依据。</li>
 <li class="en"><b>The orbit follows the Moon's true position, not its mean motion.</b> In kilometres the pass distance alternates between about 34,000 and 37,000 km. Divided by the Earth–Moon distance at the same instant, it is constant at 0.0920 ± 0.0017. The time between passes alternated between about 14.3 and 12.5 days early in the year and settled at 13.4 days by November. One number explains every interval to 48 minutes rms: the time the Moon takes to advance 176.4° along its ellipse. The orbit breathes with the Moon's distance and speed, and its pattern drifts with a beat of about 1,010 days against the Moon's perigee cycle.</li>
 <li class="zh"><b>轨道跟随的是月球的真实位置，而不是平均运动。</b>以公里计，穿越距离在约3.4万和3.7万公里之间交替变化；除以同一时刻的地月距离后，则恒为0.0920 ± 0.0017。过月背的间隔年初在约14.3天和12.5天之间交替，到11月收敛为13.4天。只用一个数就能把所有间隔解释到48分钟（均方根）以内，即月球沿其椭圆轨道前进176.4°所需的时间。轨道随月球的距离和速度一起"呼吸"，其形态相对月球近地点周期以约1,010天的拍周期缓慢漂移。</li>
 <li class="en"><b>The Sun leaves a 146-day signature.</b> The Jacobi constant swings by ±0.025. The orbit's line of nodes turns once relative to the Sun in about 290 days, and the solar tide acts twice per turn, which gives 146 days. The swing equals a shift of 1–2° in inclination along the family, so the Sun keeps pushing the spacecraft between neighbouring members. The natural orbit absorbs this with no burns. It also sets a detection floor: a deliberate change of the orbit has to exceed the swing before an outside observer can see it.</li>
@@ -435,8 +471,8 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <ul>
 <li class="en"><b>The real burn log.</b> The operators' burns, reference orbit, navigation accuracy and cadence are unknown. Radio tracking data or an official paper would settle them. Either would also turn this reconstruction into a calibrated test of how well burns can be recovered from angles alone.</li>
 <li class="zh"><b>真实的机动记录。</b>操控方的实际机动、参考轨道、导航精度和机动频度都不得而知。射电跟踪数据或官方论文即可解答，并且能把本重建变成一次标定检验：仅凭角度观测究竟能把机动恢复到什么程度。</li>
-<li class="en"><b>Burns or radiation pressure?</b> An error of 10–30 % in the radiation-pressure coefficient, acting for two weeks, can mimic a burn of about 0.1 m/s. This is the main weakness of the present burn count. The test is to fit the coefficient separately in each segment and see which burns remain.</li>
-<li class="zh"><b>是机动还是光压？</b>光压系数10–30%的误差作用两周，就足以模拟出约0.1 m/s的机动，这是目前机动次数统计的主要弱点。检验办法是逐段单独拟合光压系数，看哪些机动依然存在。</li>
+<li class="en"><b>Burns or radiation pressure?</b> An error of 10–30 % in the radiation-pressure coefficient, acting for two weeks, can mimic a burn of about 0.1 m/s. This is the main weakness of the present burn count. The test is to fit the coefficient separately in each segment and see which burns remain. A first check is in <a href="#anniv">section 11</a>: fitted to the Nov 22–30 window alone, the coefficient equals the year's value.</li>
+<li class="zh"><b>是机动还是光压？</b>光压系数10–30%的误差作用两周，就足以模拟出约0.1 m/s的机动，这是目前机动次数统计的主要弱点。检验办法是逐段单独拟合光压系数，看哪些机动依然存在。第一次这样的检验见<a href="#anniv">第11节</a>：单独用11月22–30日窗口拟合出的系数与全年值相同。</li>
 <li class="en"><b>The slow dynamics.</b> Three predictions can be checked as data accumulate: an equatorial inclination near 41° in mid-2027 and near 29° at the end of 2027; a repeat of the 146-day swing of the Jacobi constant; and the return of the alternating pass intervals as the 1,010-day beat advances. A miss on any of them would mean the orbit was changed or is no longer maintained.</li>
 <li class="zh"><b>慢变动力学。</b>随着数据积累，有三项预测可以检验：赤道倾角在2027年中期约41°、2027年底约29°；雅可比常数146天的摆动再次出现；随着1,010天拍周期的推进，过月背间隔重新出现交替。任何一项不符，都意味着轨道已被改变或不再维持。</li>
 <li class="en"><b>Occultation timing.</b> Every pass hides the spacecraft behind the Moon for 33–42 minutes. Timing the loss and return of its radio signal would fix the orbit at its most sensitive point, more sharply than optical positions taken days away from the pass.</li>
@@ -448,9 +484,9 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 </ul>
 </section>
 
-<!-- ============================================================ 12 methods -->
+<!-- ============================================================ 13 methods -->
 <section id="methods">
-<h2><span class="num">12</span><span class="en">Methods and caveats</span><span class="zh">方法与局限</span></h2>
+<h2><span class="num">13</span><span class="en">Methods and caveats</span><span class="zh">方法与局限</span></h2>
 <p class="en"><b>Data.</b> Optical positions from public survey reports, from archived survey images measured in this project against Gaia, and from one dedicated station.</p>
 <p class="zh"><b>数据。</b>光学位置来自公开的巡天报告、本项目以Gaia为参考从存档巡天图像中测得的位置，以及一个专门测站。</p>
 <p class="en"><b>Models.</b> Window orbits were fitted with all planets as perturbers. The year was reconstructed by multiple shooting with a minimum burn size. The family was computed by numerical continuation in the circular restricted three-body problem. Growth factors, the natural orbit, the station-keeping Monte Carlo and the clone runs use an Earth–Moon–Sun model with radiation pressure and the JPL DE440 ephemeris.</p>
@@ -459,9 +495,9 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 <p class="zh"><b>局限。</b>"实际轨迹"是重建结果：在长达九周的观测空档中，只受动力学和"机动少而小"这一偏好的约束；机动时刻只能确定到数天以内。轨道维持仿真为线性模型，误差预算为假设值。再入与撞月的克隆统计样本很小。没有找到更早的垂直轨道飞行证据并不等于证明其不存在。</p>
 </section>
 
-<!-- ============================================================ 13 refs -->
+<!-- ============================================================ 14 refs -->
 <section id="refs" class="refs">
-<h2><span class="num">13</span><span class="en">References</span><span class="zh">参考文献</span></h2>
+<h2><span class="num">14</span><span class="en">References</span><span class="zh">参考文献</span></h2>
 <h3><span class="en">The family</span><span class="zh">轨道族</span></h3>
 <ul>
 <li>Doedel et al. 2007, Elemental periodic orbits associated with the libration points in the CR3BP, IJBC 17(8) — <a href="https://doi.org/10.1142/S0218127407018671">doi</a></li>

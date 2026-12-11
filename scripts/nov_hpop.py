@@ -1,18 +1,19 @@
 #!/usr/bin/env python
 """Independent check and refit of the November orbit with HPOP.
 
-1. Reads the adopted fo solution (orbits/2026-11-22_to_11-25/best/elements.txt, geocentric state at
-   2026 Nov 24.0 TT) and the same 51 obs and weights as scripts/novfit.py.
+1. Reads the adopted fo solution (orbits/2026-11-22_to_11-30/best/elements.txt, geocentric state at
+   2026 Nov 24.0 TT) and the same 55 obs and weights as scripts/novfit.py.
 2. Residuals of that state propagated by HPOP (Earth + Moon + Sun, DE440s, astrometric
    topocentric RA/Dec). Compare with fo's own residuals.
 3. 6-parameter least-squares refit with HPOP (gravity only, same outlier as fo removed),
    covariance from (J^T W J)^-1, formal and scaled by the reduced chi^2.
-4. Blind test: the NEOCP-only fo state predicts the P13 nights.
+4. Blind tests: the NEOCP-only fo state predicts the P13 nights; the Nov 22-25 state predicts the
+   Nov 30 Z84 obs across the Nov 26 lunar pass.
 5. Lunar geometry: Moon distance along the adopted orbit, Oct 20 - Dec 31, and the
    lunar close approaches that bound the window this orbit is valid for.
 
 Writes checks/hpop_check.json and CE6_state_epoch2026-11-24.0TT.json (adopted state +
-covariance) in orbits/2026-11-22_to_11-25/. Paths: scripts/nov_paths.py.
+covariance) in orbits/2026-11-22_to_11-30/. Paths: scripts/nov_paths.py.
 """
 import json, math, os, re, sys
 from pathlib import Path
@@ -202,6 +203,17 @@ def main():
     for b in blind:
         print(f"  {b[0]}  ({b[1]:+.1f}, {b[2]:+.1f})\"  max {b[3]:.1f}\"")
 
+    # --- 4b. blind test across the Nov 26 lunar pass: the Nov 22-25 orbit (51 obs) predicts the Nov 30 Z84 obs
+    x_pre, _ = fo_state(fit_dir("pre30") / "elements.txt")
+    dra_p, dde_p = M.resid(x_pre)
+    k30 = [i for i, o in enumerate(obs) if o["stn"] == "Z84"]
+    blind30 = dict(mean_dra=float(dra_p[k30].mean()), mean_ddec=float(dde_p[k30].mean()),
+                   offset=float(np.hypot(dra_p[k30].mean(), dde_p[k30].mean())),
+                   pa_deg=float(np.degrees(np.arctan2(dra_p[k30].mean(), dde_p[k30].mean())) % 360),
+                   scatter=float(np.hypot(dra_p[k30] - dra_p[k30].mean(), dde_p[k30] - dde_p[k30].mean()).max()))
+    print(f"\nNov 22-25 orbit predicting Z84 Nov 30 (O-C): ({blind30['mean_dra']:+.1f}, {blind30['mean_ddec']:+.1f})\"  "
+          f"= {blind30['offset']:.1f}\" at PA {blind30['pa_deg']:.0f}, scatter {blind30['scatter']:.2f}\"")
+
     # --- 5. lunar geometry along the adopted orbit
     traj = hpop.propagate(x_hp, EPOCH_JDT, scale="tt", start="2026-10-01", end="2027-01-15", **FORCE)
     tt, st = traj.sample(1800.0)
@@ -230,17 +242,17 @@ def main():
         hpop_fit=dict(rms_per_coord=rms_h, chi2_dof=red, n_resid=int(nres),
                       state_minus_fo_km_kms=(sol.x * SCALE).tolist(), sigma_formal=sig.tolist()),
         kep_fo=kep_fo, kep_hpop=kep_hp, kep_sigma=ksig,
-        blind_neocp_to_p13=blind, moon_approaches=approaches, apsides=apsides,
+        blind_neocp_to_p13=blind, blind_nov22_25_to_z84_nov30=blind30, moon_approaches=approaches, apsides=apsides,
     )
     CHECKS.mkdir(parents=True, exist_ok=True)
     (CHECKS / "hpop_check.json").write_text(json.dumps(res, indent=1, default=float))
 
     state = dict(
         object="Chang'e 6 orbiter, 2024-083A = NORAD 59627 (NEOCP A11KcOp)",
-        arc="2026-11-22.375 to 2026-11-25.547 UTC; 51 obs (29 NEOCP, 22 P13), all used",
+        arc="2026-11-22.375 to 2026-11-30.216 UTC; 55 obs (33 NEOCP, 22 P13), 54 used; spans the Nov 26 lunar pass",
         epoch_jd_tt=EPOCH_JDT, epoch_iso_tt="2026-11-24T00:00:00 TT",
         frame="geocentric ICRF/J2000 equatorial", units="km, km/s",
-        source="fo (find_orb 1de55cc) fit orbits/2026-11-22_to_11-25/best; PERTURBERS=7fe (all planets + Moon), DE440, gravity only",
+        source="fo (find_orb 1de55cc) fit orbits/2026-11-22_to_11-30/best; PERTURBERS=7fe (all planets + Moon), DE440, gravity only",
         state_fo=x_fo.tolist(),
         state_hpop=x_hp.tolist(),
         covariance_hpop_formal=cov.tolist(),

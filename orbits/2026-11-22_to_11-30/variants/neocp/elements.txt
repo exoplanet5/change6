@@ -1,0 +1,30 @@
+Orbital elements:  A11KcOp
+   Perigee 2026 Nov 22.35845 +/- 0.000716 TT =  8:36:09 (JD 2461366.85845)
+Epoch 2026 Nov 24.0 TT = JDT 2461368.5                           Find_Orb
+M  17.33451004 +/- 0.008            (J2000 equator)
+n  10.55982268 +/- 0.00069          Peri.   91.40986 +/- 0.010
+a444118.729 +/- 19.4                Node   284.15487 +/- 0.00052
+e   0.1614438 +/- 2.47e-5           Incl.   62.45896 +/- 0.00008
+P  34.0908d                H 28.53  G  0.15   U  7.9
+q 372418.493 +/- 5.67    Q 515818.966 +/- 33.4
+From 33 observations 2026 Nov. 22-30; mean residual 0".45
+# 1 00000U          26328.00000000  .00000000  00000-0  00000-0 0    04
+# 2 00000 062.4601 284.5323 1663216 092.0443 016.6902 00.02899778    09
+# State vector (heliocentric equatorial J2000):
+#   +0.474382429060  +0.796236065285  +0.346593966050 AU
+#  -15.621752283840  +8.052563010228  +3.040758776992 mAU/day
+# State vector relative to central body:
+#    0.000753767802   0.001310607349   0.002016160743 AU
+#   -0.252370916895   0.544549999225  -0.213896425645 mAU/day
+# Elements written:  9 Dec 2026 14:01:11 (JD 2461384.084164)
+# Full range of obs: 2026 Nov. 22-30 (33 observations)
+# Find_Orb ver: 2026 Oct 21
+# Perturbers: 000007fe (Merc-Pluto plus Luna);  JPL DE-440
+# Barbee-style encounter velocity: -0.9801 km/s
+# Diameter 8.1 meters (assuming 10% albedo)
+# Score: 0.382404
+#  $Name=A11KcOp  $Ty=2026  $Tm=11  $Td=21.122294  $MA=2.61007
+#  $ecc=0.0638926  $Eqnx=2000.
+#  $a=1.0569772  $Peri=173.85984  $Node=244.52048  $Incl=1.32999
+#  $EpJD=2461368.500  $q=0.989444  $T=2461365.622294  $H=28.5
+# Sigmas avail: 1

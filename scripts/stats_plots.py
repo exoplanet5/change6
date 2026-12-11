@@ -53,7 +53,7 @@ def collect():
     wins = [("Nov 28–Dec 10", I["final"]["windows"]["Nov 28 - Dec 10"]["n"], I["final"]["windows"]["Nov 28 - Dec 10"]["rms"]),
             ("Dec 13–15", I["final"]["windows"]["Dec 13 - 15"]["n"], I["final"]["windows"]["Dec 13 - 15"]["rms"])]
     lab = dict(jan="Dec 29–Jan 6", feb="Jan 30–Feb 6", mar="Feb 26–Mar 6", apr="Apr 23", may="May 2–4", jul="Jul 5–6",
-               aug="Aug 1", oct="Oct 1", nov="Nov 22–25")
+               aug="Aug 1", oct="Oct 1", nov="Nov 22–30")
     wins += [(lab[k], nob[k], rms[k]) for k in lab]
     t = np.array(sorted(o["jd"] for o in obs if o["jd"] > 2461038))
     gaps = np.diff(t)
@@ -64,7 +64,7 @@ def collect():
     # ---- burns
     act = D["active"]; dv = np.linalg.norm(D["dv"][act], axis=1); bt = D["nodes"][act]
     bz = np.interp(bt, D["jd"], D["rot"][:, 2])
-    yr = (D["jd"][-1] - D["jd"][0]) / 365.25
+    yr = (D["nodes"][-1] - D["jd"][0]) / 365.25                  # first to last observation (the prediction after it has no burns)
     out["burns"] = dict(n=int(act.sum()), n_candidates=Y["fit"]["n_candidates"], total=float(dv.sum()), per_year=float(dv.sum() / yr),
                         per_burn_days=float(yr * 365.25 / act.sum()), mean=float(dv.mean()), median=float(np.median(dv)), q25_75=pct(dv, [25, 75]), min=float(dv.min()),
                         max=float(dv.max()), spacing_mean=float(np.diff(bt).mean()), spacing_median=float(np.median(np.diff(bt))),
@@ -98,7 +98,7 @@ def collect():
     for w in ("escape", "earth", "moon", "bound"):
         k = int((why == w).sum()); lo, hi = wilson(k, n)
         fate[w] = dict(n=k, pct=100 * k / n, lo=lo, hi=hi)
-        if w != "bound":
+        if w != "bound" and k:                       # a class can be empty (no lunar impact among the 2026-12 clones)
             fate[w].update(first_d=float(tf[why == w].min()), median_d=float(np.median(tf[why == w])))
     for yv in (1, 2, 3, 4):
         fate[f"gone_by_{yv}y"] = float(100 * ((why != "bound") & (tf <= 365.25 * yv)).sum() / n)
@@ -165,7 +165,7 @@ def figure(st, raw):
     ax = axs[1, 1]; L = A["life"][:, 1]; nd = A["nov_clone_days"][1:]
     bins = np.arange(12, 66, 3)
     ax.hist(nd, bins=bins, weights=np.full(len(nd), 100 / len(nd)), color=MOONC, alpha=0.45, edgecolor="#05070a",
-            label=f"{len(nd)} clones of the Nov 22–25 orbit")
+            label=f"{len(nd)} clones of the Nov 22–30 orbit")
     ax.hist(L, bins=bins, weights=np.full(len(L), 100 / len(L)), histtype="step", color=S.SUN, lw=1.8, label=f"{len(L)} starts along the 2026 track")
     ax.axvline(np.median(L), color=S.SUN, lw=1.0, ls=(0, (5, 3)))
     ax.text(np.median(L) + 0.8, 0.70, f"median {np.median(L):.0f} d", color=S.SUN, fontsize=8.5, transform=ax.get_xaxis_transform())

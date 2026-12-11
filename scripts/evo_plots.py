@@ -39,7 +39,7 @@ WCOL = {"jan": "#4fc3f7", "feb": "#81c784", "mar": "#aed581", "apr": "#fff176", 
         "jul": "#ff8a65", "aug": "#f06292", "oct": "#ba68c8", "nov": "#9575cd", "pre": "#e0e0e0", "post": "#90a4ae"}
 WLAB = {"pre": "2025 Nov 28 – Dec 10", "post": "2025 Dec 13 – 15", "jan": "Dec 29 – Jan 6", "feb": "Jan 30 – Feb 6",
         "mar": "Feb 26 – Mar 6", "apr": "Apr 23", "may": "May 2 – 4", "jul": "Jul 5 – 6", "aug": "Aug 1", "oct": "Oct 1",
-        "nov": "Nov 22 – 25"}
+        "nov": "Nov 22 – 30"}
 
 
 def save(fig, name):
@@ -281,7 +281,7 @@ def p11():
     ins = np.load(V.DATA / "insertion.npz") if (V.DATA / "insertion.npz").exists() else None
     fig = plt.figure(figsize=(16, 11.2))
     V.header(fig, f"{OBJ} · the tracklets behind the reconstruction: where and when it was seen",
-             f"{len(obs)} positions from NEOCP, ATLAS (re-measured from CATCH archive frames), ZTF and P13 Baihuashan · "
+             f"{len(obs)} positions from NEOCP, ATLAS (re-measured from CATCH archive frames) and ZTF · "
              "colour = observing window · the 2026 trajectory is the reconstruction with 20 burns")
     a1 = fig.add_axes([0.035, 0.475, 0.17, 0.415]); a2 = fig.add_axes([0.255, 0.475, 0.725, 0.415])
     a3 = fig.add_axes([0.06, 0.055, 0.92, 0.355])
@@ -347,10 +347,10 @@ def p11():
         a3.axvline(num(p["jd"])[0], color=S.SUN, lw=0.5, alpha=0.4)
     a3.axvline(num(V.jd_tt("2025-12-12T19:15:00"))[0], color=S.WARN, lw=1.4)
     a3.text(num(V.jd_tt("2025-12-14T00:00:00"))[0], len(codes) - 0.4, "flyby", color=S.WARN, fontsize=8)
-    a3.set_yticks(range(len(codes))); a3.set_yticklabels(codes, fontsize=7.5); a3.set_ylim(-0.8, len(codes) - 0.2)
+    a3.set_yticks(range(len(codes))); a3.set_yticklabels(["" if c_ == "P13" else c_ for c_ in codes], fontsize=7.5)   # P13 not named in the figures; a3.set_ylim(-0.8, len(codes) - 0.2)
     a3.invert_yaxis()
     a3.xaxis.set_major_locator(mdates.MonthLocator()); a3.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
-    a3.set_xlim(num(V.jd_tt("2025-11-24T00:00:00"))[0], num(V.jd_tt("2026-12-01T00:00:00"))[0])
+    a3.set_xlim(num(V.jd_tt("2025-11-24T00:00:00"))[0], num(V.jd_tt("2026-12-14T00:00:00"))[0])
     a3.set_ylabel("station")
     a3.set_title("by station and night (dot size = number of positions) · yellow lines = passes behind the Moon",
                  color=S.FGDIM, fontsize=10)
@@ -366,7 +366,7 @@ def p13():
     P = SUMM["passes_final"]
     fig = plt.figure(figsize=(16, 7.2))
     V.header(fig, f"{OBJ} · every pass behind the Moon is an occultation",
-             "position relative to the centre of the lunar disc as seen from the Earth's centre, ±2 h around each of the 25 passes · "
+             f"position relative to the centre of the lunar disc as seen from the Earth's centre, ±2 h around each of the {len(P)} passes · "
              "dashed circle = disc plus the largest parallax of a ground station")
     ax = fig.add_axes([0.04, 0.09, 0.42, 0.78]); bx = fig.add_axes([0.53, 0.09, 0.45, 0.78])
     ax.add_patch(Circle((0, 0), 1.0, color="#3a4048", zorder=1))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""November 2026 orbit of CE6 (A11KcOp): NEOCP Nov 22-23 + P13 (Baihuashan) Nov 23-25.
+"""November 2026 orbit of CE6 (A11KcOp): NEOCP Nov 22-23 + P13 (Baihuashan) Nov 23-25 + NEOCP (Z84) Nov 30.
 
-Builds the fo input files in orbits/2026-11-22_to_11-25/obs/, runs fo (through the
+Builds the fo input files in orbits/2026-11-22_to_11-30/obs/, runs fo (through the
 bill-gray fo_clean wrapper, so ~/.find_orb is never written) for a set of variants and
 writes checks/fit_variants.json with elements at a common epoch, per-station residual
 statistics and the fo covariance. The adopted variant (all_w) goes to best/ and its
@@ -29,11 +29,12 @@ from fo_clean import run_fo  # noqa: E402
 
 from nov_paths import ROOT, OBS, CHECKS, ELEMENTS, FO_CFG, BEST_VARIANT, fit_dir  # noqa: E402
 
-EPOCH_JDT = 2461368.5            # 2026 Nov 24.0 TT, mid-arc (obs Nov 22.375 - 25.547)
+EPOCH_JDT = 2461368.5            # 2026 Nov 24.0 TT (obs Nov 22.375 - 30.216; epoch kept from the Nov 22-25 fit)
 DESIG = "A11KcOp"
 
 P13_TIME_SIGMA = 0.3             # s (ADES rmsTime written into the weighted P13 file)
-NEOCP = ROOT / "obs" / "apparition_11.txt"     # 29 obs, Nov 22.375-23.135 (A11KcOp)
+NEOCP = [ROOT / "obs" / "apparition_11.txt",   # 29 obs, Nov 22.375-23.135 (A11KcOp)
+         ROOT / "obs" / "apparition_12.txt"]   # 4 obs, Nov 30.211-30.216 (A11KcOp, Z84), after the Nov 26 lunar pass
 P13 = ROOT / "obs" / "CE6-P13.txt"             # 22 obs, Nov 23.435-25.547, ADES PSV
 
 
@@ -58,7 +59,8 @@ def write_psv(path, hdr_line, hdr, rows):
 
 def build_obs():
     OBS.mkdir(parents=True, exist_ok=True)
-    neocp = [ln.rstrip("\n") for ln in open(NEOCP) if len(ln.rstrip("\n")) >= 80]
+    neocp = [ln.rstrip("\n") for f in NEOCP for ln in open(f) if len(ln.rstrip("\n")) >= 80]
+    pre = [ln for ln in neocp if " 11 30." not in ln]
     hdr_line, hdr, rows = read_psv(P13)
     # weighted copy: plate-fit rms added in quadrature
     w_rows = []
@@ -84,11 +86,13 @@ def build_obs():
     (OBS / "obs_all.txt").write_text("\n".join(neocp) + "\n" + p13_raw + "\n")
     (OBS / "obs_all_w1s.txt").write_text("\n".join(neocp) + "\n" + p13_w1 + "\n")
     (OBS / "obs_all_w.txt").write_text("\n".join(neocp) + "\n" + p13_w + "\n")
+    (OBS / "obs_pre30_w.txt").write_text("\n".join(pre) + "\n" + p13_w + "\n")
 
 
 VARIANTS = {
     # name: (obs file, extra fo args, description)
-    "neocp":     ("obs_neocp.txt", [], "NEOCP Nov 22-23 only (published A11KcOp set)"),
+    "neocp":     ("obs_neocp.txt", [], "NEOCP only, Nov 22-23 and Nov 30 (published A11KcOp set)"),
+    "pre30":     ("obs_pre30_w.txt", [], "Nov 22-25 only (the earlier 51-obs fit, before the Nov 26 pass)"),
     "p13":       ("obs_p13_w.psv", [], "P13 Nov 23-25 only, weighted"),
     "all":       ("obs_all.txt", [], "all, P13 ADES sigmas as given"),
     "all_w1s":   ("obs_all_w1s.txt", [], "all, P13 sigma = rms (+) rmsFit, time sigma 1 s"),
