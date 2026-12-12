@@ -13,10 +13,12 @@ const C = { ce6: '#4fc3f7', moon: '#c9d1d9', sun: '#ffd54f', grid: 'rgba(160,180
 const skyBg = a => a >= 0 ? '#1e3348' : a >= -6 ? '#182a3c' : a >= -12 ? '#131f2e' : a >= -18 ? '#0e1620' : '#0a0e13';
 const magLimit = a => a >= 0 ? -9 : a >= -6 ? 1.6 : a >= -12 ? 3.6 : 5.3;
 
+// A hidden panel (display: none) has a canvas of zero size: `ok` is false and the caller draws nothing.
 function fit(canvas) {
   const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+  if (w < 40 || h < 30) return { ok: false };
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-  const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h };
+  const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h, ok: true };
 }
 function halo(g, text, x, y, color = C.ink, align = 'left', font = `10px ${MONO}`) {
   g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = 'rgba(8,11,15,.9)'; g.lineJoin = 'round';
@@ -90,7 +92,8 @@ export class SkyPanels {
 
   // ------------------------------------------------------------------ all-sky dome
   drawDome(s) {
-    const { g, w, h } = fit(this.el.dome), cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 15, site = this.site, Q = s.Q;
+    const { g, w, h, ok } = fit(this.el.dome); if (!ok) return;
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 15, site = this.site, Q = s.Q;
     const xy = (alt, az) => { const r = (90 - alt) / 90 * R, a = az * A.D2R; return [cx - r * Math.sin(a), cy - r * Math.cos(a)]; };
     g.clearRect(0, 0, w, h);
     g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.fillStyle = skyBg(s.sun.alt); g.fill();
@@ -161,7 +164,8 @@ export class SkyPanels {
 
   // ------------------------------------------------------------------ around the Moon
   drawAround(s) {
-    const { g, w, h } = fit(this.el.around), cx = w / 2, cy = h / 2, FIELD = 70, k = (h / 2 - 6) / 66, site = this.site, Q = s.Q;
+    const { g, w, h, ok } = fit(this.el.around); if (!ok) return;
+    const cx = w / 2, cy = h / 2, FIELD = 70, k = (h / 2 - 6) / 66, site = this.site, Q = s.Q;
     const m = s.moon.vec.map(x => x / A.norm(s.moon.vec));
     const zen = A.mulT(Q, site.U), ref = this.zenithUp ? zen : [0, 0, 1];
     const rd = A.dot(ref, m); let up = [ref[0] - rd * m[0], ref[1] - rd * m[1], ref[2] - rd * m[2]]; const un = A.norm(up) || 1; up = up.map(x => x / un);
@@ -217,7 +221,8 @@ export class SkyPanels {
 
   // ------------------------------------------------------------------ altitude over +-12 h
   drawStrip(s) {
-    const { g, w, h } = fit(this.el.strip), eph = this.eph, site = this.site, N = 96, top = 4, bot = h - 12;
+    const { g, w, h, ok } = fit(this.el.strip); if (!ok) return;
+    const eph = this.eph, site = this.site, N = 96, top = 4, bot = h - 12;
     const y = alt => bot - (Math.max(-15, Math.min(90, alt)) + 15) / 105 * (bot - top), Q = new Float64Array(9), o = {};
     const ce = [], mo = [];
     g.clearRect(0, 0, w, h);

@@ -181,12 +181,17 @@ function start() {
   layout();
 
   let last = performance.now();
+  // The next frame is requested first and the body is guarded: an error in one panel's drawing must never stop
+  // the clock and the 3D stage (hiding the sky panels once did, through a negative radius on a zero-size canvas).
+  let complained = false;
   function loop(now) {
-    const dt = (now - last) / 1000; last = now;
-    if (clock.tick(dt)) { refresh(); if (!clock.playing) setPlaying(false); }
-    else if (skyPending && now - lastSky > 40) skyUpdate();
-    scene.tick(now);
     requestAnimationFrame(loop);
+    const dt = (now - last) / 1000; last = now;
+    try {
+      if (clock.tick(dt)) { refresh(); if (!clock.playing) setPlaying(false); }
+      else if (skyPending && now - lastSky > 40) skyUpdate();
+    } catch (err) { if (!complained) { complained = true; console.error(err); } }
+    scene.tick(now);
   }
   requestAnimationFrame(loop);
   window.__c3d = { eph, scene, sky, clock, seek, setSite, setFrame, setView, A, period: PERIOD_D };

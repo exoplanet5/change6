@@ -112,8 +112,12 @@ for (const name of which) {
   await ctx.close();
 }
 // ---- desktop regression: each side-panel toggle hides its own panel only, and the stage takes the room
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const derrs = [];
+page.on('console', m => { if (m.type() === 'error') derrs.push(m.text().slice(0, 200)); }); page.on('pageerror', e => derrs.push('PAGEERROR ' + String(e).slice(0, 200)));
 await page.goto(url); await page.waitForFunction(() => window.__c3d); await page.waitForTimeout(700);
+// hours the clock advances and frames the 3D stage draws over 30 animation frames
+const run = () => page.evaluate(() => new Promise(r => { const t0 = __c3d.clock.t, d0 = __c3d.scene.renderer.info.render.frame; let n = 0;
+  const f = () => { if (++n < 30) requestAnimationFrame(f); else r([+((__c3d.clock.t - t0) / 36e5).toFixed(1), __c3d.scene.renderer.info.render.frame - d0]); }; requestAnimationFrame(f); }));
 const w = () => page.evaluate(() => ['left', 'stage', 'right'].map(i => Math.round(document.getElementById(i).getBoundingClientRect().width)));
 const w0 = await w(); await page.click('#btn-left'); await page.waitForTimeout(300); const w1 = await w(); await page.screenshot({ path: path.join(out, 'ph_desktop_noleft.png') });
 await page.click('#btn-left'); await page.waitForTimeout(300); const w2 = await w();
@@ -124,7 +128,16 @@ await page.click('#btn-right'); await page.waitForTimeout(300); const w3 = await
 check(w3[2] === 0 && w3[1] === w0[1] + w0[2] && w3[0] === w0[0], 'hide sky panels: stage takes their room, left panel unchanged', w3);
 await page.click('#btn-left'); await page.waitForTimeout(300); const w4 = await w();
 check(w4[0] === 0 && w4[2] === 0 && w4[1] === w0[0] + w0[1] + w0[2], 'both hidden: stage fills the window', w4);
-await page.click('#btn-left'); await page.click('#btn-right'); await page.waitForTimeout(300);
+// playback must keep running whichever panels are hidden, and after they come back (it once froze for good)
+const t0 = await page.evaluate(() => __c3d.clock.t);
+await page.click('[data-step="3600000"]'); check(await page.evaluate(t => __c3d.clock.t - t, t0) === 36e5, 'both hidden: +1 h steps the clock');
+await page.click('#tl-play'); let r = await run(); check(r[0] > 1 && r[1] > 20, 'both hidden: playback runs and the stage redraws', r);
+await page.click('#btn-left'); await page.waitForTimeout(200); r = await run(); check(r[0] > 1 && r[1] > 20, 'sky panels hidden while playing: still runs', r);
+await page.click('#btn-right'); await page.click('#btn-left'); await page.waitForTimeout(200); r = await run(); check(r[0] > 1 && r[1] > 20, 'left panel hidden while playing: still runs', r);
+await page.click('#btn-right'); await page.waitForTimeout(200); r = await run(); check(r[0] > 1 && r[1] > 20, 'sky panels hidden again while playing: still runs', r);
+await page.click('#btn-left'); await page.click('#btn-right'); await page.waitForTimeout(300); r = await run(); check(r[0] > 1 && r[1] > 20, 'both shown again while playing: still runs', r);
+await page.click('#tl-play'); await page.waitForTimeout(200);
+check(!derrs.length, 'no errors while toggling panels', derrs);
 check((await w()).join() === w0.join() && await page.evaluate(() => document.getElementById('dome').width > 100), 'both shown again, sky chart redrawn');
 await page.click('#btn-help'); await page.waitForTimeout(200);
 const link = await page.evaluate(() => { const a = document.querySelector('#help a[href]'); return a ? [a.getAttribute('href'), a.textContent] : null; });
