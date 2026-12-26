@@ -1,0 +1,2 @@
+/Users/mickey/Desktop/billgray/local/bin/fo /Users/mickey/ciscluar/change6/orbits/2026-12-19_to_12-25/obs/obs_all_w.txt -c A11KcOp -h 3 -tE2461396.5 -x /Users/mickey/ciscluar/change6/orbits/_fo_cfg/ -O /Users/mickey/ciscluar/change6/orbits/2026-12-19_to_12-25/variants/p408
+PERTURBERS=0

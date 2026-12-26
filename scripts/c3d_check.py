@@ -40,10 +40,15 @@ console.log(JSON.stringify(out));
 
 
 def node():
-    for c in (os.environ.get("NODE"), "/opt/homebrew/opt/node@22/bin/node", shutil.which("node")):
-        if c and Path(c).exists():
+    """A node that runs and is 18 or newer.  Existing is not enough: on 2026-12-26 Homebrew's node@22 was there but could
+    not load its libsimdjson after a simdjson upgrade, and the default node (v26) was the one that worked."""
+    for c in (os.environ.get("NODE"), shutil.which("node"), "/opt/homebrew/opt/node@22/bin/node"):
+        if not c or not Path(c).exists():
+            continue
+        r = subprocess.run([c, "--version"], capture_output=True, text=True)
+        if r.returncode == 0 and int(r.stdout.strip().lstrip("v").split(".")[0]) >= 18:
             return c
-    raise SystemExit("node not found")
+    raise SystemExit("no working node >= 18 found (set $NODE)")
 
 
 def main():

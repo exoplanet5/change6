@@ -1,7 +1,7 @@
 // Phone and tablet test of index.html (the 3D view) with touch emulation (system Chrome, Playwright device
 // descriptors): layout, taps, timeline scrub, one-finger turn, pinch zoom, panel scrolling, site map, site box;
 // then the desktop left-panel toggle and the site presets.  Emulation only: no real phone, no Safari.
-//   /opt/homebrew/opt/node@22/bin/node scripts/c3d_phone_test.mjs [screenshot dir] [device names ...]
+//   node scripts/c3d_phone_test.mjs [screenshot dir] [device names ...]      (node 18+; node@22 or the default v26)
 // playwright-core is taken from ../cislunar-eye/node_modules (needs node 18+).
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';

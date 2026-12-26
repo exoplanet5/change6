@@ -4,7 +4,7 @@ A dynamics study of the Chang'e 6 orbiter (2024-083A, NORAD 59627) after its 202
 flyby, and an interactive 3D view of its track.
 
 - **3D view:** <https://exoplanet5.github.io/change6/> is `index.html` itself, with no redirect: the orbiter from
-  2025 Nov 9 to 2027 Jan 1 in an inertial and an Earth–Moon rotating frame, with sky charts for a ground site.
+  2025 Nov 9 to 2027 Feb 1 in an inertial and an Earth–Moon rotating frame, with sky charts for a ground site.
   See "Interactive 3D view" below.
 - **Dynamics study (English / 中文):** <https://exoplanet5.github.io/change6/page/CE6_dynamics_v2.html>, also
   linked from the 3D view's **?** panel. Add `?lang=zh` or `?lang=both` to choose the language.
@@ -16,6 +16,18 @@ Lyapunov family, which no spacecraft is known to have flown before. It also meas
 instability and gives the statistics of its first year. No official source has published this orbit.
 The identification and every number below come from this project's own analysis of public optical
 astrometry.
+
+**Still held (update of 2026 Dec 26).** Sixteen positions of 2026 Dec 19–25 found the orbiter 2–3′ (210–330 km)
+from where the Nov 30 solution, carried on with no burn, had put it three weeks and two lunar passes later, so it
+is still on the figure-eight. A new orbit window (`orbits/2026-12-19_to_12-25/`, 16 positions, 0.33″) and five more
+November positions went into the reconstruction: 212 positions of 2026, 21 burns, 4.83 m/s in total. Linking
+December to the earlier track needs two more burns of 0.10 m/s, near Dec 5 and Dec 13. The passes of Dec 9
+(37,800 km) and Dec 23 (33,500 km) came as forecast. With no further burn the new prediction keeps the pattern
+through the passes of 2027 Jan 5 and Jan 19 and loses it at the end of January; it is good to 5′ until about
+Jan 12 (`orbits/custody/STATUS.md`). The 3D view is rebuilt with this trajectory. **The Results table, figures
+01–14, the report and the dynamics page below still describe the Dec 9 solution** (data to Nov 30, 20 burns).
+`scripts/custody.py` is the routine that made this update: it takes in new astrometry, checks it against the last
+prediction, fits the new window, extends the trajectory, forecasts and rebuilds the page.
 
 **One year on (update of 2026 Dec 9).** Four positions of 2026 Nov 30 extend the last window through
 the Nov 26 lunar pass: no burn was needed there, and the orbit is now known eight times better. The
@@ -57,7 +69,7 @@ copy). The **?** button on the page explains the frames and the caveats.
   lengths are divided by the instantaneous Earth–Moon distance, so the Moon and L1–L5 stay fixed and the
   figure-eight closes on itself; the CR3BP family member of period 26.82 d is drawn under the track.
 - **Timeline.** Four phases: return leg, flyby insertion, vertical orbit, prediction. It also marks the
-  observing nights, the 23 fitted burns and the 29 lunar passes. Drag to scrub, wheel to zoom.
+  observing nights, the 24 fitted burns and the 31 lunar passes. Drag to scrub, wheel to zoom.
 - **Ground site.** A latitude / longitude box, five presets (Mauna Kea is the default) and a world map to
   click. For that site the page draws the all-sky chart with the figure-eight, the same sky centred on the
   Moon with the horizon, the altitude over ±12 hours, and the topocentric RA / Dec, altitude, azimuth,
@@ -69,8 +81,8 @@ What the track is:
 | span (UTC) | source |
 |---|---|
 | 2025 Nov 9 – Nov 28 | the insertion fit carried backward; no data, indicative only (dashed) |
-| 2025 Nov 28 – 2026 Nov 30 | the reconstruction: insertion fit, then the 2026 trajectory with its 20 burns |
-| 2026 Nov 30 – 2027 Jan 1 | prediction with no further burn (dashed); it keeps the pattern through the Dec 23 pass |
+| 2025 Nov 28 – 2026 Dec 25 | the reconstruction: insertion fit, then the 2026 trajectory with its 21 burns |
+| 2026 Dec 25 – 2027 Feb 1 | prediction with no further burn (dashed); it keeps the pattern through the Jan 5 and Jan 19 passes |
 
 The Sun–Earth L2 stay before 2025 November is not drawn, because this project has no data for it.
 
@@ -89,7 +101,7 @@ were tested in Chrome's device emulation (`scripts/c3d_phone_test.mjs`), not on 
 | `research_notes/CE6 L2 vertical Lyapunov dynamics/` | The notes behind the report: vertical Lyapunov theory, missions flown and proposed, the CE6 extended mission, station-keeping, and the numerical results of this project |
 | `plots/` | Figures `01`–`14` and the video `CE6_figure8_2026.mp4` (the 2026 orbit in the rotating frame, with the burn history) |
 | `plots/data/` | Saved results: the reconstructed 2026 trajectory and its burns, the CR3BP family, the stability results, the insertion fit and the statistics |
-| `orbits/` | The orbit fits of the observing windows that the reconstruction starts from; `2026-11-22_to_11-30/` is the latest |
+| `orbits/` | The orbit fits of the observing windows that the reconstruction starts from; `2026-12-19_to_12-25/` is the latest. `orbits/custody/` holds the last recovery check, the forecast, `STATUS.md` and the current ephemeris |
 | `scripts/` | The analysis code (see below) |
 
 ## Scripts
@@ -105,7 +117,8 @@ were tested in Chrome's device emulation (`scripts/c3d_phone_test.mjs`), not on 
 | `vis_video.py` | the 2026 rotating-frame video (needs ffmpeg) |
 | `anniv_video.py` | the anniversary video, 4K: inertial frame → rotating frame, the family, the year (needs ffmpeg, Montserrat and Bebas Neue; the music file and the video are not in the repository, see `assets/music/SOURCE.md`) |
 | `build_page.py v2` | `page/CE6_dynamics_v2.html` |
-| `c3d_export.py` | the 3D view's track: re-integrates the saved insertion and 2026 solutions and carries the last one to 2027 Jan 1 → `page/src/c3d/data/ce6_ephem.json` (needs HPOP) |
+| `custody.py` | the update routine: `ingest` new astrometry, `check` it against the last prediction, `fit` the new window (find_orb), `solve` (`dv_solve.py --extend`), `forecast` (clones), `page`, `status` → `orbits/custody/` (needs the astrometry, find_orb and HPOP) |
+| `c3d_export.py` | the 3D view's track: re-integrates the saved insertion and 2026 solutions and carries the last one to the end of its prediction, a month past the last observation → `page/src/c3d/data/ce6_ephem.json` (needs HPOP) |
 | `c3d_build.mjs` | bundles `page/src/c3d/` into `index.html` (node with esbuild) |
 | `c3d_check.py`, `c3d_phone_test.mjs` | the 3D view's arithmetic against HPOP and astropy; its phone layouts and panel toggles in Chrome (Playwright) |
 
@@ -119,7 +132,7 @@ node scripts/c3d_build.mjs          # the 3D view, from the track already in pag
 ```
 
 The astrometry is not in this repository, and neither are the earlier measurement and orbit-fitting
-steps. The scripts that read the observations (`dv_solve.py`, `dyn_insertion.py` and `evo_plots.py`)
+steps. The scripts that read the observations (`custody.py`, `dv_solve.py`, `dyn_insertion.py` and `evo_plots.py`)
 therefore cannot be rerun from this repository alone. Their results are saved in `plots/data/` and
 `plots/`. The scripts also use local tools that are not published here: the HPOP propagator and a
 shared plot style module.

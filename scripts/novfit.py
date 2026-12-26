@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""November 2026 orbit of CE6 (A11KcOp): NEOCP Nov 22-23 + P13 (Baihuashan) Nov 23-25 + NEOCP (Z84) Nov 30.
+"""November 2026 orbit of CE6 (A11KcOp): NEOCP Nov 22-23 + P13 (Baihuashan) Nov 23-29 + NEOCP (Z84) Nov 30.
 
 Builds the fo input files in orbits/2026-11-22_to_11-30/obs/, runs fo (through the
 bill-gray fo_clean wrapper, so ~/.find_orb is never written) for a set of variants and
@@ -35,7 +35,9 @@ DESIG = "A11KcOp"
 P13_TIME_SIGMA = 0.3             # s (ADES rmsTime written into the weighted P13 file)
 NEOCP = [ROOT / "obs" / "apparition_11.txt",   # 29 obs, Nov 22.375-23.135 (A11KcOp)
          ROOT / "obs" / "apparition_12.txt"]   # 4 obs, Nov 30.211-30.216 (A11KcOp, Z84), after the Nov 26 lunar pass
-P13 = ROOT / "obs" / "CE6-P13.txt"             # 22 obs, Nov 23.435-25.547, ADES PSV
+P13 = ROOT / "obs" / "CE6-P13.txt"             # 27 obs, Nov 23.435-29.824, ADES PSV (22 to Nov 25.547 until 2026-12-26;
+                                               # custody.py ingest added Nov 25.668, 25.676 and three of Nov 29)
+PASS_UTC = "2026-11-26"                        # the lunar pass inside the window; "pre30" = everything before it
 
 
 def read_psv(path):
@@ -86,14 +88,16 @@ def build_obs():
     (OBS / "obs_all.txt").write_text("\n".join(neocp) + "\n" + p13_raw + "\n")
     (OBS / "obs_all_w1s.txt").write_text("\n".join(neocp) + "\n" + p13_w1 + "\n")
     (OBS / "obs_all_w.txt").write_text("\n".join(neocp) + "\n" + p13_w + "\n")
-    (OBS / "obs_pre30_w.txt").write_text("\n".join(pre) + "\n" + p13_w + "\n")
+    pre_rows = [rr for rr in w_rows if rr["obsTime"] < PASS_UTC]
+    write_psv(OBS / "obs_p13_pre_w.psv", hdr_line + "|rmsTime", hdr + ["rmsTime"], pre_rows)
+    (OBS / "obs_pre30_w.txt").write_text("\n".join(pre) + "\n" + (OBS / "obs_p13_pre_w.psv").read_text().strip("\n") + "\n")
 
 
 VARIANTS = {
     # name: (obs file, extra fo args, description)
     "neocp":     ("obs_neocp.txt", [], "NEOCP only, Nov 22-23 and Nov 30 (published A11KcOp set)"),
-    "pre30":     ("obs_pre30_w.txt", [], "Nov 22-25 only (the earlier 51-obs fit, before the Nov 26 pass)"),
-    "p13":       ("obs_p13_w.psv", [], "P13 Nov 23-25 only, weighted"),
+    "pre30":     ("obs_pre30_w.txt", [], "Nov 22-25 only, before the Nov 26 pass (51 obs until 2026-12-26, 53 with the two later P13 positions of Nov 25)"),
+    "p13":       ("obs_p13_w.psv", [], "P13 Nov 23-29 only, weighted"),
     "all":       ("obs_all.txt", [], "all, P13 ADES sigmas as given"),
     "all_w1s":   ("obs_all_w1s.txt", [], "all, P13 sigma = rms (+) rmsFit, time sigma 1 s"),
     "all_w":     ("obs_all_w.txt", [], "all, P13 sigma = rms (+) rmsFit, time sigma 0.3 s  [ADOPTED]"),
@@ -190,7 +194,9 @@ if __name__ == "__main__":
             shutil.copy2(fit_dir(n) / "elements.txt", ELEMENTS)
             print(f"   -> {ELEMENTS.relative_to(ROOT)}")
     if "all_w" in names:             # fo's default perturbers, kept for comparison
-        s = run_variant("all_w", settings={}, suffix="_p408")
+        # PERTURBERS=0 is written out: fo_clean builds its config from the live ~/.find_orb/environ.dat, which has
+        # held PERTURBERS=7fe since 2026-12-21, so an empty settings dict no longer gives fo's own choice
+        s = run_variant("all_w", settings={"PERTURBERS": "0"}, suffix="_p408")
         s["desc"] += "  (fo default PERTURBERS: Sun/Earth/Moon only)"
         show(s)
         allres["all_w_p408"] = s

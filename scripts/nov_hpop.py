@@ -2,7 +2,7 @@
 """Independent check and refit of the November orbit with HPOP.
 
 1. Reads the adopted fo solution (orbits/2026-11-22_to_11-30/best/elements.txt, geocentric state at
-   2026 Nov 24.0 TT) and the same 55 obs and weights as scripts/novfit.py.
+   2026 Nov 24.0 TT) and the same obs and weights as scripts/novfit.py (60 since 2026-12-26, 55 before).
 2. Residuals of that state propagated by HPOP (Earth + Moon + Sun, DE440s, astrometric
    topocentric RA/Dec). Compare with fo's own residuals.
 3. 6-parameter least-squares refit with HPOP (gravity only, same outlier as fo removed),
@@ -249,7 +249,8 @@ def main():
 
     state = dict(
         object="Chang'e 6 orbiter, 2024-083A = NORAD 59627 (NEOCP A11KcOp)",
-        arc="2026-11-22.375 to 2026-11-30.216 UTC; 55 obs (33 NEOCP, 22 P13), 54 used; spans the Nov 26 lunar pass",
+        arc=(f"2026-11-22.375 to 2026-11-30.216 UTC; {len(obs)} obs ({sum(o['src'] == 'NEOCP' for o in obs)} NEOCP, "
+             f"{sum(o['src'] == 'P13' for o in obs)} P13), {int(use.sum())} used; spans the Nov 26 lunar pass"),
         epoch_jd_tt=EPOCH_JDT, epoch_iso_tt="2026-11-24T00:00:00 TT",
         frame="geocentric ICRF/J2000 equatorial", units="km, km/s",
         source="fo (find_orb 1de55cc) fit orbits/2026-11-22_to_11-30/best; PERTURBERS=7fe (all planets + Moon), DE440, gravity only",

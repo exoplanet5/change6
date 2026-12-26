@@ -28,12 +28,22 @@ instead from vis_build.py's trajectory (plots/data/init_traj.npz; run vis_build.
     python scripts/dv_solve.py --dv-min 1      # another threshold -> ..._dv1...
     python scripts/dv_solve.py --dry-run       # load the start, print its fit, stop
     python scripts/dv_solve.py --polish        # keep the saved burn set (on / off / held), re-fit states, burns and AMR
+    python scripts/dv_solve.py --extend        # new observing window after the saved solution: add nodes, test burns there
 
 New observations after the saved solution's last node (2026-12-09: the four Z84 positions of Nov 30)
 extend its last segment; no node is added, since the node layout is 30 % / 70 % of each pass-to-pass
 interval plus the ends of the multi-day windows, and the window is now Nov 22 - 30.  --polish is the
 update for such a case: the new data bear only on the last segment, so the burn set is not searched again.
-The prediction runs to T_END.
+
+--extend (2026-12-26: the Dec 19 - 25 window, 19 d and one lunar pass after the saved end) is the update when
+the new positions lie beyond the saved solution.  The saved end becomes a node, nodes are added with the same
+layout up to the new last observation (30 % / 70 % of each pass-to-pass interval, taken from the saved last
+piece carried on with no burn, and the start of each new multi-day window; a 30 / 70 node within 1.5 d of a
+window edge is dropped), and their states start on that no-burn piece.  The saved burn set is kept as in
+--polish; the new nodes start free and go through the same off / held test.
+
+The prediction runs to pred_end(): PRED_DAYS past the last observation, to the next first of a month
+(--t-end sets another date).
 """
 import argparse, json, multiprocessing as mp, subprocess, sys, time
 from pathlib import Path
@@ -51,10 +61,15 @@ DCHI2 = 12.0                       # a burn is dropped if that raises the total 
 CLAMP_FRAC = 0.03                  # stiffness of the ">= DV_MIN" condition, as a fraction of DV_MIN
 AMR0, SIG_AMR = 0.018, 0.03        # m^2/kg: weak prior on the SRP area/mass
 V0_PER_KM = 2.5e-6                 # 1/s: velocity-continuity scale of an off node = sig_p * this (0.3 km -> 0.75 mm/s)
-T_END = V.jd_tt("2026-12-13T00:00:00")          # the prediction ends here: one year after the 2025 Dec 12 flyby
+PRED_DAYS = 31                     # the prediction covers at least this many days after the last observation
+NODE_SEP = 1.5                     # d: a 30 % / 70 % node this close to a window edge is dropped (--extend)
 T_RUN = time.time()
 STEP = 1 / 24.0
-FORCE = dict(harmonics=False, rtol=1e-10, atol=1e-12, cr=1.0, srp=True)
+# Force model, written out since 2026-12-26.  HPOP 3a16d07 (2026-12-20) added Earth harmonics (GGM03C, here 8x8) and
+# the planets and switched both on by default, so the solution saved on 2026-12-09 (Earth and Moon point masses,
+# Sun, SRP) re-integrates 1 km off per segment (Earth J2 is ~1e-12 km/s^2 at 400,000 km, Venus' tide as much).
+# Both are kept on: every node state is re-fitted by --polish / --extend, which absorbs the change.
+FORCE = dict(harmonics=False, earth_harmonics=True, earth_degree=8, planets=True, rtol=1e-10, atol=1e-12, cr=1.0, srp=True)
 SOURCES = [(w["key"], w["fit"] + "/elements.json", w["label"]) for w in V.WINDOWS] + \
           [(t["key"], t["fit"] + "/fo_out/elements.json", t["label"]) for t in V.TRACKLETS]
 
@@ -77,6 +92,33 @@ def load_obs():
                             code=r["obscode"], sig=float(sig), key=key))
     out.sort(key=lambda q: q["jd"])
     return out
+
+
+def pred_end(last_obs_tt, days=PRED_DAYS):
+    """End of the prediction (JD TT): `days` after the last observation, rounded up to 0 h UTC on the 1st of a month.
+    (Until 2026-12-26 this was a fixed date, 2026 Dec 13.0 TT.)"""
+    d = (V.tt(last_obs_tt + days)).utc.datetime
+    y, m = (d.year, d.month) if (d.day, d.hour, d.minute, d.second) == (1, 0, 0, 0) else (d.year + d.month // 12, d.month % 12 + 1)
+    return V.jd_tt(f"{y:04d}-{m:02d}-01T00:00:00")
+
+
+def extend_nodes(Z, t1, amr):
+    """Nodes and start states that carry a saved solution on to t1 (JD TT): -> (t, X0, first new node index)."""
+    t_old, X_old = Z["nodes"], Z["X"]
+    tr = hpop.propagate(X_old[-1], float(t_old[-2]), scale="tt", end=float(t1 - t_old[-2]) + 16.0, amr=max(amr, 1e-6), **FORCE)
+    jd = np.arange(t_old[-2], t1 + 16.0, 600.0 / 86400.0)
+    y = tr.states(V.tt(jd))
+    tp = [p[0] for p in V.lunar_passes(jd, y, V.moon_state(jd), 80e3)]
+    lo, hi = t_old[-1] + NODE_SEP, t1 - NODE_SEP
+    edges = [float(t_old[-1])]                                   # the saved end was the end of a multi-day window
+    for w in (V.load_window(w) for w in V.WINDOWS if w["anchor"]):
+        edges += [x for x in (w["obs0"] - 0.01, w["obs1"] + 0.01) if lo < x < hi]
+    frac = [a + f * (b - a) for a, b in zip(tp[:-1], tp[1:]) for f in (0.3, 0.7)]
+    frac = [x for x in frac if lo < x < hi and all(abs(x - e) > NODE_SEP for e in edges)]
+    new = np.array(sorted(edges + frac))
+    print(f"extend: passes of the no-burn piece {' '.join(V.utc_str(x, '%m-%d %H:%M') for x in tp)}", flush=True)
+    print(f"extend: new nodes {' | '.join(V.utc_str(x, '%m-%d %H:%M') for x in new)}  (end {V.utc_str(t1)})", flush=True)
+    return np.concatenate([t_old[:-1], new, [t1]]), np.vstack([X_old, tr.states(V.tt(new))]), len(t_old) - 1
 
 
 # ---------------------------------------------------------------- worker side
@@ -230,7 +272,10 @@ def main():
     ap.add_argument("--cold", action="store_true", help="start from vis_build.py's plots/data/init_traj.npz instead")
     ap.add_argument("--dry-run", action="store_true", help="print the fit of the start and stop")
     ap.add_argument("--polish", action="store_true", help="keep the burn set of the saved solution; only re-fit")
+    ap.add_argument("--extend", action="store_true", help="add nodes after the saved solution up to the last observation; keep its burn set")
+    ap.add_argument("--t-end", default=None, help="end of the prediction, UTC (default: pred_end of the last observation)")
     a = ap.parse_args()
+    assert not (a.polish and a.extend), "--polish and --extend exclude each other"
     tag = f"_dv{a.dv_min:g}"
     t_run = time.time()
     obs = load_obs()
@@ -239,10 +284,14 @@ def main():
         Z = np.load(a.start)
         t = Z["nodes"].copy()
         assert abs(t[0] - t0) < 1e-6 and t[-1] <= t1 + 1e-6 and t[-2] < t1, "the saved solution spans different observations; use --cold"
-        if t1 - t[-1] > 1e-6:
+        n_old = len(t)
+        if a.extend:
+            assert t1 - t[-1] > 2 * NODE_SEP, "the new observations end too close to the saved solution; use --polish"
+            t, X0, k_new = extend_nodes(Z, t1, float(Z["amr"]))
+        elif t1 - t[-1] > 1e-6:
             print(f"new observations after the saved solution: last segment extended {V.utc_str(t[-1])} -> {V.utc_str(t1)}", flush=True)
             t[-1] = t1
-        z0 = np.concatenate([[float(Z["amr"]) / 0.01], Z["X"].ravel()])
+        z0 = np.concatenate([[float(Z["amr"]) / 0.01], (X0 if a.extend else Z["X"]).ravel()])
         src = Path(a.start).name
     else:                                                       # cold: node layout and states of vis_build.py
         assert (V.DATA / "init_traj.npz").exists(), "run scripts/vis_build.py first (writes plots/data/init_traj.npz)"
@@ -277,17 +326,26 @@ def main():
             hist.append(dict(step=tag_, n_burns=int((c.active & c.cand).sum()), sum_dv_ms=s["sum_active"], chi2=s["chi2"],
                              amr=s["amr"], rms=s["rms"], min_dv=float(s["mag"][c.active].min()) if c.active.any() else 0.0))
             return s
-        if a.polish:                                            # burn set of the saved solution
+        if a.polish or a.extend:                                # burn set of the saved solution
             assert not a.cold
-            mag0 = np.linalg.norm(Z["dv"], axis=1)
-            c.active = Z["active"].astype(bool) & cand
+            mag0 = np.zeros(len(t)); mag0[:n_old] = np.linalg.norm(Z["dv"], axis=1)
+            old = np.zeros(len(t), bool); old[:n_old] = Z["active"].astype(bool)
+            c.active = old & cand
             c.clamp = c.active & (mag0 < a.dv_min * 1.02)       # burns that sit at the minimum were held there
             c.dv_min = a.dv_min * 1e-3
             c.w = np.sqrt((mag0 * 1e-3 + EPS_V) / SIG_V)
+            if a.extend:                                        # the saved end and the nodes after it start free
+                c.active[k_new:-1] = True
+                c.w[k_new:-1] = 1.0
         s = log("start", z0)
         if a.dry_run:
             return
-        if not a.polish:
+        if a.extend:
+            z = c.solve(z0, stages=(30.0, 3.0, 0.3), irls=1)
+            log("new nodes, L2->L1", z)
+            z = c.solve(z, stages=(0.3,), irls=3)
+            s = log("new nodes, L1", z)
+        elif not a.polish:
             z = c.solve(z0, stages=(30.0, 3.0, 0.3), irls=1)
             log("all nodes, L2->L1", z)
             z = c.solve(z, stages=(0.3,), irls=3)
@@ -337,6 +395,8 @@ def main():
 
     # ---- assemble the trajectory (main process), same file layout as vis_build.py
     W = [V.load_window(w) for w in V.WINDOWS]
+    T_END = V.jd_tt(a.t_end) if a.t_end else pred_end(obs[-1]["tt"])
+    print(f"prediction to {V.utc_str(T_END)} UTC", flush=True)
     JD, Y, PIECE, segs = [], [], [], []
     for j in range(len(t) - 1):
         end = t[j + 1] if j + 2 < len(t) else T_END              # last segment carries the prediction
@@ -363,7 +423,7 @@ def main():
     summary = dict(
         windows=[dict(key=w["key"], label=w["label"], anchor=w["anchor"], obs0=w["obs0"], obs1=w["obs1"], epoch=w["epoch"],
                       nobs=w["nobs"]) for w in W],
-        bridges=[dict(name="year", a="jan", b="nov", t0=float(t[0]), t1=float(t[-1]), nodes=list(map(float, t[1:-1])),
+        bridges=[dict(name="year", a="jan", b=W[-1]["key"], t0=float(t[0]), t1=float(t[-1]), nodes=list(map(float, t[1:-1])),
                       impulses=burns, sum_dv_ms=float(sum(b["mag_ms"] for b in burns)),
                       max_dv_ms=float(max([b["mag_ms"] for b in burns], default=0.0)), max_seam_km=s["seam_km"],
                       oc_rms_arcsec=s["rms"], n_obs=len(obs))],

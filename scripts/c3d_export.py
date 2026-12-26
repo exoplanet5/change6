@@ -1,14 +1,18 @@
 """Ephemeris and event data for the cislunar 3D page (index.html at the repository root).
 
-One geocentric ICRF track of the Chang'e 6 orbiter from 2025 Nov 9 to 2027 Jan 1 (UTC), on a uniform
+One geocentric ICRF track of the Chang'e 6 orbiter from 2025 Nov 9 to the end of the year solution's prediction
+(UTC1 below: dv_solve.pred_end, a month past the last observation; 2027 Feb 1 since the 2026-12-26 update), on a uniform
 1-hour grid plus a 2-minute grid round the 2025 Dec 12 lunar flyby, with the Moon and the Sun on the
 same grid (DE440s through HPOP).  Nothing is fitted here: the saved solutions are re-propagated.
 
   2025 Nov 9  - Nov 28   insertion fit (dyn_insertion.py) carried backward from its Nov 28.0 state.
                          Back-propagation, no data; Nov 8 is the maneuver date on Bill Gray's page.
   2025 Nov 28 - Dec 29   insertion fit: three burns and the ballistic flyby (insertion.npz).
-  2025 Dec 29 - 2026 Nov 30   year solution (dv_solve.py): node states X and burns (year_traj_dv0.1.npz).
-  2026 Nov 30 - 2027 Jan 1    the last piece of the year solution carried on with no burn (prediction).
+  2025 Dec 29 - last observation   year solution (dv_solve.py): node states X and burns (year_traj_dv0.1.npz).
+  last observation - UTC1          the last piece of the year solution carried on with no burn (prediction).
+
+If scripts/custody.py has written orbits/custody/check.json and forecast.json, a short summary of the last
+recovery and of the prediction's spread goes into the data as `custody` (the page's ? panel prints it).
 
 Each piece is re-integrated from a saved state with the force model of the script that made it and
 checked against the saved hourly samples.  Output: page/src/c3d/data/ce6_ephem.json.
@@ -28,9 +32,17 @@ from vis_common import hpop  # noqa: E402
 import dv_solve  # noqa: E402
 
 OUT = V.ROOT / "page/src/c3d/data/ce6_ephem.json"
-UTC0, UTC1, STEP = "2025-11-09T00:00:00", "2027-01-01T00:00:00", 3600.0
+def _year_end_utc():
+    """End of the saved year solution (its prediction), to the second."""
+    return (V.tt(float(np.load(V.DATA / "year_traj_dv0.1.npz")["jd"][-1])).utc + 0.5 * u.s).isot[:19]
+
+
+UTC0, UTC1, STEP = "2025-11-09T00:00:00", _year_end_utc(), 3600.0
+PATTERN_KM = 45e3                        # a predicted pass keeps the pattern if it is behind the Moon and closer than this
 DENSE0, DENSE1, DSTEP = "2025-12-11T08:00:00", "2025-12-14T08:00:00", 120.0
 RM = 1737.4
+AMR_INSERTION = 0.01444238219665838      # m^2/kg: the year solution's SRP area/mass when the insertion fit was made and last
+                                         # re-integrated (2026-12-09 solution); kept fixed so that later year solutions do not move it
 
 
 def b64(a, dtype="<f4"):
@@ -51,7 +63,9 @@ def pieces_insertion(t_first):
     """[(traj, ta, tb)] of the insertion fit from t_first to the start of the year solution."""
     I = np.load(V.DATA / "insertion.npz")
     Y = np.load(V.DATA / "year_traj_dv0.1.npz")
-    force = dict(harmonics=True, srp=True, amr=float(Y["amr"]), cr=1.0, rtol=1e-11, atol=1e-12)
+    # the insertion fit (dyn_insertion.py, 2026-11-27) was made before HPOP had Earth harmonics and planets (3a16d07):
+    # both are switched off here so that its saved states reproduce its saved samples through the flyby
+    force = dict(harmonics=True, earth_harmonics=False, planets=False, srp=True, amr=AMR_INSERTION, cr=1.0, rtol=1e-11, atol=1e-12)
     jd, y = I["jd"], I["y_joint"]
     edges = [t_first - 0.02, *map(float, I["burn_tt"]), float(Y["jd"][0])]
     # anchors: saved hourly samples inside each piece; the flyby piece starts two days before perilune
@@ -76,7 +90,7 @@ def pieces_year(Y, t_end):
     for j in range(len(t) - 1):
         end = float(t[j + 1]) if j + 2 < len(t) else t_end
         tr = hpop.propagate(X[j], float(t[j]), scale="tt", end=float(end - t[j]) + 1e-3, amr=max(amr, 1e-6), **dv_solve.FORCE)
-        m = (Y["piece"] == j)
+        m = (Y["piece"] == j) & (Y["jd"] <= end)            # a caller may stop before the saved prediction ends
         worst = max(worst, np.linalg.norm(tr.states(V.tt(Y["jd"][m]))[:, :3] - Y["y"][m, :3], axis=1).max())
         out.append((tr, float(t[j]), end))
     print(f"  year pieces: max |dr| vs saved samples {worst:.5f} km", file=sys.stderr)
@@ -97,6 +111,32 @@ def sun_state(jd):
     t = V.tt(jd)
     ps, vs = hpop._posvel("sun", t); pe, ve = hpop._posvel("earth", t)
     return np.hstack([ps - pe, vs - ve])
+
+
+def custody(burns):
+    """Summary of the last scripts/custody.py run for the page, or None."""
+    C = V.ROOT / "orbits/custody"
+    if not (C / "check.json").exists():
+        return None
+    chk = json.load(open(C / "check.json"))
+    late = [n for n in chk["nights"] if n["days_after_last_fit"] > 0]
+    if not late:
+        return None
+    unix = lambda iso: float(np.round(Time(iso, scale="utc").unix * 1000))  # noqa: E731
+    out = dict(prev_last_fit_ms=unix(chk["solution_last_fitted_utc"]), verdict=chk["verdict"],
+               first_ms=unix(late[0]["date"]), last_ms=unix(late[-1]["date"]), n=int(sum(n["n"] for n in late)),
+               offset_arcsec=[min(n["offset"] for n in late), max(n["offset"] for n in late)],
+               offset_km=[min(n["offset_km"] for n in late), max(n["offset_km"] for n in late)],
+               days=[late[0]["days_after_last_fit"], late[-1]["days_after_last_fit"]])
+    if (C / "previous/year_summary_dv0.1.json").exists():
+        old = [ms(i["jd"]) for i in json.load(open(C / "previous/year_summary_dv0.1.json"))["bridges"][0]["impulses"]]
+        out["new_burns"] = [dict(t_ms=b["t_ms"], dv_ms=b["dv_ms"]) for b in burns
+                            if b["fit"] == "year" and all(abs(b["t_ms"] - o) > 60e3 for o in old)]
+    if (C / "forecast.json").exists():
+        fc = json.load(open(C / "forecast.json"))
+        out["horizon_ms"] = {k: (unix(v) if v else None) for k, v in fc["horizon_utc"].items()}
+        out["clones"] = dict(n=fc["n_clones"], cov_scale=fc["cov_scale"])
+    return out
 
 
 def nights(tt_list, gap=0.6):
@@ -148,6 +188,12 @@ def main():
                                   for q in passes), file=sys.stderr)
 
     year0 = float(Y["jd"][0])
+    yb = [b["dv_ms"] for b in burns if b["fit"] == "year"]
+    npat = 0                                      # predicted passes that still follow the pattern, counted from the first
+    for q in [q for q in passes if q["predicted"]]:
+        if not (q["behind"] and q["d_km"] < PATTERN_KM):
+            break
+        npat += 1
     quality = [dict(key="back", label="back-propagated, no data", t0_ms=ms(jd[0]), t1_ms=ms(t_obs0)),
                dict(key="fit", label="reconstruction (fit to astrometry)", t0_ms=ms(t_obs0), t1_ms=ms(t_obs1)),
                dict(key="pred", label="prediction, no burn", t0_ms=ms(t_obs1), t1_ms=ms(jd[-1]))]
@@ -155,7 +201,8 @@ def main():
                    t0_ms=ms(jd[0]), t1_ms=flyby["t_ms"]),
               dict(key="insert", label="Flyby insertion", note="ballistic lunar flyby, then 5.3 m/s and a trim",
                    t0_ms=flyby["t_ms"], t1_ms=ms(year0)),
-              dict(key="vlo", label="L2 vertical Lyapunov orbit", note="26.82-day member, held by 20 burns of 0.1–0.6 m/s",
+              dict(key="vlo", label="L2 vertical Lyapunov orbit",
+                   note=f"26.82-day member, held by {len(yb)} burns of {min(yb):.1f}–{max(yb):.1f} m/s",
                    t0_ms=ms(year0), t1_ms=ms(t_obs1)),
               dict(key="pred", label="Prediction", note="carried on with no burn after the last observation",
                    t0_ms=ms(t_obs1), t1_ms=ms(jd[-1]))]
@@ -169,7 +216,8 @@ def main():
         meta=dict(built_utc=Time.now().utc.isot[:19] + "Z", t0_ms=float(np.round(tg[0].unix * 1000)), t1_ms=float(np.round(tg[-1].unix * 1000)),
                   step_s=STEP, n=int(jd.size), frame="geocentric ICRF, km and km/s", ephemeris=str(hpop.EPHEMERIS_NAME),
                   amr_m2kg=float(Y["amr"]), n_obs=int(obs_tt.size), obs_first_ms=ms(t_obs0), obs_last_ms=ms(t_obs1),
-                  mu_em=float(V.MU_EM), member_period_d=float(Dn["mem_t"][-1] * tu)),
+                  mu_em=float(V.MU_EM), member_period_d=float(Dn["mem_t"][-1] * tu), pred_pattern_passes=npat),
+        custody=custody(burns),
         grid=dict(ce6=b64(y), moon=b64(ym), sun=b64(ys)),
         dense=dict(t0_ms=float(np.round(td[0].unix * 1000)), step_s=DSTEP, n=int(jdd.size), ce6=b64(yd)),
         phases=phases, quality=quality, burns=burns, passes=passes, flyby=flyby,

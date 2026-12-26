@@ -43,6 +43,12 @@ WINDOWS = [
          obs="catch/A9_aug/fit/obs_combined.txt"),
     dict(key="nov", label="Nov 22 – 30", fit="orbits/2026-11-22_to_11-30/best", anchor=True, amr=0.0),
 ]
+# Windows fitted by scripts/custody.py (2026 Dec on) carry a manifest orbits/<window>/window.json and follow the
+# hand-kept list in time order; a window replaced by a longer arc is marked superseded_by and skipped.
+for _f in sorted((ROOT / "orbits").glob("*/window.json")):
+    _m = json.load(open(_f))
+    if not _m.get("superseded_by"):
+        WINDOWS.append(dict(key=_m["key"], label=_m["label"], fit=_m["fit"], anchor=_m["anchor"], amr=_m["amr"]))
 # Single-tracklet windows: plane only, no orbit; astrometry used in the same way.
 TRACKLETS = [dict(key="apr", label="Apr 23", fit="catch/A6_apr/fit", obs="catch/A6_apr/fit/obs_combined.txt"),
              dict(key="oct", label="Oct 1", fit="catch/A10_oct/fit", obs="catch/A10_oct/fit/obs_combined.txt")]

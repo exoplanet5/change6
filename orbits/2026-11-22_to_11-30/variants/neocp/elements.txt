@@ -16,7 +16,7 @@ From 33 observations 2026 Nov. 22-30; mean residual 0".45
 # State vector relative to central body:
 #    0.000753767802   0.001310607349   0.002016160743 AU
 #   -0.252370916895   0.544549999225  -0.213896425645 mAU/day
-# Elements written:  9 Dec 2026 14:01:11 (JD 2461384.084164)
+# Elements written: 26 Dec 2026  6:36:23 (JD 2461400.775267)
 # Full range of obs: 2026 Nov. 22-30 (33 observations)
 # Find_Orb ver: 2026 Oct 21
 # Perturbers: 000007fe (Merc-Pluto plus Luna);  JPL DE-440
